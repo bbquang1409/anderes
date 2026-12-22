@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>telc Deutsch B1 · Sprechen · Arbeitsblatt (Sitzung 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --az-1: #f9fbff;
+  --az-2: #edf3fc;
+  --az-3: #e5effb;
+  --az-4: #dce8f8;
+  --az-6: #dce6f4;
+  --az-7: #c5d7ee;
+  --brand-deep: #294e91;
+  --brand-mid: #3b6dbb;
+  --brand-soft: #5484c5;
+  --grad-hero: linear-gradient(120deg, #294e91 0%, #3b6dbb 64%, #5484c5 100%);
+  --ink: #142b50;
+  --muted: #4a638a;
+  --red: #b91c34;
+  --green: #175e42;
+  /* Calm, distinct Teil accent colors */
+  --p1: #294e91;
+  --p2: #0e7490;
+  --p3: #0f766e;
+  --p4: #4338ca;
+  --p5: #b45309;
+  --p6: #9f1239;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--az-2);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 56px;
+}
+
+/* Sticky Topbar with Scroll-Spy Active Tab */
+.topbar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--az-1);
+  border-bottom: 1px solid var(--az-6);
+  padding: 10px 18px;
+}
+.topbar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav { display: flex; flex-wrap: wrap; align-items: center; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 11px;
+  border-radius: 8px;
+  margin: 2px 5px 2px 0;
+  transition: background 150ms ease, color 150ms ease;
+}
+.nav a:hover { background: var(--az-3); color: var(--brand-deep); }
+.nav a.active { background: var(--brand-deep); color: #ffffff; }
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+.nav a.active .nav-dot { background: #ffffff !important; }
+.btn-print {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--az-7);
+  background: #ffffff;
+  color: var(--brand-deep);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Single Clean Editorial Sheet */
+.wrap { max-width: 900px; margin: 18px auto 0; padding: 0 16px; }
+.sheet {
+  background: #ffffff;
+  border: 1px solid var(--az-6);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px -6px rgba(29, 76, 147, 0.10);
+  overflow: hidden;
+}
+
+/* Canonical Azure Hero */
+.hero {
+  background: var(--grad-hero);
+  color: #ffffff;
+  padding: 28px 34px 24px;
+}
+.hero-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #dbeaff;
+  margin: 0 0 6px;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif;
+  font-size: 26px;
+  line-height: 1.22;
+}
+.hero-sub {
+  margin: 0;
+  font-size: 15px;
+  color: #eaf3ff;
+}
+
+/* Restrained Emphasis (used sparingly!) */
+.warn { color: var(--red); font-weight: 800; }
+.key { color: var(--brand-deep); font-weight: 700; }
+.ok { color: var(--green); font-weight: 700; }
+
+/* Sections */
+section.phase {
+  padding: 32px 34px;
+  border-top: 1px solid var(--az-6);
+  scroll-margin-top: 60px;
+}
+section.phase:first-of-type { border-top: 0; }
+
+.phase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--c);
+}
+.phase-title-wrap { display: flex; align-items: center; }
+.phase-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--c);
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+.phase-head h2 {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif;
+  font-size: 20px;
+  color: var(--c);
+}
+.phase-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+h3 {
+  margin: 22px 0 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c);
+}
+p { margin: 0 0 12px; }
+ol, ul { margin: 6px 0 16px; padding-left: 22px; }
+li { margin-bottom: 7px; }
+
+/* Subtle Editorial Callouts (zero heavy boxes) */
+.quote-bar {
+  margin: 12px 0 16px;
+  padding: 12px 18px;
+  border-left: 4px solid var(--c);
+  background: var(--az-1);
+}
+.ex-bad {
+  margin: 10px 0;
+  padding: 10px 16px;
+  border-left: 3px solid var(--red);
+  background: #fdf6f7;
+}
+.ex-good {
+  margin: 10px 0 16px;
+  padding: 10px 16px;
+  border-left: 3px solid var(--green);
+  background: #f4faf7;
+}
+.ex-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 3px;
+}
+
+.topic-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-gap: 4px 24px;
+  margin: 8px 0 16px;
+  padding-left: 20px;
+}
+
+table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 15px; }
+th, td { padding: 10px 10px; border-bottom: 1px solid var(--az-6); text-align: left; vertical-align: top; }
+th {
+  background: var(--az-3);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.check-list { list-style: none; padding: 0; margin: 8px 0 16px; }
+.check-list li { display: flex; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--az-2); }
+.check-list input[type="checkbox"] { width: 19px; height: 19px; margin: 3px 10px 0 0; flex-shrink: 0; accent-color: var(--c); }
+
+.notes-label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 14px; }
+.notes-box {
+  width: 100%;
+  min-height: 74px;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--az-1);
+  border: 0;
+  border-bottom: 2px solid var(--az-7);
+  resize: vertical;
+  margin-top: 4px;
+}
+.notes-box:focus { outline: none; border-bottom-color: var(--c); }
+
+.hidden { display: none !important; }
+.btn-open {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: var(--grad-hero);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .wrap { padding: 0 10px; margin-top: 10px; }
+  .hero, section.phase { padding: 20px 18px; }
+  .topic-cols { grid-template-columns: 1fr; }
+}
+@media print {
+  body { background: #fff; padding: 0; }
+  .topbar, .btn-open { display: none; }
+  .wrap { max-width: none; margin: 0; padding: 0; }
+  .sheet { border: 0; box-shadow: none; }
+  section.phase { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <nav class="nav" id="topNav">
+      <a href="#p1" class="active" data-target="p1"><span class="nav-dot" style="background:var(--p1)"></span>1. 1+1-Regel</a>
+      <a href="#p2" data-target="p2"><span class="nav-dot" style="background:var(--p2)"></span>2. Teil 1</a>
+      <a href="#p3" data-target="p3"><span class="nav-dot" style="background:var(--p3)"></span>3. Teil 2</a>
+      <a href="#p4" data-target="p4"><span class="nav-dot" style="background:var(--p4)"></span>4. Teil 3</a>
+      <a href="#p5" data-target="p5"><span class="nav-dot" style="background:var(--p5)"></span>5. Redemittel</a>
+      <a href="#p6" data-target="p6"><span class="nav-dot" style="background:var(--p6)"></span>6. Simulation</a>
+    </nav>
+    <button class="btn-print" onclick="window.print()">Drucken / PDF</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <article class="sheet">
+    <header class="hero">
+      <p class="hero-kicker">telc Deutsch B1 · Mündlicher Ausdruck · Arbeitsblatt</p>
+      <h1>Sprechen gezielt trainieren (Sitzung 2)</h1>
+      <p class="hero-sub">Leitprinzip: 1. Direkt antworten · 2. Kurz begründen · 3. Stoppen und zurückfragen</p>
+    </header>
+
+    <!-- 01 -->
+    <section id="p1" class="phase" style="--c:var(--p1);">
+      <div class="phase-head">
+        <div class="phase-title-wrap"><span class="phase-num">01</span><h2>Aufwärmen · Die 1+1-Regel</h2></div>
+        <span class="phase-time">00–10 Min.</span>
+      </div>
+
+      <p>Ihre Lehrkraft stellt Ihnen 10 kurze Alltagsfragen. Antworten Sie bitte in <span class="warn">maximal 2 Sätzen</span> (ca. 10–15 Sekunden):</p>
+      <ol>
+        <li><strong>Satz 1 (Antworten):</strong> Beantworten Sie die Frage direkt im ersten Satz.</li>
+        <li><strong>Satz 2 (Begründen):</strong> Ergänzen Sie genau einen Grund (<em>weil / denn</em>) oder ein Beispiel.</li>
+        <li><span class="warn">STOPP:</span> Punkt setzen und kein zweites Thema eröffnen.</li>
+      </ol>
+
+      <div class="ex-bad">
+        <span class="ex-label warn">✕ Zu lang (verliert das Thema)</span>
+        „Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte. Deutschland ist ein schönes Land und ich habe auch einen Freund in Berlin. Früher wollte ich auch in Berlin wohnen, aber jetzt denke ich vielleicht …“
+      </div>
+      <div class="ex-good">
+        <span class="ex-label ok">✓ Klar &amp; präzise (2 Sätze)</span>
+        „Ich lerne Deutsch, weil ich später in Deutschland arbeiten möchte. Besonders wichtig ist mir, dass ich mich mit meinen Kollegen gut verständigen kann.“
+      </div>
+
+      <table>
+        <thead><tr><th>Beispielfrage</th><th>Satz 1 · Antwort</th><th>Satz 2 · Ergänzung</th></tr></thead>
+        <tbody>
+          <tr><td>Wo wohnst du?</td><td>Ich wohne in Ho-Chi-Minh-Stadt.</td><td>Besonders gut gefällt mir das vielfältige Essen hier.</td></tr>
+          <tr><td>Was machst du in deiner Freizeit?</td><td>Ich spiele gern Fußball.</td><td>Am Wochenende treffe ich mich dafür mit meinen Freunden.</td></tr>
+          <tr><td>Wann reist du am liebsten?</td><td>Am liebsten reise ich im Winter.</td><td>Dann ist es in Vietnam nicht so heiß.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 02 -->
+    <section id="p2" class="phase" style="--c:var(--p2);">
+      <div class="phase-head">
+        <div class="phase-title-wrap"><span class="phase-num">02</span><h2>Teil 1 · Kontaktaufnahme</h2></div>
+        <span class="phase-time">10–25 Min. · 15 Punkte</span>
+      </div>
+
+      <p>Unterhalten Sie sich mit Ihrem Partner über folgende Punkte. Ziel: <span class="warn">max. 2 Sätze pro Antwort</span> und mindestens <span class="key">3 Anschlussfragen</span> zu den Antworten Ihres Partners.</p>
+
+      <h3>Mögliche Themen</h3>
+      <ul class="topic-cols">
+        <li>Name</li>
+        <li>Woher Sie kommen</li>
+        <li>Wo und wie Sie wohnen</li>
+        <li>Familie</li>
+        <li>Wo Sie Deutsch gelernt haben</li>
+        <li>Studium oder Beruf</li>
+        <li>Sprachen</li>
+        <li>Freizeit</li>
+        <li>Reisen</li>
+        <li>Zukunftspläne</li>
+      </ul>
+
+      <h3>Beispiel für eine gute Anschlussfrage</h3>
+      <div class="ex-bad">
+        <span class="ex-label warn">✕ Zu mechanisch</span>
+        Partner: „Ich komme aus Hanoi, aber seit zwei Jahren wohne ich in Ho-Chi-Minh-Stadt.“<br>
+        Sie: „Okay. Und was machst du beruflich?“
+      </div>
+      <div class="ex-good">
+        <span class="ex-label ok">✓ Aktiv nachfragen</span>
+        Partner: „Ich komme aus Hanoi, aber seit zwei Jahren wohne ich in Ho-Chi-Minh-Stadt.“<br>
+        Sie: <span class="key">„Ach, interessant! Wie gefällt dir das Leben dort im Vergleich zu Hanoi?“</span>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section id="p3" class="phase" style="--c:var(--p3);">
+      <div class="phase-head">
+        <div class="phase-title-wrap"><span class="phase-num">03</span><h2>Teil 2 · Über ein Thema sprechen: Online einkaufen</h2></div>
+        <span class="phase-time">25–45 Min. · 30 Punkte</span>
+      </div>
+
+      <h3>Ihr Text (Teilnehmer A)</h3>
+      <div class="quote-bar">
+        <strong>Anna, 28 Jahre, Bürokauffrau:</strong><br>
+        „Ich kaufe fast alles im Internet. Nach der Arbeit habe ich meistens keine Lust mehr, in die Stadt zu fahren. Online kann ich in Ruhe verschiedene Angebote vergleichen und oft auch Geld sparen. Nur bei Schuhen gehe ich lieber ins Geschäft, weil ich sie vorher anprobieren möchte.“
+      </div>
+
+      <h3>Ablauf in 6 kurzen Schritten (<span class="warn">kein langer Monolog</span>)</h3>
+      <ul class="check-list">
+        <li><input type="checkbox"> <span><strong>1. Text wiedergeben (max. 3 Sätze):</strong> <em>„In meinem Text geht es um Anna, die fast alles online kauft. Sie spart dadurch Zeit und Geld. Schuhe kauft sie aber lieber im Geschäft.“</em></span></li>
+        <li><input type="checkbox"> <span><strong>2. Partner einbeziehen:</strong> <span class="key">„Und was steht in deinem Text?“</span></span></li>
+        <li><input type="checkbox"> <span><strong>3. Kurz reagieren (1 Satz):</strong> <span class="key">„Das kann ich gut verstehen, besonders bei teuren Produkten.“</span></span></li>
+        <li><input type="checkbox"> <span><strong>4. Eigene Meinung (1 Satz):</strong> <em>„Ich persönlich kaufe lieber …, weil …“</em></span></li>
+        <li><input type="checkbox"> <span><strong>5. Kurze Erfahrung (1 Satz):</strong> <em>„Letzten Monat habe ich zum Beispiel …“</em></span></li>
+        <li><input type="checkbox"> <span><strong>6. Rückfrage stellen:</strong> <span class="key">„Welche Produkte würdest du niemals online kaufen?“</span></span></li>
+      </ul>
+
+      <label class="notes-label" for="n3">Ihre Stichpunkte (nur Wörter, keine ganzen Sätze):</label>
+      <textarea id="n3" class="notes-box" placeholder="Anna: Zeit &amp; Geld sparen · Schuhe im Geschäft ..."></textarea>
+    </section>
+
+    <!-- 04 -->
+    <section id="p4" class="phase" style="--c:var(--p4);">
+      <div class="phase-head">
+        <div class="phase-title-wrap"><span class="phase-num">04</span><h2>Teil 3 · Gemeinsam planen: Überraschungsparty</h2></div>
+        <span class="phase-time">45–60 Min. · 30 Punkte</span>
+      </div>
+
+      <div class="quote-bar">
+        <strong>Situation:</strong> Ihre Deutschlehrerin hat nächste Woche Geburtstag. Sie möchten gemeinsam mit den anderen Kursteilnehmern eine kleine Überraschungsparty organisieren.
+      </div>
+
+      <p>Regel: Klären Sie immer <span class="warn">nur 1 Punkt pro Runde</span> (Vorschlag → Begründung → Rückfrage). Erst nach einer Einigung gehen Sie zum nächsten Punkt.</p>
+
+      <h3>Beispiel für eine Verhandlungsrunde</h3>
+      <ul>
+        <li><strong>Sie:</strong> <span class="key">„Ich schlage vor, dass wir am Samstag feiern. Dann haben die meisten Zeit. Was meinst du?“</span></li>
+        <li><strong>Partner:</strong> „Am Samstag muss ich leider arbeiten.“</li>
+        <li><strong>Sie:</strong> <span class="key">„Ach so, dann wäre Sonntag besser. Hättest du am Sonntag Zeit?“</span></li>
+        <li><strong>Partner:</strong> „Ja, Sonntag passt gut.“</li>
+        <li><strong>Sie:</strong> <span class="ok">„Gut, dann halten wir Sonntag fest. Wo könnten wir die Party machen?“</span></li>
+      </ul>
+
+      <h3>Planungspunkte (abhaken, sobald geklärt)</h3>
+      <ul class="check-list">
+        <li><input type="checkbox"> <span>Wann und wo?</span></li>
+        <li><input type="checkbox"> <span>Wen einladen?</span></li>
+        <li><input type="checkbox"> <span>Essen und Getränke?</span></li>
+        <li><input type="checkbox"> <span>Geschenk für die Lehrerin?</span></li>
+        <li><input type="checkbox"> <span>Kosten (wie viel pro Person)?</span></li>
+        <li><input type="checkbox"> <span>Wer übernimmt welche Aufgabe?</span></li>
+      </ul>
+
+      <label class="notes-label" for="n4">Ihre Stichpunkte:</label>
+      <textarea id="n4" class="notes-box" placeholder="Sonntag 17 Uhr · Ort · Geschenk ..."></textarea>
+    </section>
+
+    <!-- 05 -->
+    <section id="p5" class="phase" style="--c:var(--p5);">
+      <div class="phase-head">
+        <div class="phase-title-wrap"><span class="phase-num">05</span><h2>Gesprächstraining · 15 Kern-Redemittel</h2></div>
+        <span class="phase-time">65–85 Min.</span>
+      </div>
+
+      <div class="quote-bar">
+        <strong>Übungssituation · Gemeinsamer Wochenendausflug:</strong><br>
+        Planen Sie gemeinsam einen eintägigen Ausflug am Wochenende. Besprechen Sie:
+        <ul style="margin:6px 0 0;">
+          <li>Wann?</li>
+          <li>Wohin (Berge, See oder Nachbarstadt)?</li>
+          <li>Verkehrsmittel?</li>
+          <li>Essen und Trinken?</li>
+          <li>Kosten?</li>
+          <li>Wer organisiert was?</li>
+        </ul>
+      </div>
+
+      <h3>Ihre 15 wichtigsten Redemittel</h3>
+      <table>
+        <thead><tr><th style="width:28%;">Funktion</th><th style="width:44%;">Redemittel</th><th>Einsatz</th></tr></thead>
+        <tbody>
+          <tr><td>Text zusammenfassen</td><td><span class="key">In meinem Text geht es um … / Die Person findet, dass …</span></td><td>Einstieg Teil 2</td></tr>
+          <tr><td>Meinung &amp; Erfahrung</td><td><span class="key">Meiner Meinung nach … / Ich habe die Erfahrung gemacht, dass …</span></td><td>Austausch Teil 2</td></tr>
+          <tr><td>Meinung erfragen</td><td><span class="key">Was meinst du dazu?</span></td><td>Nach eigenem Vorschlag</td></tr>
+          <tr><td>Gegenfrage</td><td><span class="key">Wie ist das bei dir?</span></td><td>Ende einer Antwort</td></tr>
+          <tr><td>Nachfragen</td><td><span class="key">Warum findest du das so wichtig?</span></td><td>Bei sehr kurzer Antwort</td></tr>
+          <tr><td>Vorschlag machen</td><td><span class="key">Wie wäre es mit …?</span></td><td>Punkt in Teil 3 starten</td></tr>
+          <tr><td>Aufgaben verteilen</td><td><span class="key">Ich kann mich um … kümmern. Kannst du … übernehmen?</span></td><td>Einigung in Teil 3</td></tr>
+          <tr><td>Zustimmen</td><td><span class="ok">Das halte ich für eine gute Idee.</span></td><td>Bestätigung</td></tr>
+          <tr><td>Widersprechen</td><td><span class="warn">Ich sehe das etwas anders.</span></td><td>Bei Gegenmeinung</td></tr>
+          <tr><td>Alternative anbieten</td><td><span class="key">Wir könnten stattdessen …</span></td><td>Nach einem Problem</td></tr>
+          <tr><td>Klären</td><td><span class="key">Was genau meinst du damit? / Habe ich dich richtig verstanden?</span></td><td>Bei Unklarheit</td></tr>
+          <tr><td>Höflich unterbrechen</td><td><span class="warn">Darf ich kurz etwas dazu sagen?</span></td><td>Bei langem Monolog</td></tr>
+          <tr><td>Zum Thema zurück</td><td><span class="warn">Kommen wir noch einmal auf … zurück.</span></td><td>Bei Abschweifen</td></tr>
+          <tr><td>Nächster Punkt</td><td><span class="key">Dann müssen wir noch … klären.</span></td><td>Weiterleiten</td></tr>
+          <tr><td>Zusammenfassen</td><td><span class="ok">Dann halten wir fest, dass …</span></td><td>Abschluss Teil 3</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 06 -->
+    <section id="p6" class="phase" style="--c:var(--p6);">
+      <div class="phase-head">
+        <div class="phase-title-wrap"><span class="phase-num">06</span><h2>Prüfungssimulation (10' Vorb. + 15' Prüfung)</h2></div>
+        <span class="phase-time">85–120 Min.</span>
+      </div>
+
+      <div id="sim-lock">
+        <p>Bitte öffnen Sie dieses Aufgabenblatt erst, wenn Ihre Lehrkraft das Startzeichen für die 10-minütige Vorbereitungszeit gibt.</p>
+        <button class="btn-open" onclick="unlockSim()">Prüfungsblatt jetzt öffnen</button>
+      </div>
+
+      <div id="sim-content" class="hidden">
+        <h3>Teil 1 · Kontaktaufnahme (3 Minuten · 15 Punkte)</h3>
+        <p>Stellen Sie sich kurz vor, stellen Sie Anschlussfragen und sprechen Sie über das Zusatzthema <strong>Sport und Gesundheit</strong>.</p>
+
+        <h3>Teil 2 · Über ein Thema sprechen (6 Minuten · 30 Punkte) · Teilnehmer A</h3>
+        <div class="quote-bar">
+          <strong>Thema: Öffentliche Verkehrsmittel oder eigenes Auto?</strong><br>
+          <strong>Laura, 26 Jahre, Studentin:</strong> „Ich fahre jeden Tag mit der Straßenbahn zur Universität. Das ist günstig und ich muss keinen Parkplatz suchen. Unterwegs kann ich lesen oder Musik hören. Nur abends finde ich es manchmal schwierig, weil die Straßenbahnen dann nicht mehr so oft fahren.“
+        </div>
+        <label class="notes-label" for="ns2">Notizen Teil 2:</label>
+        <textarea id="ns2" class="notes-box" placeholder="Lauras Argumente · Meine Meinung · Mein Beispiel ..."></textarea>
+
+        <h3>Teil 3 · Gemeinsam planen (6 Minuten · 30 Punkte)</h3>
+        <div class="quote-bar">
+          <strong>Situation:</strong> Ein Freund aus Ihrem Deutschkurs zieht am nächsten Wochenende in eine neue Wohnung. Sie möchten ihm gemeinsam beim Umzug helfen.
+        </div>
+        <ul class="check-list">
+          <li><input type="checkbox"> <span>Wann beginnen?</span></li>
+          <li><input type="checkbox"> <span>Wer kann helfen?</span></li>
+          <li><input type="checkbox"> <span>Transportmittel?</span></li>
+          <li><input type="checkbox"> <span>Was muss vorher vorbereitet werden?</span></li>
+          <li><input type="checkbox"> <span>Essen und Getränke?</span></li>
+          <li><input type="checkbox"> <span>Aufgabenverteilung?</span></li>
+        </ul>
+        <label class="notes-label" for="ns3">Notizen Teil 3:</label>
+        <textarea id="ns3" class="notes-box" placeholder="Samstag 9 Uhr · Transporter · Kartons ..."></textarea>
+      </div>
+    </section>
+  </article>
+</main>
+
+<script>
+function unlockSim() {
+  document.getElementById('sim-lock').classList.add('hidden');
+  document.getElementById('sim-content').classList.remove('hidden');
+}
+
+function updateActiveNav() {
+  var ids = ['p1','p2','p3','p4','p5','p6'];
+  var current = 'p1';
+  var scrollPos = (window.pageYOffset || document.documentElement.scrollTop) + 120;
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el && el.offsetTop <= scrollPos) current = ids[i];
+  }
+  var links = document.querySelectorAll('#topNav a');
+  for (var j = 0; j < links.length; j++) {
+    links[j].classList.toggle('active', links[j].getAttribute('data-target') === current);
+  }
+}
+window.addEventListener('scroll', updateActiveNav);
+updateActiveNav();
+</script>
+</body>
+</html>
