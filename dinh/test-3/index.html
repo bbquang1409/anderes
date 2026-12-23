@@ -712,7 +712,7 @@ button:focus, input:focus, select:focus, textarea:focus {
   <div class="header-top">
     <div class="brand-group">
       <span class="brand-badge">telc B1</span>
-      <span class="brand-title">Übungstest 2</span>
+      <span class="brand-title">Übungstest 3</span>
     </div>
     <div class="header-meta">
       <span class="save-indicator" id="saveIndicator"><span class="save-dot"></span>Gespeichert</span>
@@ -1606,7 +1606,7 @@ function downloadReport(includeKey) {
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   var safeName = (state.studentName || "teilnehmer").replace(/[^a-zA-Z0-9_-]+/g, "_");
-  a.download = (includeKey ? "telc-b1-test2-lehrerbericht-" : "telc-b1-test2-teilnehmerbericht-") + safeName + ".json";
+  a.download = (includeKey ? "telc-b1-test3-lehrerbericht-" : "telc-b1-test3-teilnehmerbericht-") + safeName + ".json";
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
