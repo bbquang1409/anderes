@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>telc Deutsch B1 · Übungstest 3</title>
+<style>
+:root {
+  --az-1: #f9fbff;
+  --az-2: #edf3fc;
+  --az-3: #e5effb;
+  --az-4: #dce8f8;
+  --az-5: #cfe0f5;
+  --az-6: #dce6f4;
+  --az-7: #c5d7ee;
+  --az-8: #9ebce2;
+  --az-9: #3b6dbb;
+  --az-10: #294e91;
+  --az-11: #4a638a;
+  --az-12: #142b50;
+
+  --bg-canvas: #edf3fc;
+  --bg-topbar: #f9fbff;
+  --bg-surface: #ffffff;
+  --ink-primary: #142b50;
+  --ink-secondary: #4a638a;
+  --ink-subtle: #5c7499;
+
+  --border-subtle: #dce6f4;
+  --border-control: #c5d7ee;
+  --border-strong: #9ebce2;
+
+  --brand-deep: #294e91;
+  --brand-mid: #3b6dbb;
+  --brand-soft: #5484c5;
+
+  --grad-hero: linear-gradient(120deg, #294e91 0%, #3b6dbb 64%, #5484c5 100%);
+  --grad-cta: linear-gradient(110deg, #2f5a9e 0%, #4b7cc0 100%);
+
+  --status-good-bg: #e3f4ec;
+  --status-good-border: #b7e2ce;
+  --status-good-ink: #175e42;
+  --status-bad-bg: #fce8ea;
+  --status-bad-border: #f2bfc5;
+  --status-bad-ink: #9e2b39;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+  --shadow-sm: 0 1px 2px rgba(20, 43, 80, 0.04), 0 6px 18px -4px rgba(29, 76, 147, 0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: 88px;
+}
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+button:focus, input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--brand-mid);
+  outline-offset: 2px;
+}
+
+/* Topbar (Safari 12 safe spacing without relying on flex gap) */
+.exam-header {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-topbar);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.header-top {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand-group {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin-right: 8px;
+}
+.brand-badge {
+  background: var(--grad-hero);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12.5px;
+  padding: 5px 9px;
+  border-radius: var(--radius-xs);
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.brand-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-meta {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--az-3);
+  color: var(--brand-deep);
+  font-size: 13px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+.save-indicator {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+}
+.save-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-mid);
+  margin-right: 5px;
+}
+
+/* Section Tabs */
+.section-tabs-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 14px 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.section-tabs {
+  display: inline-flex;
+  background: var(--az-3);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+.sec-tab {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  margin-right: 4px;
+}
+.sec-tab:last-child { margin-right: 0; }
+.sec-tab.active {
+  background: var(--brand-deep);
+  color: #ffffff;
+}
+.sec-count {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(41, 78, 145, 0.12);
+  color: inherit;
+  margin-left: 6px;
+}
+.sec-tab.active .sec-count { background: rgba(255, 255, 255, 0.22); }
+
+/* Main Container */
+.main-wrap {
+  max-width: 1200px;
+  margin: 16px auto 0;
+  padding: 0 14px;
+}
+.sheet {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.sheet-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--az-1);
+}
+.sheet-head h1, .sheet-head h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+.sheet-head p {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 14px;
+}
+.sheet-body { padding: 20px; }
+
+/* Sub-nav */
+.sub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.sub-pill {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--border-control);
+  background: #fff;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  min-height: 40px;
+  margin: 0 8px 8px 0;
+}
+.sub-pill.active {
+  background: var(--brand-mid);
+  border-color: var(--brand-mid);
+  color: #fff;
+}
+
+/* Welcome */
+.welcome-hero {
+  background: var(--grad-hero);
+  color: #fff;
+  padding: 24px 22px 20px;
+}
+.welcome-hero h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.welcome-hero p {
+  margin: 0;
+  color: #dbeaff;
+  max-width: 64ch;
+  font-size: 15px;
+}
+.info-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 14px;
+}
+.info-table th, .info-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.info-table th {
+  background: var(--az-3);
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 13px;
+}
+.name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+.field-group {
+  flex: 1 1 240px;
+  margin: 0 12px 10px 0;
+}
+.field-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-bottom: 6px;
+}
+.text-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--ink-primary);
+  background: #fff;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-sm);
+  -webkit-appearance: none;
+}
+
+/* Buttons */
+.btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn-primary {
+  background: var(--grad-cta);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.btn-secondary {
+  background: #fff;
+  border-color: var(--border-control);
+  color: var(--brand-deep);
+}
+.btn-subtle {
+  background: var(--az-3);
+  color: var(--brand-deep);
+}
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Split Pane */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.split-left {
+  padding: 20px 22px;
+  border-right: 1px solid var(--border-subtle);
+}
+.split-right {
+  padding: 20px 22px;
+  background: var(--az-1);
+}
+.reading-passage {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 66ch;
+}
+.reading-passage p { margin: 0 0 14px; }
+.article-title { font-size: 20px; line-height: 1.25; margin: 0 0 6px; color: var(--ink-primary); }
+.article-sub { font-size: 14.5px; color: var(--ink-secondary); margin: 0 0 14px; font-weight: 500; }
+.article-byline { font-size: 13px; font-weight: 700; color: var(--brand-deep); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 10px; }
+
+/* LV1 */
+.headline-list {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background: var(--az-2);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-gap: 8px 18px;
+}
+.headline-item { font-size: 14.5px; display: flex; align-items: baseline; }
+.headline-item.used { color: var(--ink-subtle); text-decoration: line-through; }
+.letter-tag { font-weight: 700; color: var(--brand-deep); min-width: 22px; margin-right: 4px; }
+
+.item-block {
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.item-block:first-child { border-top: 0; padding-top: 0; }
+.item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.item-nr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--az-3);
+  color: var(--brand-deep);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.item-nr.answered { background: var(--brand-deep); color: #fff; }
+.mini-chart {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--az-2);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+}
+.mini-chart-title { font-weight: 600; color: var(--ink-primary); margin-bottom: 10px; }
+.mini-chart-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); grid-gap: 12px 20px; }
+.mini-chart table { width: 100%; border-collapse: collapse; }
+.mini-chart td { padding: 3px 0; border-bottom: 1px solid var(--border-subtle); }
+.mini-chart td:last-child { text-align: right; font-weight: 700; color: var(--brand-deep); }
+
+/* Choice Pills */
+.pill-picker { display: flex; flex-wrap: wrap; margin-top: 10px; }
+.pick-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--border-control);
+  background: #fff;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin: 0 6px 6px 0;
+}
+.pick-btn.selected { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+.pick-btn.used-elsewhere:not(.selected) { background: var(--az-2); color: var(--ink-subtle); border-style: dashed; }
+
+/* Option Rows */
+.opt-list { margin-top: 10px; }
+.opt-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  padding: 11px 13px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-control);
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
+}
+.opt-row.selected { background: var(--az-4); border-color: var(--brand-deep); color: var(--brand-deep); font-weight: 600; }
+.opt-key { font-weight: 700; color: var(--brand-deep); min-width: 24px; margin-right: 6px; flex-shrink: 0; }
+
+/* LV3 Anzeigen */
+.ads-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--border-subtle); }
+.ad-cell { padding: 14px; border-bottom: 1px solid var(--border-subtle); border-right: 1px solid var(--border-subtle); font-size: 14px; line-height: 1.5; }
+.ad-cell:nth-child(2n) { border-right: 0; }
+.ad-head { display: flex; align-items: center; margin-bottom: 6px; }
+.ad-badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: var(--radius-xs); background: var(--brand-deep); color: #fff; font-weight: 700; font-size: 13px; margin-right: 8px; flex-shrink: 0; }
+.ad-title { font-weight: 700; color: var(--ink-primary); }
+.ad-lines { color: var(--ink-secondary); }
+
+/* Sprachbausteine */
+.gap-chip {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  margin: 2px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid var(--brand-soft);
+  background: var(--az-3);
+  color: var(--brand-deep);
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+.gap-chip.active { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+.gap-chip.filled { background: var(--az-4); border-color: var(--brand-deep); }
+.word-bank { display: flex; flex-wrap: wrap; padding: 14px 10px 8px 14px; background: var(--az-2); border-radius: var(--radius-md); margin-bottom: 16px; }
+.bank-word {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--border-control);
+  background: #fff;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 11px;
+  min-height: 42px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin: 0 6px 6px 0;
+}
+.bank-word.used { opacity: 0.45; text-decoration: line-through; background: var(--az-2); }
+.ad-banner-soft { padding: 14px 16px; background: var(--az-2); border-left: 4px solid var(--brand-deep); border-radius: var(--radius-sm); margin-bottom: 16px; font-size: 14.5px; }
+
+/* Hörverstehen Audio Bar */
+.audio-bar {
+  background: var(--grad-hero);
+  color: #fff;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+}
+.audio-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.audio-play-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: #fff;
+  color: var(--brand-deep);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 14.5px;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin: 0 14px 10px 0;
+}
+.audio-play-btn:disabled { background: rgba(255,255,255,0.22); color: #fff; cursor: not-allowed; }
+.audio-progress-wrap { flex: 1 1 200px; min-width: 180px; margin-bottom: 10px; }
+.audio-status { display: flex; justify-content: space-between; font-size: 13px; color: #dbeaff; margin-bottom: 6px; }
+.audio-track { height: 8px; border-radius: var(--radius-pill); background: rgba(255,255,255,0.25); overflow: hidden; }
+.audio-fill { height: 100%; width: 0%; background: #fff; }
+.audio-note { font-size: 13px; color: #dbeaff; margin: 2px 0 0; }
+
+.tf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.tf-row:first-child { border-top: 0; }
+.tf-text { display: flex; align-items: baseline; font-size: 15.5px; flex: 1; margin-right: 12px; }
+.tf-text .item-nr { margin-right: 10px; flex-shrink: 0; }
+.tf-actions { display: flex; flex-shrink: 0; }
+.tf-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--border-control);
+  background: #fff;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 96px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-left: 8px;
+}
+.tf-btn:first-child { margin-left: 0; }
+.tf-btn.selected { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+
+/* Schreiben */
+.letter-prompt {
+  background: var(--az-2);
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  white-space: pre-line;
+  font-size: 15.5px;
+  line-height: 1.65;
+  margin: 12px 0 16px;
+}
+.leitpunkte-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.leitpunkte-list li { display: flex; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-subtle); font-size: 15px; }
+.leitpunkte-list input[type="checkbox"] { width: 20px; height: 20px; margin-right: 10px; flex-shrink: 0; }
+.umlaut-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.umlaut-btns { display: flex; flex-wrap: wrap; margin-bottom: 6px; }
+.umlaut-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--border-control);
+  background: var(--az-3);
+  color: var(--brand-deep);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 16px;
+  min-width: 42px;
+  min-height: 40px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  margin: 0 6px 6px 0;
+}
+.letter-area {
+  width: 100%;
+  min-height: 300px;
+  padding: 14px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  background: #fff;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-md);
+  -webkit-appearance: none;
+}
+
+/* Results */
+.score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); grid-gap: 12px; margin-bottom: 18px; }
+.score-tile { background: var(--az-2); padding: 14px 16px; border-radius: var(--radius-md); }
+.score-tile-label { font-size: 12.5px; font-weight: 600; color: var(--ink-secondary); margin-bottom: 4px; }
+.score-tile-val { font-size: 24px; font-weight: 800; color: var(--brand-deep); }
+.score-tile-sub { font-size: 12.5px; color: var(--ink-secondary); }
+.badge-good { background: var(--status-good-bg); color: var(--status-good-ink); border: 1px solid var(--status-good-border); padding: 2px 8px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 700; }
+.badge-bad { background: var(--status-bad-bg); color: var(--status-bad-ink); border: 1px solid var(--status-bad-border); padding: 2px 8px; border-radius: var(--radius-pill); font-size: 12.5px; font-weight: 700; }
+
+.export-actions { display: flex; flex-wrap: wrap; margin: 14px 0; }
+.export-actions .btn { margin: 0 10px 10px 0; }
+
+.toast {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+  transform: translateX(-50%);
+  background: var(--ink-primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  max-width: 90%;
+  text-align: center;
+}
+.toast.show { opacity: 1; }
+
+.teacher-box { margin-top: 22px; padding-top: 18px; border-top: 2px solid var(--border-subtle); }
+.transcript-box { background: var(--az-2); padding: 14px 16px; border-radius: var(--radius-md); font-size: 14.5px; line-height: 1.65; margin-bottom: 14px; }
+.transcript-box p { margin: 0 0 10px; }
+
+/* Sticky Bottom Bar */
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 35;
+  background: var(--bg-topbar);
+  border-top: 1px solid var(--border-subtle);
+  padding: 10px 14px;
+}
+.bottom-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bottom-progress { font-size: 13px; font-weight: 600; color: var(--ink-secondary); text-align: center; padding: 0 8px; }
+
+.mobile-pane-switch {
+  display: none;
+  padding: 10px 14px 2px;
+  background: var(--az-2);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.hidden { display: none !important; }
+
+@media (max-width: 860px) {
+  .split-grid { grid-template-columns: 1fr; }
+  .split-left { border-right: 0; border-bottom: 1px solid var(--border-subtle); padding: 16px; }
+  .split-right { padding: 16px; }
+  .mobile-pane-switch { display: flex; }
+  .ads-grid { grid-template-columns: 1fr; }
+  .ad-cell { border-right: 0; }
+  .sheet-head, .sheet-body { padding: 15px; }
+  .main-wrap { padding: 0 10px; margin-top: 10px; }
+  .header-top { padding: 8px 10px; }
+  .section-tabs-wrap { padding: 0 10px 8px; }
+  .brand-title { font-size: 14px; }
+  .save-indicator { display: none; }
+  .tf-row { flex-direction: column; align-items: stretch; }
+  .tf-text { margin: 0 0 10px; }
+  .tf-actions { width: 100%; }
+  .tf-btn { flex: 1; }
+  .bottom-progress { display: none; }
+}
+</style>
+</head>
+<body data-mode="exam-focus">
+
+<header class="exam-header" id="examHeader">
+  <div class="header-top">
+    <div class="brand-group">
+      <span class="brand-badge">telc B1</span>
+      <span class="brand-title">Übungstest 2</span>
+    </div>
+    <div class="header-meta">
+      <span class="save-indicator" id="saveIndicator"><span class="save-dot"></span>Gespeichert</span>
+      <span class="meta-pill tabular-nums" id="globalTimer">00:00</span>
+      <span class="meta-pill tabular-nums" id="globalProgress">0/60</span>
+    </div>
+  </div>
+  <div class="section-tabs-wrap hidden" id="sectionTabsWrap">
+    <nav class="section-tabs" aria-label="Prüfungsteile">
+      <button class="sec-tab active" data-sec="lv" onclick="switchSection('lv')">1 · Lesen <span class="sec-count tabular-nums" id="cnt-lv">0/20</span></button>
+      <button class="sec-tab" data-sec="sb" onclick="switchSection('sb')">2 · Sprachbausteine <span class="sec-count tabular-nums" id="cnt-sb">0/20</span></button>
+      <button class="sec-tab" data-sec="hv" onclick="switchSection('hv')">3 · Hören <span class="sec-count tabular-nums" id="cnt-hv">0/20</span></button>
+      <button class="sec-tab" data-sec="sa" onclick="switchSection('sa')">4 · Schreiben <span class="sec-count tabular-nums" id="cnt-sa">0 W.</span></button>
+      <button class="sec-tab hidden" id="tab-res" data-sec="res" onclick="switchSection('res')">Ergebnis</button>
+    </nav>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <section class="sheet" id="view-welcome">
+    <div class="welcome-hero">
+      <h1>telc Deutsch B1 · Übungstest 3</h1>
+      <p>Schriftliche Prüfung zur objektiven Standortbestimmung: Leseverstehen, Sprachbausteine, Hörverstehen (Audio integriert) und Schriftlicher Ausdruck (Brief).</p>
+    </div>
+    <div class="sheet-body">
+      <table class="info-table">
+        <thead>
+          <tr><th>Prüfungsteil</th><th>Aufgaben</th><th>Punkte</th><th>Richtzeit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>1. Leseverstehen</strong> (Teil 1–3)</td><td class="tabular-nums">1–20</td><td class="tabular-nums">75</td><td rowspan="2" class="tabular-nums">90 Min.</td></tr>
+          <tr><td><strong>2. Sprachbausteine</strong> (Teil 1–2)</td><td class="tabular-nums">21–40</td><td class="tabular-nums">30</td></tr>
+          <tr><td><strong>3. Hörverstehen</strong> (Teil 1–3, Audio)</td><td class="tabular-nums">41–60</td><td class="tabular-nums">75</td><td class="tabular-nums">ca. 20 Min.</td></tr>
+          <tr><td><strong>4. Schriftlicher Ausdruck</strong> (Brief)</td><td>4 Punkte</td><td class="tabular-nums">45</td><td class="tabular-nums">30 Min.</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:0;color:var(--ink-secondary);font-size:14px;">
+        <strong>Hinweise:</strong> Bitte arbeiten Sie ohne Wörterbuch. Ihre Antworten werden automatisch zwischengespeichert. Im Teil <strong>Hörverstehen</strong> kann Teil 1 einmal (1×), Teil 2 und Teil 3 jeweils bis zu zweimal (2×) abgespielt werden. Lesen Sie vor dem Start kurz die Aussagen durch.
+      </p>
+      <div class="name-row">
+        <div class="field-group">
+          <label for="studentName">Vor- und Nachname</label>
+          <input type="text" id="studentName" class="text-input" placeholder="Bitte Ihren Namen eingeben" autocomplete="name">
+        </div>
+        <button class="btn btn-primary" onclick="startTest()" style="min-width:170px;margin-bottom:10px;">Test starten →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet hidden" id="view-lv">
+    <div class="sheet-head">
+      <h2>1 · Leseverstehen</h2>
+      <p>20 Aufgaben (1–20) · insgesamt 75 Punkte</p>
+      <div class="sub-nav">
+        <button class="sub-pill active" data-sub="lv1" onclick="switchSub('lv','lv1')">Teil 1 (1–5)</button>
+        <button class="sub-pill" data-sub="lv2" onclick="switchSub('lv','lv2')">Teil 2 (6–10)</button>
+        <button class="sub-pill" data-sub="lv3" onclick="switchSub('lv','lv3')">Teil 3 (11–20)</button>
+      </div>
+    </div>
+    <div id="pane-lv1" class="sheet-body"></div>
+    <div id="pane-lv2" class="hidden"></div>
+    <div id="pane-lv3" class="hidden"></div>
+  </section>
+
+  <section class="sheet hidden" id="view-sb">
+    <div class="sheet-head">
+      <h2>2 · Sprachbausteine</h2>
+      <p>20 Aufgaben (21–40) · insgesamt 30 Punkte</p>
+      <div class="sub-nav">
+        <button class="sub-pill active" data-sub="sb1" onclick="switchSub('sb','sb1')">Teil 1 · a/b/c (21–30)</button>
+        <button class="sub-pill" data-sub="sb2" onclick="switchSub('sb','sb2')">Teil 2 · Wortkasten (31–40)</button>
+      </div>
+    </div>
+    <div id="pane-sb1" class="hidden"></div>
+    <div id="pane-sb2" class="hidden"></div>
+  </section>
+
+  <section class="sheet hidden" id="view-hv">
+    <div class="sheet-head">
+      <h2>3 · Hörverstehen</h2>
+      <p>20 Aufgaben (41–60) · insgesamt 75 Punkte · Audio integriert</p>
+      <div class="sub-nav">
+        <button class="sub-pill active" data-sub="hv1" onclick="switchSub('hv','hv1')">Teil 1 (41–45)</button>
+        <button class="sub-pill" data-sub="hv2" onclick="switchSub('hv','hv2')">Teil 2 (46–55)</button>
+        <button class="sub-pill" data-sub="hv3" onclick="switchSub('hv','hv3')">Teil 3 (56–60)</button>
+      </div>
+    </div>
+    <div id="pane-hv1" class="sheet-body"></div>
+    <div id="pane-hv2" class="sheet-body hidden"></div>
+    <div id="pane-hv3" class="sheet-body hidden"></div>
+  </section>
+
+  <section class="sheet hidden" id="view-sa">
+    <div class="sheet-head">
+      <h2>4 · Schriftlicher Ausdruck (Brief)</h2>
+      <p>Richtzeit: 30 Minuten · maximal 45 Punkte (Bewertung durch die Lehrkraft)</p>
+    </div>
+    <div id="pane-sa" class="sheet-body"></div>
+  </section>
+
+  <section class="sheet hidden" id="view-res">
+    <div class="sheet-head">
+      <h2>Auswertung · telc Deutsch B1</h2>
+      <p id="resSubtitle">Automatische Auswertung für Leseverstehen, Sprachbausteine und Hörverstehen</p>
+    </div>
+    <div id="pane-res" class="sheet-body"></div>
+  </section>
+</main>
+
+<!-- Native audio elements for maximum iOS 12 Safari reliability -->
+<audio id="aud-hv1" src="audio/teil1.mp3" preload="metadata" playsinline></audio>
+<audio id="aud-hv2" src="audio/teil2.mp3" preload="metadata" playsinline></audio>
+<audio id="aud-hv3" src="audio/teil3.mp3" preload="metadata" playsinline></audio>
+
+<footer class="bottom-bar hidden" id="bottomBar">
+  <div class="bottom-inner">
+    <button class="btn btn-secondary" id="btnPrev" onclick="navStep(-1)">← Zurück</button>
+    <span class="bottom-progress tabular-nums" id="bottomLabel">Leseverstehen · Teil 1</span>
+    <div>
+      <button class="btn btn-primary" id="btnNext" onclick="navStep(1)">Weiter →</button>
+      <button class="btn btn-primary hidden" id="btnSubmit" onclick="confirmSubmit()">Test abgeben</button>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var TEST_DATA = {"testId": "telc_b1_test3", "version": "1.0", "lv1": {"headlines": [{"id": "a", "text": "Handwerksbetriebe suchen dringend junge Auszubildende"}, {"id": "b", "text": "Immer mehr Jugendliche brechen ihr Studium ab"}, {"id": "c", "text": "Gemeinsame Autos helfen Pendlern in kleinen Städten"}, {"id": "d", "text": "Neue Regeln für Fahrradwege in deutschen Großstädten"}, {"id": "e", "text": "Warum viele Berufstätige abends zu wenig schlafen"}, {"id": "f", "text": "Früher Arbeitsbeginn macht jungen Menschen oft zu schaffen"}, {"id": "g", "text": "Freiwillige Feuerwehr freut sich über neue Mitglieder"}, {"id": "h", "text": "Immer weniger Menschen engagieren sich in Vereinen"}, {"id": "i", "text": "Per Smartphone-App günstig Essen vor dem Wegwerfen retten"}, {"id": "j", "text": "Supermärkte erhöhen Preise für frisches Obst und Gemüse"}], "texts": [{"nr": 1, "ans": "a", "tag": "Globalverstehen · Ausbildung/Beruf", "body": "Ob Elektriker, Bäcker oder Tischler: In vielen deutschen Regionen bleiben jedes Jahr tausende Ausbildungsplätze unbesetzt. Handwerkskammern starten daher neue Kampagnen an Schulen und laden Jugendliche zu kurzen Schnuppertagen in echte Werkstätten ein. Wer dort praktisch mitarbeitet, merkt oft schnell, dass moderne Handwerksberufe gute Aufstiegschancen und sichere Perspektiven bieten."}, {"nr": 2, "ans": "c", "tag": "Globalverstehen · Mobilität", "body": "Carsharing kennt man vor allem aus Metropolen wie Berlin oder Hamburg. Inzwischen setzen jedoch auch immer mehr Kleinstädte auf geteilte Fahrzeuge, die direkt am Bahnhof oder am Rathaus bereitstehen. Besonders für Bewohner, die nur selten ein eigenes Auto brauchen, ist das Angebot günstig und schont gleichzeitig die Umwelt sowie knappe Parkflächen."}, {"nr": 3, "ans": "f", "tag": "Globalverstehen · Gesundheit/Ausbildung", "body": "Viele Auszubildende im ersten Lehrjahr klagen darüber, dass ihnen der Start um sieben Uhr morgens extrem schwerfällt. Schlafforscher erklären, dass die innere Uhr junger Erwachsener biologisch später eingestellt ist als bei älteren Kollegen. Einige Betriebe testen deshalb flexiblere Anfangszeiten, damit die Nachwuchskräfte wacher und konzentrierter lernen können."}, {"nr": 4, "ans": "g", "tag": "Globalverstehen · Ehrenamt", "body": "Lange Zeit machten sich viele Gemeinden Sorgen um den Nachwuchs bei der freiwilligen Feuerwehr. Durch moderne Jugendgruppen, offene Übungstage und gezielte Ansprache in sozialen Medien hat sich dieser Trend vielerorts gedreht. Immer mehr junge Frauen und Männer lassen sich ausbilden, um im Notfall schnell helfen zu können und Teil einer starken Gemeinschaft zu sein."}, {"nr": 5, "ans": "i", "tag": "Globalverstehen · Alltag/Umwelt", "body": "Kurz vor Ladenschluss bleiben in Bäckereien und Restaurants oft noch viele frische Speisen übrig. Über spezielle Apps können Nutzerinnen und Nutzer diese Überraschungstüten zu einem deutlich reduzierten Preis reservieren und am Abend abholen. So sparen Kundinnen Geld, während die Betriebe deutlich weniger gute Lebensmittel entsorgen müssen."}]}, "lv2": {"title": "Duale Ausbildung in Deutschland: Theorie und Praxis unter einem Dach", "subtitle": "Rund die Hälfte aller Jugendlichen in Deutschland entscheidet sich nach der Schule für eine duale Berufsausbildung – und auch für internationale Bewerber wird dieses Modell immer attraktiver.", "author": "Markus Weber", "paragraphs": ["Das Besondere an der dualen Ausbildung ist die enge Verbindung von zwei Lernorten: dem Ausbildungsbetrieb und der Berufsschule. Drei bis vier Tage pro Woche arbeiten die Auszubildenden – kurz Azubis – direkt in einem Unternehmen, einer Klinik oder einer Werkstatt. An ein bis zwei Tagen oder in mehrwöchigen Blöcken besuchen sie die Berufsschule, wo sie das theoretische Fachwissen für ihren Beruf lernen.", "Je nach Beruf dauert eine duale Ausbildung in der Regel zwischen zwei und dreieinhalb Jahren. Anders als an vielen Universitäten müssen die Lernenden keine Studiengebühren zahlen, sondern erhalten vom ersten Monat an eine feste monatliche Ausbildungsvergütung. Die Höhe richtet sich nach Branche, Region und Ausbildungsjahr – in der Pflege oder in technischen Berufen steigt das Gehalt jedes Jahr spürbar an.", "„Am Anfang war vor allem die Fachsprache im Betrieb eine Herausforderung“, erzählt Minh, der vor zwei Jahren aus Vietnam nach München kam und heute eine Ausbildung zum Mechatroniker macht. „Die Kollegen sprechen im Alltag viel schneller als im Sprachkurs und benutzen manchmal Dialekt. Aber weil ich von Anfang an echte Aufgaben übernehmen durfte, habe ich mich nach wenigen Monaten sicher gefühlt.“", "Am Ende der Ausbildungszeit legen alle Azubis eine einheitliche Prüfung vor einer zuständigen Kammer ab, zum Beispiel der Industrie- und Handelskammer oder der Handwerkskammer. Wer besteht, hat sehr gute Chancen auf dem deutschen Arbeitsmarkt: Mehr als zwei Drittel der Absolventen werden direkt von ihrem Ausbildungsbetrieb in ein festes Arbeitsverhältnis übernommen."], "items": [{"nr": 6, "ans": "b", "tag": "Detailverstehen · Struktur", "q": "Was kennzeichnet die duale Ausbildung in Deutschland?", "opts": [["a", "Man lernt zuerst zwei Jahre nur Theorie und arbeitet erst danach im Betrieb."], ["b", "Man wechselt regelmäßig zwischen praktischer Arbeit im Betrieb und Unterricht in der Berufsschule."], ["c", "Man besucht nur abends nach der regulären Arbeit eine private Sprachschule."]]}, {"nr": 7, "ans": "c", "tag": "Detailverstehen · Finanzierung", "q": "Wie sieht die finanzielle Situation während der dualen Ausbildung aus?", "opts": [["a", "Die Auszubildenden müssen wie Studierende hohe Gebühren an die Berufsschule zahlen."], ["b", "Das Gehalt bleibt während der gesamten Ausbildungszeit in jedem Jahr genau gleich."], ["c", "Die Auszubildenden bekommen ab dem ersten Monat eine monatliche Vergütung vom Betrieb."]]}, {"nr": 8, "ans": "a", "tag": "Detailverstehen · Erfahrung", "q": "Was fand Minh zu Beginn seiner Ausbildung besonders schwierig?", "opts": [["a", "Das schnelle Sprechtempo, die Fachsprache und den Dialekt der Kollegen im Alltag."], ["b", "Dass er in den ersten Monaten überhaupt keine praktischen Aufgaben übernehmen durfte."], ["c", "Dass es in München keine passende Berufsschule für Mechatroniker gab."]]}, {"nr": 9, "ans": "c", "tag": "Detailverstehen · Abschluss", "q": "Wer nimmt die Abschlussprüfung am Ende der Ausbildung ab?", "opts": [["a", "Ausschließlich die direkten Arbeitskollegen im jeweiligen Betrieb."], ["b", "Die Lehrerinnen und Lehrer des Deutschkurses."], ["c", "Eine zuständige Kammer, etwa die Industrie- und Handelskammer oder die Handwerkskammer."]]}, {"nr": 10, "ans": "b", "tag": "Detailverstehen · Perspektive", "q": "Welche berufliche Perspektive haben Absolventen nach bestandener Prüfung?", "opts": [["a", "Nur etwa ein Drittel findet nach der Ausbildung eine feste Arbeitsstelle."], ["b", "Über zwei Drittel werden direkt von ihrem Ausbildungsbetrieb fest eingestellt."], ["c", "Die meisten müssen nach der Prüfung noch zwei Jahre unbezahlt im Ausland arbeiten."]]}]}, "lv3": {"situations": [{"nr": 11, "ans": "d", "tag": "Selektiv · Sprachkurs Abend", "text": "Sie machen tagsüber eine Ausbildung und suchen einen Deutschkurs B2, der abends stattfindet."}, {"nr": 12, "ans": "b", "tag": "Selektiv · WG-Zimmer möbliert", "text": "Ihre Cousine zieht nächsten Monat zum Studieren nach Köln und sucht ein möbliertes Zimmer in einer WG."}, {"nr": 13, "ans": "x", "tag": "Selektiv · Kein Treffer (Sonntag/Arzt)", "text": "Sie haben am Sonntag starke Zahnschmerzen und suchen eine Zahnarztpraxis, die sonntags regulär geöffnet hat."}, {"nr": 14, "ans": "f", "tag": "Selektiv · Nebenjob Wochenende", "text": "Sie möchten am Wochenende in einem Café arbeiten, um neben der Schule etwas Geld zu verdienen."}, {"nr": 15, "ans": "h", "tag": "Selektiv · Bewerbungstraining", "text": "Sie bereiten sich auf ein Vorstellungsgespräch vor und suchen professionelle Hilfe für Lebenslauf und Gespräch."}, {"nr": 16, "ans": "a", "tag": "Selektiv · Fahrrad gebraucht", "text": "Sie suchen ein günstiges gebrauchtes Damenfahrrad mit Licht für den täglichen Weg zur Arbeit."}, {"nr": 17, "ans": "j", "tag": "Selektiv · Kochkurs vegetarisch", "text": "Sie möchten am Samstag lernen, wie man schnelle vegetarische Gerichte für die Mittagspause kocht."}, {"nr": 18, "ans": "k", "tag": "Selektiv · Umzugshilfe Transporter", "text": "Sie ziehen am nächsten Samstag um und möchten einen kleinen Transporter ohne Fahrer für einen Tag mieten."}, {"nr": 19, "ans": "x", "tag": "Selektiv · Kein Treffer (Hund erlaubt)", "text": "Sie suchen eine Zweizimmerwohnung im Zentrum, in der auch Ihr großer Hund erlaubt ist."}, {"nr": 20, "ans": "l", "tag": "Selektiv · Nachhilfe Mathe", "text": "Ihr jüngerer Bruder hat Probleme in Mathematik in der 10. Klasse und braucht Einzelnachhilfe zu Hause."}], "ads": [{"id": "a", "title": "Radmarkt Süd – Gebrauchte Fahrräder geprüft", "body": "Große Auswahl an geprüften Damen- und Herrenrädern ab 120 Euro, komplett mit Licht und Schloss. Sofort fahrbereit! Mo–Sa 10–18 Uhr."}, {"id": "b", "title": "Helles WG-Zimmer in Köln-Ehrenfeld frei", "body": "Ab dem 1. des nächsten Monats vermieten wir ein 16 m² großes, komplett möbliertes Zimmer in unserer 3er-Studenten-WG. Miete: 460 € warm."}, {"id": "c", "title": "Deutsch-Intensivkurs B2 am Vormittag", "body": "Täglich Mo–Fr von 9:00 bis 12:30 Uhr. Ideal für Teilnehmende, die tagsüber frei haben. Start am Montag. Sprachinstitut Klartext."}, {"id": "d", "title": "VHS Abendkurs Deutsch B2 für Berufstätige", "body": "Sie arbeiten oder machen eine Ausbildung? Unser B2-Kurs findet Di und Do von 18:30 bis 20:45 Uhr statt. Kleine Gruppen, erfahrene Lehrkräfte."}, {"id": "e", "title": "Zahnarztpraxis Dr. Lindner – Moderne Behandlung", "body": "Wir sind Mo–Fr von 8:00 bis 19:00 Uhr sowie samstags von 9:00 bis 13:00 Uhr für Sie da. Sonntags geschlossen."}, {"id": "f", "title": "Café Morgensonne sucht Aushilfe (Sa/So)", "body": "Freundliche Unterstützung für Service und Kaffeetheke am Wochenende gesucht! Flexible Schichten, faire Bezahlung (Minijob). Auch für Schüler & Azubis."}, {"id": "g", "title": "Bäckerei Kraft sucht Fahrer in Vollzeit", "body": "Für unsere Lieferungen Mo–Fr ab 4:30 Uhr morgens suchen wir einen zuverlässigen Fahrer (Führerschein Klasse B). Keine Wochenendarbeit."}, {"id": "h", "title": "Karriere-Coaching: Fit fürs Vorstellungsgespräch", "body": "Wir prüfen Ihren Lebenslauf, schreiben mit Ihnen ein überzeugendes Anschreiben und trainieren echte Bewerbungsgespräche 1-zu-1. Termine nach Vereinbarung."}, {"id": "i", "title": "2-Zimmer-Wohnung in bester Zentrumslage", "body": "58 m², Balkon, ruhiges Haus, ab sofort frei. Miete: 790 € kalt. Hinweis: Haustiere sind in diesem Gebäude leider nicht gestattet."}, {"id": "j", "title": "Kochstudio Grün: Vegetarische Alltagsküche", "body": "Samstags-Workshop (11–15 Uhr): Schnelle, gesunde und fleischfreie Gerichte zum Mitnehmen ins Büro oder in die Schule. Inkl. Rezepte."}, {"id": "k", "title": "MietMobil24 – Transporter für Selbstfahrer", "body": "Umzug geplant? Mieten Sie unsere kompakten Transporter (Führerschein B genügt) stunden- oder tageweise – auch samstags ab 49 €/Tag."}, {"id": "l", "title": "Mathe-Profi kommt zu Ihnen nach Hause", "body": "Erfahrener Mathematikstudent gibt geduldige Einzelnachhilfe für die Klassen 7 bis 12 direkt bei Ihnen daheim. Erste Probestunde kostenlos!"}]}, "sb1": {"intro": "Lesen Sie den folgenden Text und entscheiden Sie, welches Wort (a, b oder c) in die jeweilige Lücke passt.", "salutation": "Liebe Hannah,", "paragraphs": ["vielen Dank für deine Nachricht! Ich freue mich riesig, [21] ich dir heute tolle Neuigkeiten schreiben kann: Ich habe endlich meinen Ausbildungsvertrag als Pflegefachmann unterschrieben! Nächsten Monat fängt mein neuer Alltag an, [22] ich schon ein bisschen nervös bin.", "Gestern war ich noch einmal in der Klinik, [23] meinen zukünftigen Ausbilder persönlich kennenzulernen. Er hat mir die ganze Station gezeigt und erklärt, wie die verschiedenen Schichten organisiert [24]. Alle Kollegen waren sehr freundlich und haben mir angeboten, mir in der ersten Woche bei allen Fragen zu helfen.", "Jetzt muss ich noch viele kleine Dinge erledigen. Zuerst möchte ich meine Unterlagen ordentlich [25], damit am ersten Arbeitstag nichts fehlt. Außerdem suche ich noch eine günstige Wohnung, [26] nicht so weit von der Klinik entfernt ist.", "Weißt du vielleicht, [27] es in deiner Nähe gerade ein freies Zimmer gibt? Wenn du etwas hörst, [28] ich mich über eine kurze Nachricht sehr freuen! Am Samstag habe ich frei – hast du Lust, dass wir uns auf einen Kaffee treffen, [29] ich dir alles in Ruhe erzählen kann? Ich bringe auch die Fotos [30] der Klinik mit.", "Bis ganz bald und liebe Grüße\nDein Nam"], "items": [{"nr": 21, "ans": "b", "tag": "Nebensatz · dass", "opts": [["a", "ob"], ["b", "dass"], ["c", "weil"]]}, {"nr": 22, "ans": "c", "tag": "Konzessivsatz · obwohl", "opts": [["a", "deshalb"], ["b", "denn"], ["c", "obwohl"]]}, {"nr": 23, "ans": "a", "tag": "Finalsatz · um … zu", "opts": [["a", "um"], ["b", "damit"], ["c", "ohne"]]}, {"nr": 24, "ans": "b", "tag": "Passiv · sind/werden", "opts": [["a", "haben"], ["b", "sind"], ["c", "seien"]]}, {"nr": 25, "ans": "c", "tag": "Trennbare Verben · Infinitiv", "opts": [["a", "vorbereitet"], ["b", "zu vorbereiten"], ["c", "vorbereiten"]]}, {"nr": 26, "ans": "a", "tag": "Relativpronomen · Feminin Nom.", "opts": [["a", "die"], ["b", "der"], ["c", "das"]]}, {"nr": 27, "ans": "b", "tag": "Indirekte Ja/Nein-Frage · ob", "opts": [["a", "dass"], ["b", "ob"], ["c", "wenn"]]}, {"nr": 28, "ans": "c", "tag": "Konjunktiv II · würde", "opts": [["a", "werde"], ["b", "wollte"], ["c", "würde"]]}, {"nr": 29, "ans": "a", "tag": "Finalsatz · damit", "opts": [["a", "damit"], ["b", "trotzdem"], ["c", "falls"]]}, {"nr": 30, "ans": "b", "tag": "Präposition + Dativ · von", "opts": [["a", "für"], ["b", "von"], ["c", "über"]]}]}, "sb2": {"intro": "Lesen Sie den folgenden Text und entscheiden Sie, welches Wort aus dem Kasten (a–o) in die Lücken 31–40 passt. Sie können jedes Wort nur einmal verwenden. Nicht alle Wörter passen in den Text.", "wordbank": [["a", "ab"], ["b", "außerdem"], ["c", "bevor"], ["d", "dankbar"], ["e", "deshalb"], ["f", "für"], ["g", "inklusive"], ["h", "interessiere"], ["i", "jedoch"], ["j", "könnten"], ["k", "monatlich"], ["l", "ob"], ["m", "trotz"], ["n", "über"], ["o", "wann"]], "salutation": "Sehr geehrte Damen und Herren,", "paragraphs": ["ich beginne [31] dem 1. September eine duale Ausbildung zum Elektroniker in Stuttgart und suche für diese Zeit ein Zimmer in einem Wohnheim. Im Internet habe ich gesehen, dass Ihr Azubi-Wohnheim noch Plätze frei hat, und [32] mich sehr für ein Einzelzimmer.", "Da ich bisher noch nicht in Stuttgart gewohnt habe, kenne ich mich in der Stadt noch nicht gut aus. [33] wäre es mir besonders wichtig, dass die S-Bahn gut zu Fuß erreichbar ist. Auf Ihrer Website steht, dass die Miete 390 Euro [34] beträgt. Mich würde noch interessieren, [35] in diesem Preis bereits alle Nebenkosten wie Strom, Heizung und Internet enthalten sind.", "[36] möchte ich gern wissen, welche Möbel im Zimmer vorhanden sind und ob es eine Gemeinschaftsküche gibt. [37] ich meinen Mietvertrag unterschreibe, würde ich mir das Wohnheim natürlich gern einmal persönlich ansehen. [38] Sie mir bitte mitteilen, [39] ein Besichtigungstermin in der nächsten Woche möglich wäre?", "Für eine baldige Antwort wäre ich Ihnen sehr [40].", "Mit freundlichen Grüßen\nNguyen Ngoc Minh"], "items": [{"nr": 31, "ans": "a", "tag": "Präposition Zeit · ab"}, {"nr": 32, "ans": "h", "tag": "Verb · mich interessieren"}, {"nr": 33, "ans": "e", "tag": "Konnektor · deshalb"}, {"nr": 34, "ans": "k", "tag": "Adverb · monatlich"}, {"nr": 35, "ans": "l", "tag": "Indirekte Frage · ob"}, {"nr": 36, "ans": "b", "tag": "Konnektor · außerdem"}, {"nr": 37, "ans": "c", "tag": "Temporalsatz · bevor"}, {"nr": 38, "ans": "j", "tag": "Höfliche Bitte · Könnten"}, {"nr": 39, "ans": "o", "tag": "Indirekte W-Frage · wann"}, {"nr": 40, "ans": "d", "tag": "Schlussformel · dankbar"}]}, "hv1": {"instruction": "Sie hören nun fünf kurze Äußerungen zum Thema „Sport und Bewegung im Alltag“. Sie hören diese Aufnahme genau einmal (1×). Alle Pausen zwischen den Sprechern sind bereits enthalten. Entscheiden Sie, ob die Aussagen 41 bis 45 richtig (+) oder falsch (–) sind.", "items": [{"nr": 41, "ans": "-", "tag": "HV1 · Früher war sie dort angemeldet; heute fährt sie stattdessen ", "text": "Sprecherin 1 trainiert nach der Arbeit fast jeden Abend im Fitnessstudio."}, {"nr": 42, "ans": "+", "tag": "HV1 · Alleine zu trainieren fällt ihm schwer; deshalb spielt er zw", "text": "Sprecher 2 treibt am liebsten in einer Gruppe Sport, um motiviert zu bleiben."}, {"nr": 43, "ans": "+", "tag": "HV1 · Ihre Rückenschmerzen sind seit dem regelmäßigen Schwimmen ko", "text": "Bei Sprecherin 3 hat das regelmäßige Schwimmen gegen ihre Rückenschmerzen geholfen."}, {"nr": 44, "ans": "-", "tag": "HV1 · Er sagt: „Für mich ist das überhaupt nichts.“ Er macht liebe", "text": "Sprecher 4 möchte bald zusammen mit seinen Freunden an einem Marathon teilnehmen."}, {"nr": 45, "ans": "+", "tag": "HV1 · Sie macht jeden Mittag 20 Minuten Yoga mit einem Online-Vide", "text": "Sprecherin 5 macht mittags zu Hause Yoga mithilfe von Videos im Internet."}], "transcript": ["Sprecherin 1: Nummer eins. Früher war ich im Fitnessstudio angemeldet, aber nach einem langen Arbeitstag hatte ich abends meistens keine Energie mehr dorthin zu fahren. Seit einem halben Jahr fahre ich stattdessen jeden Tag mit dem Fahrrad ins Büro – das sind zwanzig Minuten hin und zwanzig Minuten zurück. So bewege ich mich regelmäßig, ohne extra Zeit zu verlieren.", "Sprecher 2: Nummer zwei. Alleine zu trainieren fällt mir extrem schwer, weil ich schnell Ausreden finde. Deshalb spiele ich zweimal in der Woche abends in einem kleinen Verein Volleyball. Dort geht es gar nicht um große Turniere, sondern darum, zusammen Spaß zu haben und danach noch kurz etwas zu trinken.", "Sprecherin 3: Nummer drei. Als ich vor zwei Jahren wegen Rückenschmerzen beim Arzt war, hat er mir Schwimmen empfohlen. Anfangs bin ich nur widerwillig ins Hallenbad gegangen, weil mir das Wasser oft zu kalt war. Inzwischen schwimme ich dreimal pro Woche morgens vor der Arbeit eine halbe Stunde und meine Rückenschmerzen sind komplett verschwunden.", "Sprecher 4: Nummer vier. Viele meiner Freunde laufen regelmäßig Marathon und posten jeden Kilometer in einer App. Für mich ist das überhaupt nichts. Mir reicht es völlig, am Wochenende mit meinem Hund lange Spaziergänge im Wald zu machen. Ich finde, Bewegung muss kein Wettbewerb sein.", "Sprecherin 5: Nummer fünf. Seit ich im Homeoffice arbeite, sitze ich oft acht Stunden fast ohne Pause vor dem Bildschirm. Deshalb mache ich seit kurzem jeden Mittag zwanzig Minuten Yoga mit einem Online-Video direkt im Wohnzimmer. Eine teure Mitgliedschaft brauche ich dafür nicht, und nachmittags bin ich wieder viel konzentrierter."]}, "hv2": {"instruction": "Sie hören ein Radiointerview zum Thema „Reparatur-Café“. Alle Pausen und die komplette zweite Wiederholung sind bereits in der Aufnahme enthalten (1× Play drücken). Entscheiden Sie, ob die Aussagen 46 bis 55 richtig (+) oder falsch (–) sind.", "items": [{"nr": 46, "ans": "+", "tag": "HV2 · „Auslöser war meine eigene Kaffeemaschine … es war nur ein k", "text": "Die Idee zum Reparatur-Café entstand, weil Herr Bergmanns eigene Kaffeemaschine kaputt war."}, {"nr": 47, "ans": "-", "tag": "HV2 · Es kamen Rentner, Elektriker und „auch zwei Studentinnen“.", "text": "Beim ersten Treffen meldeten sich ausschließlich ältere Rentner als Helfer."}, {"nr": 48, "ans": "-", "tag": "HV2 · Die Stadt stellt den Raum im Bürgerhaus „kostenlos“ zur Verf", "text": "Das Reparatur-Café muss der Stadt eine hohe Miete für den Raum im Bürgerhaus zahlen."}, {"nr": 49, "ans": "-", "tag": "HV2 · Es öffnet „immer am ersten Samstag im Monat von zehn bis fün", "text": "Das Reparatur-Café ist an jedem Samstag im Monat geöffnet."}, {"nr": 50, "ans": "+", "tag": "HV2 · Eine Schneiderin im Team tauscht Reißverschlüsse an Jacken u", "text": "Seit dem letzten Jahr können im Reparatur-Café auch kaputte Kleidungsstücke repariert werden."}, {"nr": 51, "ans": "+", "tag": "HV2 · Es ist Hilfe zur Selbsthilfe: Die Besucher setzen sich an de", "text": "Die Besucher bleiben während der Reparatur am Tisch und helfen oft selbst mit."}, {"nr": 52, "ans": "-", "tag": "HV2 · Spezielle Ersatzteile müssen „die Eigentümer selbst“ bezahle", "text": "Wenn ein neues Ersatzteil nötig ist, übernimmt die Kasse des Reparatur-Cafés alle Kosten."}, {"nr": 53, "ans": "+", "tag": "HV2 · Ungefähr 70 Prozent der Geräte funktionieren danach wieder e", "text": "Mehr als die Hälfte der mitgebrachten Geräte kann erfolgreich repariert werden."}, {"nr": 54, "ans": "+", "tag": "HV2 · Bei sehr billigen Produkten ist das Gehäuse fest verklebt un", "text": "Manche sehr günstigen Geräte lassen sich nicht öffnen, weil sie fest verklebt sind."}, {"nr": 55, "ans": "+", "tag": "HV2 · Ab Herbst ist einmal im Monat ein Kurs für Jugendliche zu ei", "text": "Ab Herbst soll ein monatlicher Fahrrad-Reparaturkurs für Jugendliche starten."}], "transcript": ["Moderatorin: Herzlich willkommen zu unserem Stadtradio! Heute zu Gast ist Tobias Bergmann, der vor vier Jahren das erste Reparatur-Café in unserer Region gegründet hat. Herr Bergmann, wie kamen Sie auf diese Idee?", "Tobias Bergmann: Hallo und vielen Dank für die Einladung! Auslöser war meine eigene Kaffeemaschine. Sie war erst drei Jahre alt, und im Geschäft sagte man mir, eine Reparatur würde mehr kosten als ein neues Gerät. Das hat mich so geärgert, dass ich sie selbst geöffnet habe – es war nur ein kleines Kabel locker.", "Moderatorin: Und daraufhin haben Sie sofort das Reparatur-Café eröffnet?", "Tobias Bergmann: Nicht ganz allein. Ich habe über eine Anzeige im Lokalblatt andere handwerklich interessierte Leute gesucht. Zu unserem ersten Treffen kamen gleich neun Helfer – Rentner, Elektriker, aber auch zwei Studentinnen. Die Stadt hat uns kostenlos einen großen Raum im Bürgerhaus zur Verfügung gestellt.", "Moderatorin: Wann hat das Reparatur-Café geöffnet, und was bringen die Besucher am häufigsten vorbei?", "Tobias Bergmann: Wir öffnen immer am ersten Samstag im Monat von zehn bis fünfzehn Uhr. Am häufigsten bringen die Menschen kleine Haushaltsgeräte wie Toaster, Staubsauger oder Lampen. Seit letztem Jahr haben wir aber auch eine Schneiderin im Team, die Reißverschlüsse an Jacken und Hosen austauscht.", "Moderatorin: Geben die Besucher ihre kaputten Sachen einfach ab und holen sie später wieder ab?", "Tobias Bergmann: Nein, genau das ist uns besonders wichtig: Wir sind keine klassische Werkstatt, sondern helfen zur Selbsthilfe. Die Besucher setzen sich mit uns an den Tisch, schauen zu und schrauben oft selbst mit. Währenddessen gibt es kostenlosen Kaffee und selbst gebackenen Kuchen.", "Moderatorin: Müssen die Gäste für die Reparatur etwas bezahlen?", "Tobias Bergmann: Die Hilfe selbst ist völlig kostenlos. Wer zufrieden ist, darf gern eine kleine Spende in unsere Kasse werfen, damit wir neues Werkzeug kaufen können. Nur wenn ein spezielles Ersatzteil bestellt werden muss, bezahlen die Eigentümer dieses Teil selbst.", "Moderatorin: Und wie hoch ist Ihre Erfolgsquote? Lässt sich wirklich fast alles retten?", "Tobias Bergmann: Ungefähr siebzig Prozent der Geräte funktionieren danach wieder einwandfrei. Bei sehr billigen neuen Produkten ist es manchmal leider unmöglich, weil das Gehäuse fest verklebt ist und beim Öffnen zerbricht. Trotzdem freuen sich fast alle Gäste, weil sie bei uns neue Nachbarn kennenlernen.", "Moderatorin: Haben Sie Pläne für die nächsten Monate?", "Tobias Bergmann: Ja! Ab Herbst möchten wir zusätzlich einmal im Monat einen kleinen Kurs für Jugendliche anbieten, damit sie lernen, einfache Fahrradreparaturen selbst durchzuführen. Dafür suchen wir übrigens noch zwei freiwillige Helfer mit Fahrrad-Erfahrung.", "Moderatorin: Eine wunderbare Initiative! Herr Bergmann, herzlichen Dank für das Gespräch."]}, "hv3": {"instruction": "Sie hören fünf kurze Mitteilungen aus dem Alltag. Jede Mitteilung wird in der Aufnahme automatisch zweimal hintereinander abgespielt (1× Play drücken). Entscheiden Sie, ob die Aussagen 56 bis 60 richtig (+) oder falsch (–) sind.", "items": [{"nr": 56, "ans": "-", "tag": "HV3 · Miriam sitzt in einer Besprechung und schafft es nicht vorhe", "text": "Miriam und Lukas gehen heute Abend vor dem Theater noch gemeinsam essen."}, {"nr": 57, "ans": "+", "tag": "HV3 · „ab sechzehn Uhr alle Vollkornbrote zum halben Preis“ (= 50 ", "text": "Im Supermarkt bekommt man ab 16 Uhr alle Vollkornbrote um fünfzig Prozent günstiger."}, {"nr": 58, "ans": "-", "tag": "HV3 · Der 8-km-Stau ist auf der A8 Richtung München; auf der A9 lä", "text": "Auf der Autobahn A9 Richtung Nürnberg gibt es derzeit acht Kilometer Stau."}, {"nr": 59, "ans": "+", "tag": "HV3 · Neuer Raum 12 im Nebengebäude, aber die Zeit bleibt unveränd", "text": "Der Deutschkurs B1 am Donnerstag findet diese Woche in einem anderen Raum, aber zur gleichen Uhrzeit statt."}, {"nr": 60, "ans": "+", "tag": "HV3 · Das Hallenbad bleibt bis 21 Uhr geöffnet und die heutige Ein", "text": "Gäste des Freibads dürfen nach 17:30 Uhr mit demselben Ticket kostenlos im Hallenbad weiterschwimmen."}], "transcript": ["Mitteilung 1 (Anrufbeantworter): Nummer eins. Hallo Lukas, hier ist Miriam. Ich rufe wegen unserer Theaterkarten für heute Abend an. Ich sitze leider noch in einer wichtigen Besprechung und schaffe es nicht, vor dem Stück mit dir essen zu gehen. Wir treffen uns also erst um neunzehn Uhr fünfundvierzig direkt am Haupteingang des Theaters. Deine Karte habe ich schon in der Tasche!", "Mitteilung 2 (Supermarkt-Durchsage): Nummer zwei. Liebe Kundinnen und Kunden, eine kurze Information aus unserer Bäckereiabteilung: Wegen einer technischen Störung im Backofen können wir heute Nachmittag leider keine frischen Laugenbrezeln anbieten. Als kleines Dankeschön für Ihr Verständnis erhalten Sie aber ab sechzehn Uhr alle Vollkornbrote zum halben Preis.", "Mitteilung 3 (Verkehrsfunk): Nummer drei. Und hier die aktuellen Verkehrsmeldungen: Auf der Autobahn A8 Richtung München gibt es zwischen Augsburg-Ost und Dachau wegen eines liegengebliebenen Lastwagens acht Kilometer Stau. Autofahrer werden gebeten, das Gebiet über die Bundesstraße zu umfahren. Auf der A9 Richtung Nürnberg läuft der Verkehr dagegen wieder völlig frei.", "Mitteilung 4 (Sprachschule): Nummer vier. Guten Tag, hier ist das Sekretariat der Volkshochschule Nord. Eine Nachricht für die Teilnehmenden des Deutschkurses B1 am Donnerstagabend: Wegen Renovierungsarbeiten im Hauptgebäude findet Ihr Unterricht diese Woche nicht in Raum 204 statt, sondern im Nebengebäude in Raum 12 im Erdgeschoss. Die Unterrichtszeit bleibt unverändert von achtzehn bis einundzwanzig Uhr.", "Mitteilung 5 (Freibad-Durchsage): Nummer fünf. Achtung, liebe Badegäste im Freibad Sonnenschein! Da für den späten Nachmittag ein starkes Gewitter gemeldet ist, schließen alle Außenbecken heute bereits um siebzehn Uhr dreißig statt um zwanzig Uhr. Unser Hallenbad nebenan bleibt jedoch normal bis einundzwanzig Uhr geöffnet – Ihre heutige Eintrittskarte gilt dort ohne Aufpreis weiter."]}, "schreiben": {"context": "Ihr neuer Kollege Markus aus Ihrem Ausbildungsbetrieb hat Ihnen folgende E-Mail geschickt:", "letter": "Hallo,\n\nherzlich willkommen bei uns im Betrieb! Am kommenden Samstag organisieren wir ein kleines Kennenlerntreffen für alle neuen Auszubildenden. Es wäre super, wenn du auch dabei bist – so kannst du die anderen schon vor der ersten Berufsschulwoche ganz entspannt kennenlernen.\n\nSag mir bitte bis Donnerstag kurz Bescheid, ob du kommst!\n\nViele Grüße\nMarkus", "leitpunkte": ["sich für die Einladung bedanken und zusagen", "fragen, ob Sie etwas zu essen oder zu trinken mitbringen sollen", "nach dem genauen Treffpunkt und der besten Verbindung mit öffentlichen Verkehrsmitteln fragen", "fragen, wie lange das Treffen ungefähr dauert, und kurz erklären, warum das für Sie wichtig ist"], "note": "Schreiben Sie kompakt, klar und ohne Abschweifen (ca. 130–150 Wörter, maximal 30 Minuten). Achten Sie besonders auf die korrekte Verbposition in Nebensätzen und indirekten Fragen!"}};
+var STORAGE_KEY = "telc_b1_test3_web_v1";
+var MAX_PLAYS = { hv1: 1, hv2: 1, hv3: 1 };
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbyqe0Zie9x328b-Tdm0PPPAHqdBhrA-NZJeJCmv7zBO2pO8w0etcqi6dOgcbVkcKXrQhQ/exec";
+var TEACHER_CODE = "telc2027";
+
+var STEPS = [
+  { sec: "lv", sub: "lv1", label: "Leseverstehen · Teil 1" },
+  { sec: "lv", sub: "lv2", label: "Leseverstehen · Teil 2" },
+  { sec: "lv", sub: "lv3", label: "Leseverstehen · Teil 3" },
+  { sec: "sb", sub: "sb1", label: "Sprachbausteine · Teil 1" },
+  { sec: "sb", sub: "sb2", label: "Sprachbausteine · Teil 2" },
+  { sec: "hv", sub: "hv1", label: "Hörverstehen · Teil 1" },
+  { sec: "hv", sub: "hv2", label: "Hörverstehen · Teil 2" },
+  { sec: "hv", sub: "hv3", label: "Hörverstehen · Teil 3" },
+  { sec: "sa", sub: "sa",  label: "Schreiben · Brief" }
+];
+
+var state = {
+  started: false,
+  submitted: false,
+  studentName: "",
+  startedAt: null,
+  submittedAt: null,
+  currentSec: "lv",
+  currentSub: { lv: "lv1", sb: "sb1", hv: "hv1", sa: "sa" },
+  answers: {},
+  letter: "",
+  leitChecks: [false, false, false, false],
+  secTime: { lv: 0, sb: 0, hv: 0, sa: 0 },
+  audioLog: { hv1: { plays: 0, resumes: 0, ended: false }, hv2: { plays: 0, resumes: 0, ended: false }, hv3: { plays: 0, resumes: 0, ended: false } },
+  activeGapSb1: 21,
+  activeGapSb2: 31
+};
+
+var audioPlayers = {};
+var timerInterval = null;
+var teacherUnlocked = false;
+
+function initAudio() {
+  ["hv1", "hv2", "hv3"].forEach(function(k) {
+    var a = document.getElementById("aud-" + k);
+    if (!a) return;
+    a.addEventListener("playing", function() {
+      if (!a._countedCurrentPlay) {
+        a._countedCurrentPlay = true;
+        if (state.audioLog[k].plays === 0 || state.audioLog[k].ended) {
+          state.audioLog[k].plays += 1;
+          state.audioLog[k].ended = false;
+        } else {
+          state.audioLog[k].resumes = (state.audioLog[k].resumes || 0) + 1;
+        }
+        saveState();
+      }
+      updateAudioUI(k);
+    });
+    a.addEventListener("pause", function() {
+      a._countedCurrentPlay = false;
+      updateAudioUI(k);
+    });
+    a.addEventListener("timeupdate", function() { updateAudioUI(k); });
+    a.addEventListener("loadedmetadata", function() { updateAudioUI(k); });
+    a.addEventListener("ended", function() {
+      a._countedCurrentPlay = false;
+      state.audioLog[k].ended = true;
+      saveState();
+      updateAudioUI(k);
+    });
+    a.addEventListener("error", function() {
+      a._countedCurrentPlay = false;
+      showToast("Audio konnte nicht geladen werden. Bitte Verbindung prüfen und erneut tippen.");
+      updateAudioUI(k);
+    });
+    audioPlayers[k] = a;
+  });
+}
+
+function loadState() {
+  try {
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      for (var k in parsed) {
+        if (Object.prototype.hasOwnProperty.call(parsed, k)) state[k] = parsed[k];
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function fmtTime(sec) {
+  var s = Math.max(0, Math.floor(sec || 0));
+  var m = Math.floor(s / 60);
+  var r = s % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+}
+
+function showToast(msg) {
+  var t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tid);
+  t._tid = setTimeout(function() { t.classList.remove("show"); }, 2600);
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(function() {
+    if (!state.started || state.submitted) return;
+    if (typeof state.secTime[state.currentSec] === "number") {
+      state.secTime[state.currentSec] += 1;
+    }
+    var total = state.secTime.lv + state.secTime.sb + state.secTime.hv + state.secTime.sa;
+    document.getElementById("globalTimer").textContent = fmtTime(total);
+    if (total % 10 === 0) saveState();
+  }, 1000);
+}
+
+function startTest() {
+  var nameVal = document.getElementById("studentName").value.trim();
+  if (!nameVal) {
+    showToast("Bitte geben Sie zuerst Ihren Namen ein.");
+    document.getElementById("studentName").focus();
+    return;
+  }
+  state.studentName = nameVal;
+  state.started = true;
+  if (!state.startedAt) state.startedAt = new Date().toISOString();
+  saveState();
+  enterExamUI();
+}
+
+function enterExamUI() {
+  document.getElementById("view-welcome").classList.add("hidden");
+  document.getElementById("sectionTabsWrap").classList.remove("hidden");
+  document.getElementById("bottomBar").classList.remove("hidden");
+  if (state.submitted) {
+    document.getElementById("tab-res").classList.remove("hidden");
+  }
+  renderAll();
+  switchSection(state.submitted ? "res" : state.currentSec);
+  startTimer();
+  updateCounters();
+}
+
+function switchSection(sec) {
+  state.currentSec = sec;
+  ["lv", "sb", "hv", "sa", "res"].forEach(function(s) {
+    document.getElementById("view-" + s).classList.toggle("hidden", s !== sec);
+  });
+  var tabs = document.querySelectorAll(".sec-tab");
+  for (var i = 0; i < tabs.length; i++) {
+    tabs[i].classList.toggle("active", tabs[i].getAttribute("data-sec") === sec);
+  }
+  if (sec === "lv" || sec === "sb" || sec === "hv") {
+    switchSub(sec, state.currentSub[sec]);
+  }
+  if (sec === "res") {
+    renderResults();
+  }
+  updateBottomBar();
+  saveState();
+  window.scrollTo(0, 0);
+}
+
+function switchSub(sec, sub) {
+  state.currentSub[sec] = sub;
+  var view = document.getElementById("view-" + sec);
+  var pills = view.querySelectorAll(".sub-pill");
+  for (var i = 0; i < pills.length; i++) {
+    pills[i].classList.toggle("active", pills[i].getAttribute("data-sub") === sub);
+  }
+  var map = { lv: ["lv1", "lv2", "lv3"], sb: ["sb1", "sb2"], hv: ["hv1", "hv2", "hv3"] };
+  map[sec].forEach(function(id) {
+    document.getElementById("pane-" + id).classList.toggle("hidden", id !== sub);
+  });
+  updateBottomBar();
+  saveState();
+  window.scrollTo(0, 0);
+}
+
+function getCurrentStepIndex() {
+  if (state.currentSec === "res") return STEPS.length;
+  var sub = state.currentSec === "sa" ? "sa" : state.currentSub[state.currentSec];
+  for (var i = 0; i < STEPS.length; i++) {
+    if (STEPS[i].sec === state.currentSec && STEPS[i].sub === sub) return i;
+  }
+  return 0;
+}
+
+function navStep(delta) {
+  var idx = getCurrentStepIndex();
+  var next = idx + delta;
+  if (next < 0 || next >= STEPS.length) return;
+  var target = STEPS[next];
+  state.currentSub[target.sec] = target.sub;
+  switchSection(target.sec);
+}
+
+function updateBottomBar() {
+  var bar = document.getElementById("bottomBar");
+  if (state.currentSec === "res") {
+    bar.classList.add("hidden");
+    return;
+  }
+  bar.classList.remove("hidden");
+  var idx = getCurrentStepIndex();
+  var isFirst = idx <= 0;
+  var isLast = idx >= STEPS.length - 1;
+  document.getElementById("btnPrev").disabled = isFirst;
+  document.getElementById("bottomLabel").textContent = (idx >= 0 ? STEPS[idx].label : "") + " (" + (idx + 1) + "/" + STEPS.length + ")";
+  document.getElementById("btnNext").classList.toggle("hidden", isLast);
+  document.getElementById("btnSubmit").classList.toggle("hidden", !isLast || state.submitted);
+}
+
+function setAnswer(nr, val) {
+  if (state.submitted) return;
+  state.answers[nr] = val;
+  saveState();
+  updateCounters();
+  if (nr <= 5) renderLV1();
+  else if (nr <= 10) renderLV2();
+  else if (nr <= 20) renderLV3();
+  else if (nr <= 30) renderSB1();
+  else if (nr <= 40) renderSB2();
+  else if (nr <= 45) renderHV("hv1");
+  else if (nr <= 55) renderHV("hv2");
+  else renderHV("hv3");
+}
+
+function countRange(a, b) {
+  var c = 0;
+  for (var i = a; i <= b; i++) if (state.answers[i]) c++;
+  return c;
+}
+
+function wordCount(str) {
+  var t = (str || "").trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+
+function updateCounters() {
+  var lv = countRange(1, 20);
+  var sb = countRange(21, 40);
+  var hv = countRange(41, 60);
+  var total = lv + sb + hv;
+  var wc = wordCount(state.letter);
+  document.getElementById("cnt-lv").textContent = lv + "/20";
+  document.getElementById("cnt-sb").textContent = sb + "/20";
+  document.getElementById("cnt-hv").textContent = hv + "/20";
+  document.getElementById("cnt-sa").textContent = wc + " W.";
+  document.getElementById("globalProgress").textContent = total + "/60";
+  var totalSec = state.secTime.lv + state.secTime.sb + state.secTime.hv + state.secTime.sa;
+  document.getElementById("globalTimer").textContent = fmtTime(totalSec);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* LV1 */
+function renderLV1() {
+  var used = {};
+  for (var n = 1; n <= 5; n++) if (state.answers[n]) used[state.answers[n]] = true;
+  var html = '<p style="margin:0 0 12px;color:var(--ink-secondary);">Lesen Sie zuerst die 10 Überschriften (a–j). Lesen Sie dann die 5 Texte (1–5) und wählen Sie die passende Überschrift.</p>';
+  html += '<ul class="headline-list">';
+  TEST_DATA.lv1.headlines.forEach(function(h) {
+    html += '<li class="headline-item ' + (used[h.id] ? 'used' : '') + '"><span class="letter-tag">' + h.id + ')</span><span>' + esc(h.text) + '</span></li>';
+  });
+  html += '</ul>';
+  TEST_DATA.lv1.texts.forEach(function(t) {
+    var cur = state.answers[t.nr] || "";
+    html += '<div class="item-block"><div class="item-header"><span class="item-nr ' + (cur ? 'answered' : '') + '">Text ' + t.nr + '</span><span style="font-size:13px;color:var(--ink-secondary);font-weight:600;">' + (cur ? 'Gewählt: ' + cur.toUpperCase() : 'Noch offen') + '</span></div>';
+    html += '<div class="reading-passage">' + esc(t.body).replace(/\n/g, '<br>') + '</div>';
+    if (t.chart) {
+      html += '<div class="mini-chart"><div class="mini-chart-title">' + esc(t.chart.title) + '</div><div class="mini-chart-cols">';
+      t.chart.groups.forEach(function(g) {
+        html += '<div><div style="font-weight:700;margin-bottom:4px;color:var(--brand-deep);">' + esc(g.label) + '</div><table>';
+        g.rows.forEach(function(r) { html += '<tr><td>' + esc(r[0]) + '</td><td class="tabular-nums">' + esc(r[1]) + '</td></tr>'; });
+        html += '</table></div>';
+      });
+      html += '</div></div>';
+    }
+    html += '<div class="pill-picker">';
+    TEST_DATA.lv1.headlines.forEach(function(h) {
+      var sel = cur === h.id;
+      var usedOther = !sel && used[h.id];
+      html += '<button class="pick-btn ' + (sel ? 'selected' : '') + ' ' + (usedOther ? 'used-elsewhere' : '') + '"' + (state.submitted ? ' disabled' : '') + ' onclick="setAnswer(' + t.nr + ',\'' + h.id + '\')">' + h.id + '</button>';
+    });
+    html += '</div></div>';
+  });
+  document.getElementById("pane-lv1").innerHTML = html;
+}
+
+/* LV2 */
+var lv2MobileTab = "text";
+function setLv2MobileTab(t) { lv2MobileTab = t; renderLV2(); }
+function renderLV2() {
+  var d = TEST_DATA.lv2;
+  var html = '<div class="mobile-pane-switch"><button class="sub-pill ' + (lv2MobileTab === 'text' ? 'active' : '') + '" style="flex:1;" onclick="setLv2MobileTab(\'text\')">Lesetext</button><button class="sub-pill ' + (lv2MobileTab === 'q' ? 'active' : '') + '" style="flex:1;margin-right:0;" onclick="setLv2MobileTab(\'q\')">Aufgaben 6–10 (' + countRange(6,10) + '/5)</button></div>';
+  html += '<div class="split-grid"><div class="split-left"><div class="reading-passage"><div class="article-byline">' + esc(d.author) + '</div><h3 class="article-title">' + esc(d.title) + '</h3><p class="article-sub">' + esc(d.subtitle) + '</p>' + d.paragraphs.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>';
+  html += '<div class="split-right"><p style="margin:0 0 14px;color:var(--ink-secondary);font-size:14px;">Entscheiden Sie, welche Lösung (a, b oder c) richtig ist.</p>';
+  d.questions.forEach(function(q) {
+    var cur = state.answers[q.nr] || "";
+    html += '<div class="item-block"><div class="item-header"><span class="item-nr ' + (cur ? 'answered' : '') + '">Aufgabe ' + q.nr + '</span></div><div style="font-weight:600;font-size:15.5px;">' + esc(q.stem) + '</div><div class="opt-list">';
+    ["a", "b", "c"].forEach(function(k) {
+      html += '<button class="opt-row ' + (cur === k ? 'selected' : '') + '"' + (state.submitted ? ' disabled' : '') + ' onclick="setAnswer(' + q.nr + ',\'' + k + '\')"><span class="opt-key">' + k + ')</span><span>' + esc(q.opts[k]) + '</span></button>';
+    });
+    html += '</div></div>';
+  });
+  html += '</div></div>';
+  document.getElementById("pane-lv2").innerHTML = html;
+  applyMobileSplitVisibility("pane-lv2", lv2MobileTab);
+}
+
+function applyMobileSplitVisibility(paneId, activeTab) {
+  if (window.innerWidth > 860) return;
+  var pane = document.getElementById(paneId);
+  var left = pane.querySelector(".split-left");
+  var right = pane.querySelector(".split-right");
+  if (!left || !right) return;
+  left.classList.toggle("hidden", activeTab !== "text");
+  right.classList.toggle("hidden", activeTab !== "q");
+}
+
+/* LV3 */
+var lv3MobileTab = "q";
+function setLv3MobileTab(t) { lv3MobileTab = t; renderLV3(); }
+function renderLV3() {
+  var used = {};
+  for (var i = 11; i <= 20; i++) if (state.answers[i] && state.answers[i] !== "x") used[state.answers[i]] = true;
+  var letters = ["a","b","c","d","e","f","g","h","i","j","k","l","x"];
+  var html = '<div class="mobile-pane-switch"><button class="sub-pill ' + (lv3MobileTab === 'q' ? 'active' : '') + '" style="flex:1;" onclick="setLv3MobileTab(\'q\')">Situationen 11–20 (' + countRange(11,20) + '/10)</button><button class="sub-pill ' + (lv3MobileTab === 'text' ? 'active' : '') + '" style="flex:1;margin-right:0;" onclick="setLv3MobileTab(\'text\')">Anzeigen a–l</button></div>';
+  html += '<div class="split-grid"><div class="split-left" style="padding:0;"><div style="padding:14px 16px;background:var(--az-1);border-bottom:1px solid var(--border-subtle);font-size:14px;color:var(--ink-secondary);"><strong>Anzeigen a–l</strong> (Jede Anzeige nur einmal.)</div><div class="ads-grid">';
+  TEST_DATA.lv3.ads.forEach(function(ad) {
+    html += '<div class="ad-cell" style="' + (used[ad.id] ? 'background:var(--az-2);opacity:0.78;' : '') + '"><div class="ad-head"><span class="ad-badge">' + ad.id + '</span><span class="ad-title">' + esc(ad.title) + '</span></div><div class="ad-lines">' + ad.lines.map(esc).join('<br>') + '</div></div>';
+  });
+  html += '</div></div><div class="split-right"><p style="margin:0 0 14px;color:var(--ink-secondary);font-size:14px;">Welche Anzeige (a–l) passt zu welcher Situation? Keine passende Anzeige = <strong>x</strong>.</p>';
+  TEST_DATA.lv3.situations.forEach(function(s) {
+    var cur = state.answers[s.nr] || "";
+    html += '<div class="item-block"><div class="item-header"><span class="item-nr ' + (cur ? 'answered' : '') + '">' + s.nr + '</span><span style="font-size:13px;color:var(--ink-secondary);font-weight:600;">' + (cur ? (cur === 'x' ? 'Gewählt: x' : 'Anzeige ' + cur) : 'Noch offen') + '</span></div><div style="font-size:15px;">' + esc(s.text) + '</div><div class="pill-picker">';
+    letters.forEach(function(lt) {
+      var sel = cur === lt;
+      var usedOther = lt !== "x" && !sel && used[lt];
+      html += '<button class="pick-btn ' + (sel ? 'selected' : '') + ' ' + (usedOther ? 'used-elsewhere' : '') + '"' + (state.submitted ? ' disabled' : '') + ' onclick="setAnswer(' + s.nr + ',\'' + lt + '\')">' + lt + '</button>';
+    });
+    html += '</div></div>';
+  });
+  html += '</div></div>';
+  document.getElementById("pane-lv3").innerHTML = html;
+  applyMobileSplitVisibility("pane-lv3", lv3MobileTab);
+}
+
+/* SB1 */
+function selectGapSb1(nr) { state.activeGapSb1 = nr; renderSB1(); }
+function renderSB1() {
+  var d = TEST_DATA.sb1;
+  var itemMap = {};
+  d.items.forEach(function(it) { itemMap[it.nr] = it; });
+  var textHtml = d.paragraphs.map(function(p) {
+    var replaced = esc(p).replace(/\{\{(\d+)\}\}/g, function(_, nStr) {
+      var nr = Number(nStr);
+      var ans = state.answers[nr];
+      var word = ans ? itemMap[nr].opts[ans] : "_____";
+      var isAct = state.activeGapSb1 === nr;
+      return '<button type="button" class="gap-chip ' + (isAct ? 'active' : '') + ' ' + (ans ? 'filled' : '') + '" onclick="selectGapSb1(' + nr + ')"><span>' + nr + '</span>&nbsp;' + esc(word) + '</button>';
+    }).replace(/\n/g, "<br>");
+    return '<p>' + replaced + '</p>';
+  }).join('');
+
+  var qHtml = '<p style="margin:0 0 14px;color:var(--ink-secondary);font-size:14px;">Entscheiden Sie, welches Wort (a, b oder c) in die Lücken 21–30 passt.</p>';
+  d.items.forEach(function(it) {
+    var cur = state.answers[it.nr] || "";
+    qHtml += '<div class="item-block" id="sb1-q-' + it.nr + '" style="' + (state.activeGapSb1 === it.nr ? 'background:var(--az-2);margin:0 -10px;padding:12px 10px;border-radius:var(--radius-sm);' : '') + '"><div class="item-header"><span class="item-nr ' + (cur ? 'answered' : '') + '">Lücke ' + it.nr + '</span></div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;">';
+    ["a", "b", "c"].forEach(function(k) {
+      qHtml += '<button class="opt-row ' + (cur === k ? 'selected' : '') + '" style="justify-content:center;padding:10px 6px;margin-bottom:0;"' + (state.submitted ? ' disabled' : '') + ' onclick="setAnswer(' + it.nr + ',\'' + k + '\')"><span class="opt-key" style="min-width:18px;margin-right:3px;">' + k + ')</span><span>' + esc(it.opts[k]) + '</span></button>';
+    });
+    qHtml += '</div></div>';
+  });
+  document.getElementById("pane-sb1").innerHTML = '<div class="split-grid"><div class="split-left"><div class="reading-passage">' + textHtml + '</div></div><div class="split-right">' + qHtml + '</div></div>';
+}
+
+/* SB2 */
+function selectGapSb2(nr) { state.activeGapSb2 = nr; renderSB2(); }
+function pickBankWord(letter) {
+  if (state.submitted) return;
+  var target = state.activeGapSb2 || 31;
+  for (var i = 31; i <= 40; i++) {
+    if (state.answers[i] === letter && i !== target) delete state.answers[i];
+  }
+  state.answers[target] = letter;
+  for (var j = target + 1; j <= 40; j++) {
+    if (!state.answers[j]) { state.activeGapSb2 = j; break; }
+  }
+  saveState();
+  updateCounters();
+  renderSB2();
+}
+
+function renderSB2() {
+  var d = TEST_DATA.sb2;
+  var wordMap = {};
+  d.bank.forEach(function(b) { wordMap[b.id] = b.word; });
+  var used = {};
+  for (var i = 31; i <= 40; i++) if (state.answers[i]) used[state.answers[i]] = true;
+
+  var textHtml = '<div class="ad-banner-soft"><strong>' + esc(d.ad.title) + '</strong><br>' + esc(d.ad.body).replace(/\n/g, '<br>') + '</div>';
+  textHtml += d.paragraphs.map(function(p) {
+    var replaced = esc(p).replace(/\{\{(\d+)\}\}/g, function(_, nStr) {
+      var nr = Number(nStr);
+      var ans = state.answers[nr];
+      var word = ans ? (ans + ') ' + wordMap[ans]) : '_____';
+      var isAct = state.activeGapSb2 === nr;
+      return '<button type="button" class="gap-chip ' + (isAct ? 'active' : '') + ' ' + (ans ? 'filled' : '') + '" onclick="selectGapSb2(' + nr + ')"><span>' + nr + '</span>&nbsp;' + esc(word) + '</button>';
+    }).replace(/\n/g, '<br>');
+    return '<p>' + replaced + '</p>';
+  }).join('');
+
+  var bankHtml = '<p style="margin:0 0 10px;font-size:14px;color:var(--ink-secondary);">Tippen Sie eine Lücke an (aktuell: <strong>Lücke ' + state.activeGapSb2 + '</strong>) und wählen Sie ein Wort (a–o).</p><div class="word-bank">';
+  d.bank.forEach(function(b) {
+    bankHtml += '<button class="bank-word ' + (used[b.id] ? 'used' : '') + '"' + (state.submitted ? ' disabled' : '') + ' onclick="pickBankWord(\'' + b.id + '\')">' + b.id + ') ' + esc(b.word) + '</button>';
+  });
+  bankHtml += '</div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:6px;">';
+  for (var nr = 31; nr <= 40; nr++) {
+    var ans = state.answers[nr];
+    var isAct = state.activeGapSb2 === nr;
+    bankHtml += '<button type="button" class="opt-row ' + (isAct ? 'selected' : '') + '" style="padding:8px 10px;min-height:40px;font-size:13px;margin-bottom:0;" onclick="selectGapSb2(' + nr + ')"><span><strong>' + nr + '</strong> · ' + (ans ? ans + ') ' + wordMap[ans] : '—') + '</span></button>';
+  }
+  bankHtml += '</div>';
+  document.getElementById("pane-sb2").innerHTML = '<div class="split-grid"><div class="split-left"><div class="reading-passage">' + textHtml + '</div></div><div class="split-right">' + bankHtml + '</div></div>';
+}
+
+/* HV */
+function getActivePlayingTrack() {
+  var keys = ["hv1", "hv2", "hv3"];
+  for (var i = 0; i < keys.length; i++) {
+    var p = audioPlayers[keys[i]];
+    if (p && !p.paused && !p.ended) return keys[i];
+  }
+  return null;
+}
+
+function playTrack(key) {
+  var player = audioPlayers[key];
+  if (!player) return;
+  var running = getActivePlayingTrack();
+  if (running && running !== key) {
+    showToast("Bitte hören Sie zuerst die laufende Aufnahme (" + running.toUpperCase() + ") zu Ende.");
+    return;
+  }
+  var limit = MAX_PLAYS[key] || 1;
+  if (!teacherUnlocked && state.audioLog[key].ended && state.audioLog[key].plays >= limit) {
+    showToast("Maximale Wiedergabezahl (" + limit + "x) erreicht.");
+    return;
+  }
+  if (state.audioLog[key].ended || state.audioLog[key].plays === 0) {
+    try { player.currentTime = 0; } catch (e) {}
+  }
+  var p = player.play();
+  if (p && typeof p.catch === "function") {
+    p.catch(function() {
+      player._countedCurrentPlay = false;
+      showToast("Audio konnte nicht gestartet werden. Bitte erneut tippen.");
+      updateAudioUI(key);
+    });
+  }
+  updateAudioUI(key);
+}
+
+function updateAudioUI(key) {
+  var player = audioPlayers[key];
+  var btn = document.getElementById("audio-btn-" + key);
+  var fill = document.getElementById("audio-fill-" + key);
+  var st = document.getElementById("audio-st-" + key);
+  var tm = document.getElementById("audio-tm-" + key);
+  if (!player || !btn) return;
+  var dur = isFinite(player.duration) ? player.duration : 0;
+  var cur = player.currentTime || 0;
+  var pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+  fill.style.width = pct + "%";
+  tm.textContent = fmtTime(cur) + " / " + fmtTime(dur);
+  if (!player.paused && !player.ended) {
+    btn.textContent = "Aufnahme läuft …";
+    btn.disabled = true;
+    st.textContent = "Wiedergabe aktiv";
+  } else if (state.audioLog[key].ended && state.audioLog[key].plays >= (MAX_PLAYS[key] || 1)) {
+    btn.textContent = teacherUnlocked ? "Erneut abspielen" : "Abgespielt (" + state.audioLog[key].plays + "/" + (MAX_PLAYS[key] || 1) + ")";
+    btn.disabled = !teacherUnlocked;
+    st.textContent = "Aufnahme abgeschlossen";
+  } else if (state.audioLog[key].ended && state.audioLog[key].plays < (MAX_PLAYS[key] || 1)) {
+    btn.textContent = "▶ 2. Mal abspielen";
+    btn.disabled = false;
+    st.textContent = "1. Durchgang fertig – 2. Durchgang verfügbar";
+  } else if (state.audioLog[key].plays > 0 && cur > 0) {
+    btn.textContent = "▶ Fortsetzen";
+    btn.disabled = false;
+    st.textContent = "Unterbrochen – bitte fortsetzen";
+  } else {
+    btn.textContent = "▶ Aufnahme starten";
+    btn.disabled = false;
+    st.textContent = "Bereit zum Abspielen";
+  }
+}
+
+function renderHV(key) {
+  var d = TEST_DATA[key];
+  var html = '<p style="margin:0 0 14px;color:var(--ink-secondary);">' + esc(d.instruction) + '</p>';
+  html += '<div class="audio-bar"><div class="audio-top-row"><button class="audio-play-btn" id="audio-btn-' + key + '" onclick="playTrack(\'' + key + '\')">▶ Aufnahme starten</button><div class="audio-progress-wrap"><div class="audio-status"><span id="audio-st-' + key + '">Bereit zum Abspielen</span><span class="tabular-nums" id="audio-tm-' + key + '">00:00 / 00:00</span></div><div class="audio-track"><div class="audio-fill" id="audio-fill-' + key + '"></div></div></div></div><p class="audio-note">Teil 1: 1× abspielbar · Teil 2 & Teil 3: bis zu 2× abspielbar. Bei Unterbrechung können Sie mit „Fortsetzen“ weiterhören.</p></div>';
+  d.items.forEach(function(it) {
+    var cur = state.answers[it.nr] || "";
+    html += '<div class="tf-row"><div class="tf-text"><span class="item-nr ' + (cur ? 'answered' : '') + '">' + it.nr + '</span><span>' + esc(it.text) + '</span></div><div class="tf-actions"><button class="tf-btn ' + (cur === '+' ? 'selected' : '') + '"' + (state.submitted ? ' disabled' : '') + ' onclick="setAnswer(' + it.nr + ',\'+\')">+ Richtig</button><button class="tf-btn ' + (cur === '-' ? 'selected' : '') + '"' + (state.submitted ? ' disabled' : '') + ' onclick="setAnswer(' + it.nr + ',\'-\')">– Falsch</button></div></div>';
+  });
+  document.getElementById("pane-" + key).innerHTML = html;
+  updateAudioUI(key);
+}
+
+/* Schreiben */
+function insertUmlaut(ch) {
+  var ta = document.getElementById("letterInput");
+  if (!ta || state.submitted) return;
+  var start = ta.selectionStart || 0;
+  var end = ta.selectionEnd || 0;
+  ta.value = ta.value.slice(0, start) + ch + ta.value.slice(end);
+  ta.selectionStart = ta.selectionEnd = start + ch.length;
+  ta.focus();
+  state.letter = ta.value;
+  updateWordCounterUI();
+  saveState();
+}
+
+function onLetterInput(val) { state.letter = val; updateWordCounterUI(); saveState(); }
+function toggleLeit(idx, checked) { state.leitChecks[idx] = checked; saveState(); }
+function updateWordCounterUI() {
+  var wc = wordCount(state.letter);
+  var el = document.getElementById("letterWordCount");
+  if (el) el.textContent = "Wörter: " + wc + " · Zeichen: " + state.letter.length;
+  document.getElementById("cnt-sa").textContent = wc + " W.";
+}
+
+function renderSA() {
+  var d = TEST_DATA.schreiben;
+  var html = '<p style="margin:0 0 8px;">' + esc(d.context) + '</p>';
+  html += '<div class="letter-prompt">' + esc(d.letter) + '</div>';
+  html += '<p style="margin:0 0 8px;font-weight:700;">Schreiben Sie etwas zu den vier Punkten:</p><ul class="leitpunkte-list">';
+  d.leitpunkte.forEach(function(lp, i) {
+    html += '<li><input type="checkbox" id="lp-' + i + '"' + (state.leitChecks[i] ? ' checked' : '') + (state.submitted ? ' disabled' : '') + ' onchange="toggleLeit(' + i + ', this.checked)"><label for="lp-' + i + '">' + esc(lp) + '</label></li>';
+  });
+  html += '</ul><p style="margin:0 0 12px;font-size:14px;color:var(--ink-secondary);">' + esc(d.note) + '</p>';
+  html += '<div class="umlaut-bar"><div class="umlaut-btns">' + ["ä","ö","ü","ß","Ä","Ö","Ü"].map(function(c){ return '<button type="button" class="umlaut-btn"' + (state.submitted ? ' disabled' : '') + ' onclick="insertUmlaut(\'' + c + '\')">' + c + '</button>'; }).join('') + '</div><span class="tabular-nums" id="letterWordCount" style="font-size:13.5px;font-weight:600;color:var(--brand-deep);">Wörter: ' + wordCount(state.letter) + ' · Zeichen: ' + state.letter.length + '</span></div>';
+  html += '<textarea id="letterInput" class="letter-area" placeholder="Datum, Anrede, Einleitung, die vier Punkte, Schluss und Gruß …"' + (state.submitted ? ' readonly' : '') + ' oninput="onLetterInput(this.value)">' + esc(state.letter) + '</textarea>';
+  document.getElementById("pane-sa").innerHTML = html;
+}
+
+function renderAll() {
+  renderLV1(); renderLV2(); renderLV3();
+  renderSB1(); renderSB2();
+  renderHV("hv1"); renderHV("hv2"); renderHV("hv3");
+  renderSA();
+}
+
+/* Scoring & Report */
+function getAllItems() {
+  var list = [];
+  TEST_DATA.lv1.texts.forEach(function(t){ list.push({ nr: t.nr, part: "LV1", pts: 5, ans: t.ans, tag: t.tag }); });
+  TEST_DATA.lv2.questions.forEach(function(q){ list.push({ nr: q.nr, part: "LV2", pts: 5, ans: q.ans, tag: q.tag }); });
+  TEST_DATA.lv3.situations.forEach(function(s){ list.push({ nr: s.nr, part: "LV3", pts: 2.5, ans: s.ans, tag: s.tag }); });
+  TEST_DATA.sb1.items.forEach(function(i){ list.push({ nr: i.nr, part: "SB1", pts: 1.5, ans: i.ans, tag: i.tag }); });
+  TEST_DATA.sb2.items.forEach(function(i){ list.push({ nr: i.nr, part: "SB2", pts: 1.5, ans: i.ans, tag: i.tag }); });
+  TEST_DATA.hv1.items.forEach(function(i){ list.push({ nr: i.nr, part: "HV1", pts: 5, ans: i.ans, tag: i.tag }); });
+  TEST_DATA.hv2.items.forEach(function(i){ list.push({ nr: i.nr, part: "HV2", pts: 2.5, ans: i.ans, tag: i.tag }); });
+  TEST_DATA.hv3.items.forEach(function(i){ list.push({ nr: i.nr, part: "HV3", pts: 5, ans: i.ans, tag: i.tag }); });
+  return list;
+}
+
+function evaluateTest() {
+  var items = getAllItems();
+  var parts = {
+    LV1: { name: "Leseverstehen Teil 1", got: 0, max: 25, ok: 0, total: 5 },
+    LV2: { name: "Leseverstehen Teil 2", got: 0, max: 25, ok: 0, total: 5 },
+    LV3: { name: "Leseverstehen Teil 3", got: 0, max: 25, ok: 0, total: 10 },
+    SB1: { name: "Sprachbausteine Teil 1", got: 0, max: 15, ok: 0, total: 10 },
+    SB2: { name: "Sprachbausteine Teil 2", got: 0, max: 15, ok: 0, total: 10 },
+    HV1: { name: "Hörverstehen Teil 1", got: 0, max: 25, ok: 0, total: 5 },
+    HV2: { name: "Hörverstehen Teil 2", got: 0, max: 25, ok: 0, total: 10 },
+    HV3: { name: "Hörverstehen Teil 3", got: 0, max: 25, ok: 0, total: 5 }
+  };
+  var wrong = [];
+  items.forEach(function(it) {
+    var given = state.answers[it.nr] || "";
+    if (given === it.ans) {
+      parts[it.part].got += it.pts;
+      parts[it.part].ok += 1;
+    } else {
+      wrong.push({ nr: it.nr, part: it.part, given: given || "—", correct: it.ans, tag: it.tag, pts: it.pts });
+    }
+  });
+  var lvPts = parts.LV1.got + parts.LV2.got + parts.LV3.got;
+  var sbPts = parts.SB1.got + parts.SB2.got;
+  var hvPts = parts.HV1.got + parts.HV2.got + parts.HV3.got;
+  return { parts: parts, lvPts: lvPts, sbPts: sbPts, hvPts: hvPts, autoPts: lvPts + sbPts + hvPts, wrong: wrong, items: items };
+}
+
+
+function sendResultToSheet() {
+  if (!SHEET_URL || typeof fetch !== "function") return;
+  var ev = evaluateTest();
+  var totalSec = state.secTime.lv + state.secTime.sb + state.secTime.hv + state.secTime.sa;
+  var ansArr = [];
+  for (var i = 1; i <= 60; i++) ansArr.push(i + ":" + (state.answers[i] || "-"));
+  var payload = {
+    studentName: state.studentName || "Unbekannt",
+    testName: "telc Deutsch B1 · Übungstest 3",
+    autoTotal: ev.autoPts + " / 180 (" + Math.round(ev.autoPts / 180 * 100) + "%)",
+    lesen: ev.lvPts + " / 75 (" + Math.round(ev.lvPts / 75 * 100) + "%)",
+    sb: ev.sbPts + " / 30 (" + Math.round(ev.sbPts / 30 * 100) + "%)",
+    hoeren: ev.hvPts + " / 75 (" + Math.round(ev.hvPts / 75 * 100) + "%)",
+    timeText: fmtTime(totalSec) + " (LV " + fmtTime(state.secTime.lv) + " | SB " + fmtTime(state.secTime.sb) + " | HV " + fmtTime(state.secTime.hv) + " | Brief " + fmtTime(state.secTime.sa) + ")",
+    audioLog: "T1=" + state.audioLog.hv1.plays + "x | T2=" + state.audioLog.hv2.plays + "x | T3=" + state.audioLog.hv3.plays + "x",
+    answersText: ansArr.join(" "),
+    briefWords: wordCount(state.letter),
+    briefText: (state.letter || "").trim()
+  };
+  try {
+    fetch(SHEET_URL, {
+      method: "POST",
+      redirect: "follow",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function(res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function(data) {
+      if (data && data.ok) {
+        showToast("✓ Ergebnis automatisch an die Lehrkraft übermittelt!");
+      } else {
+        throw new Error((data && data.error) || "Fehler");
+      }
+    }).catch(function() {
+      showToast("⚠ Automatisches Senden fehlgeschlagen – bitte Bericht per Zalo kopieren.");
+    });
+  } catch (e) {}
+}
+
+function confirmSubmit() {
+  var answered = countRange(1, 60);
+  var wc = wordCount(state.letter);
+  var msg = "Möchten Sie den Test jetzt endgültig abgeben und auswerten?";
+  if (answered < 60 || wc < 20) {
+    msg = "Hinweis: Sie haben " + answered + "/60 Aufgaben beantwortet und " + wc + " Wörter im Brief geschrieben.\n\nTrotzdem jetzt abgeben?";
+  }
+  if (!confirm(msg)) return;
+  state.submitted = true;
+  state.submittedAt = new Date().toISOString();
+  ["hv1","hv2","hv3"].forEach(function(k) { if (audioPlayers[k]) audioPlayers[k].pause(); });
+  saveState();
+  document.getElementById("tab-res").classList.remove("hidden");
+  renderAll();
+  switchSection("res");
+  sendResultToSheet();
+}
+
+function buildStudentTextReport() {
+  var ev = evaluateTest();
+  var totalSec = state.secTime.lv + state.secTime.sb + state.secTime.hv + state.secTime.sa;
+  var lines = [];
+  lines.push("=== TELC DEUTSCH B1 · ÜBUNGSTEST 3 · TEILNEHMERBERICHT ===");
+  lines.push("Name: " + (state.studentName || "Unbekannt"));
+  lines.push("Datum: " + new Date(state.submittedAt || Date.now()).toLocaleString("de-DE"));
+  lines.push("Gesamtzeit: " + fmtTime(totalSec) + " (LV: " + fmtTime(state.secTime.lv) + " | SB: " + fmtTime(state.secTime.sb) + " | HV: " + fmtTime(state.secTime.hv) + " | Brief: " + fmtTime(state.secTime.sa) + ")");
+  lines.push("Audio-Log: T1=" + state.audioLog.hv1.plays + "x (Fortsetzen:" + (state.audioLog.hv1.resumes || 0) + ") | T2=" + state.audioLog.hv2.plays + "x (Fortsetzen:" + (state.audioLog.hv2.resumes || 0) + ") | T3=" + state.audioLog.hv3.plays + "x (Fortsetzen:" + (state.audioLog.hv3.resumes || 0) + ")");
+  lines.push("");
+  lines.push("ERGEBNIS (ohne Brief): " + ev.autoPts + " / 180 Punkte (" + Math.round(ev.autoPts/180*100) + "%)");
+  lines.push("- Leseverstehen: " + ev.lvPts + " / 75 (" + Math.round(ev.lvPts/75*100) + "%)");
+  lines.push("- Sprachbausteine: " + ev.sbPts + " / 30 (" + Math.round(ev.sbPts/30*100) + "%)");
+  lines.push("- Hörverstehen: " + ev.hvPts + " / 75 (" + Math.round(ev.hvPts/75*100) + "%)");
+  lines.push("");
+  lines.push("--- TEILBEREICHE ---");
+  Object.keys(ev.parts).forEach(function(k) {
+    var p = ev.parts[k];
+    lines.push(k + ": " + p.got + "/" + p.max + " Pkt. | " + p.ok + "/" + p.total + " richtig (" + Math.round(p.got/p.max*100) + "%)");
+  });
+  lines.push("");
+  lines.push("--- GEWÄHLTE ANTWORTEN (1–60) ---");
+  var row = [];
+  for (var i = 1; i <= 60; i++) {
+    row.push(i + ":" + (state.answers[i] || "-"));
+    if (i % 10 === 0) { lines.push(row.join(" ")); row = []; }
+  }
+  lines.push("");
+  lines.push("--- BRIEF (" + wordCount(state.letter) + " Wörter) ---");
+  lines.push(state.letter.trim() || "(Kein Text)");
+  return lines.join("\n");
+}
+
+function buildTeacherTextReport() {
+  var ev = evaluateTest();
+  var lines = [buildStudentTextReport(), "", "=== LEHRERBERICHT · FEHLERANALYSE (" + ev.wrong.length + " Fehler) ==="];
+  if (ev.wrong.length === 0) {
+    lines.push("Keine Fehler.");
+  } else {
+    ev.wrong.forEach(function(w) {
+      lines.push("Nr. " + w.nr + " [" + w.part + " | " + w.tag + "]: gewählt " + w.given + " | richtig " + w.correct);
+    });
+  }
+  return lines.join("\n");
+}
+
+function copyTextSafe(txt, successMsg) {
+  var box = document.getElementById("reportCopyArea");
+  if (box) {
+    box.value = txt;
+    box.classList.remove("hidden");
+    box.focus();
+    box.select();
+    try { box.setSelectionRange(0, txt.length); } catch (e) {}
+  }
+  var ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  if (ok) {
+    showToast(successMsg);
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function() {
+      showToast(successMsg);
+    }).catch(function() {
+      showToast("Bitte Text im Feld unten markieren und kopieren.");
+    });
+  } else {
+    showToast("Bitte Text im Feld unten markieren und kopieren.");
+  }
+}
+
+function copyReport() {
+  copyTextSafe(buildStudentTextReport(), "Teilnehmerbericht kopiert – jetzt in Zalo einfügen!");
+}
+
+function copyTeacherReport() {
+  copyTextSafe(buildTeacherTextReport(), "Lehrerbericht (inkl. Lösungen) kopiert!");
+}
+
+function downloadReport(includeKey) {
+  var ev = evaluateTest();
+  var payload = {
+    reportType: includeKey ? "lehrerbericht" : "teilnehmerbericht",
+    test: "telc Deutsch B1 · Übungstest 3", testId: "telc-b1-test-2", version: "2.1",
+    studentName: state.studentName,
+    startedAt: state.startedAt,
+    submittedAt: state.submittedAt,
+    timeSeconds: state.secTime,
+    audioLog: state.audioLog,
+    scores: { leseverstehen: ev.lvPts, sprachbausteine: ev.sbPts, hoerverstehen: ev.hvPts, autoTotal: ev.autoPts, autoMax: 180, parts: ev.parts },
+    answers: state.answers,
+    schreiben: { wordCount: wordCount(state.letter), text: state.letter }
+  };
+  if (includeKey) {
+    payload.wrongItems = ev.wrong;
+  }
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  var safeName = (state.studentName || "teilnehmer").replace(/[^a-zA-Z0-9_-]+/g, "_");
+  a.download = (includeKey ? "telc-b1-test2-lehrerbericht-" : "telc-b1-test2-teilnehmerbericht-") + safeName + ".json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast((includeKey ? "Lehrerbericht" : "Teilnehmerbericht") + " (.json) wurde heruntergeladen.");
+}
+
+function resetTest() {
+  if (!confirm("Möchten Sie wirklich alle Eingaben löschen und einen neuen Test starten?")) return;
+  ["hv1","hv2","hv3"].forEach(function(k) {
+    if (audioPlayers[k]) {
+      audioPlayers[k].pause();
+      try { audioPlayers[k].currentTime = 0; } catch (e) {}
+      audioPlayers[k]._countedCurrentPlay = false;
+    }
+  });
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  teacherUnlocked = false;
+  state = {
+    started: false,
+    submitted: false,
+    studentName: "",
+    startedAt: null,
+    submittedAt: null,
+    currentSec: "lv",
+    currentSub: { lv: "lv1", sb: "sb1", hv: "hv1", sa: "sa" },
+    answers: {},
+    letter: "",
+    leitChecks: [false, false, false, false],
+    secTime: { lv: 0, sb: 0, hv: 0, sa: 0 },
+    audioLog: { hv1: { plays: 0, resumes: 0, ended: false }, hv2: { plays: 0, resumes: 0, ended: false }, hv3: { plays: 0, resumes: 0, ended: false } },
+    activeGapSb1: 21,
+    activeGapSb2: 31
+  };
+  document.getElementById("studentName").value = "";
+  document.getElementById("tab-res").classList.add("hidden");
+  document.getElementById("sectionTabsWrap").classList.add("hidden");
+  document.getElementById("bottomBar").classList.add("hidden");
+  ["lv", "sb", "hv", "sa", "res"].forEach(function(s) {
+    document.getElementById("view-" + s).classList.add("hidden");
+  });
+  document.getElementById("view-welcome").classList.remove("hidden");
+  updateCounters();
+  window.scrollTo(0, 0);
+  showToast("Test wurde zurückgesetzt.");
+}
+
+function unlockTeacher() {
+  var code = prompt("Code für Lehrkraft-Ansicht eingeben:");
+  if (code === null) return;
+  if (code.trim() === TEACHER_CODE) {
+    teacherUnlocked = true;
+    showToast("Lehrkraft-Ansicht freigeschaltet.");
+    renderResults();
+    ["hv1","hv2","hv3"].forEach(updateAudioUI);
+  } else {
+    showToast("Falscher Code.");
+  }
+}
+
+function calcBriefScore() {
+  var e1 = document.getElementById("bk1");
+  var e2 = document.getElementById("bk2");
+  var e3 = document.getElementById("bk3");
+  var k1 = e1 ? Number(e1.value) : 0;
+  var k2 = e2 ? Number(e2.value) : 0;
+  var k3 = e3 ? Number(e3.value) : 0;
+  var briefPts = (k1 + k2 + k3) * 3;
+  var ev = evaluateTest();
+  var totalWritten = ev.autoPts + briefPts;
+  var out = document.getElementById("briefCalcOut");
+  if (out) {
+    out.innerHTML = 'Brief: <strong>' + briefPts + ' / 45 Pkt.</strong> · Schriftlich gesamt: <strong>' + totalWritten + ' / 225 Pkt.</strong> (' + (totalWritten >= 135 ? '<span class="badge-good">Bestanden ≥ 135</span>' : '<span class="badge-bad">Unter 135</span>') + ')';
+  }
+}
+
+function renderResults() {
+  var ev = evaluateTest();
+  var totalSec = state.secTime.lv + state.secTime.sb + state.secTime.hv + state.secTime.sa;
+  var pct = Math.round((ev.autoPts / 180) * 100);
+  document.getElementById("resSubtitle").textContent = state.studentName + " · Zeit: " + fmtTime(totalSec) + " · ohne Brief";
+
+  var html = '<div class="score-grid">' +
+    '<div class="score-tile"><div class="score-tile-label">Zwischenergebnis (LV+SB+HV)</div><div class="score-tile-val tabular-nums">' + ev.autoPts + ' / 180</div><div class="score-tile-sub tabular-nums">' + pct + ' % (Richtwert ≥ 108)</div></div>' +
+    '<div class="score-tile"><div class="score-tile-label">1 · Leseverstehen</div><div class="score-tile-val tabular-nums">' + ev.lvPts + ' / 75</div><div class="score-tile-sub tabular-nums">' + Math.round(ev.lvPts/75*100) + ' % · ' + fmtTime(state.secTime.lv) + '</div></div>' +
+    '<div class="score-tile"><div class="score-tile-label">2 · Sprachbausteine</div><div class="score-tile-val tabular-nums">' + ev.sbPts + ' / 30</div><div class="score-tile-sub tabular-nums">' + Math.round(ev.sbPts/30*100) + ' % · ' + fmtTime(state.secTime.sb) + '</div></div>' +
+    '<div class="score-tile"><div class="score-tile-label">3 · Hörverstehen</div><div class="score-tile-val tabular-nums">' + ev.hvPts + ' / 75</div><div class="score-tile-sub tabular-nums">' + Math.round(ev.hvPts/75*100) + ' % · ' + fmtTime(state.secTime.hv) + '</div></div>' +
+  '</div>';
+
+  html += '<div class="export-actions">' +
+    '<button class="btn btn-primary" onclick="copyReport()">Teilnehmerbericht kopieren (Zalo)</button>' +
+    '<button class="btn btn-secondary" onclick="downloadReport(false)">Teilnehmerbericht (.json)</button>' +
+    (!teacherUnlocked ? '<button class="btn btn-subtle" onclick="unlockTeacher()">Lehrkraft-Ansicht</button>' : '') +
+    '<button class="btn btn-secondary" onclick="resetTest()">Neuen Test starten</button>' +
+  '</div>';
+
+  html += '<textarea id="reportCopyArea" class="letter-area hidden" readonly style="min-height:140px;font-size:13px;margin-bottom:14px;"></textarea>';
+
+  html += '<table class="info-table"><thead><tr><th>Teilbereich</th><th>Richtig</th><th>Punkte</th><th>%</th></tr></thead><tbody>';
+  Object.keys(ev.parts).forEach(function(k) {
+    var p = ev.parts[k];
+    var pPct = Math.round((p.got / p.max) * 100);
+    html += '<tr><td>' + esc(p.name) + '</td><td class="tabular-nums">' + p.ok + '/' + p.total + '</td><td class="tabular-nums">' + p.got + '/' + p.max + '</td><td class="tabular-nums"><span class="' + (pPct >= 60 ? 'badge-good' : 'badge-bad') + '">' + pPct + '%</span></td></tr>';
+  });
+  html += '<tr><td><strong>4 · Brief</strong></td><td class="tabular-nums">' + wordCount(state.letter) + ' W.</td><td>Lehrkraft</td><td>max. 45</td></tr></tbody></table>';
+
+  if (!teacherUnlocked) {
+    html += '<p style="color:var(--ink-secondary);font-size:14px;margin-top:12px;">Bitte kopieren Sie Ihren Bericht und senden Sie ihn Ihrer Lehrkraft per Zalo.</p>';
+  } else {
+    html += '<div class="teacher-box"><h3 style="margin:0 0 12px;">Lehrkraft-Ansicht · Detailauswertung</h3>' +
+      '<div class="export-actions">' +
+        '<button class="btn btn-primary" onclick="copyTeacherReport()">Lehrerbericht kopieren (mit Lösungen)</button>' +
+        '<button class="btn btn-secondary" onclick="downloadReport(true)">Lehrerbericht (.json)</button>' +
+      '</div>' +
+      '<div style="background:var(--az-2);padding:14px;border-radius:var(--radius-md);margin-bottom:18px;">' +
+      '<div style="font-weight:700;margin-bottom:8px;">Eingereichter Brief (' + wordCount(state.letter) + ' Wörter · Zeit: ' + fmtTime(state.secTime.sa) + ')</div>' +
+      '<div style="white-space:pre-wrap;background:#fff;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);margin-bottom:12px;">' + esc(state.letter || "(Kein Text)") + '</div>' +
+      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));grid-gap:10px;margin-bottom:10px;">' +
+        '<label style="font-size:13px;"><strong>I. Leitpunkte</strong><select id="bk1" class="text-input" style="min-height:38px;font-size:14px;margin-top:4px;" onchange="calcBriefScore()"><option value="5">A – 5 Pkt. (alle 4)</option><option value="3">B – 3 Pkt. (3 Pkt.)</option><option value="1">C – 1 Pkt. (2 Pkt.)</option><option value="0">D – 0 Pkt.</option></select></label>' +
+        '<label style="font-size:13px;"><strong>II. Gestaltung</strong><select id="bk2" class="text-input" style="min-height:38px;font-size:14px;margin-top:4px;" onchange="calcBriefScore()"><option value="5">A – 5 Pkt.</option><option value="3" selected>B – 3 Pkt.</option><option value="1">C – 1 Pkt.</option><option value="0">D – 0 Pkt.</option></select></label>' +
+        '<label style="font-size:13px;"><strong>III. Korrektheit</strong><select id="bk3" class="text-input" style="min-height:38px;font-size:14px;margin-top:4px;" onchange="calcBriefScore()"><option value="5">A – 5 Pkt.</option><option value="3" selected>B – 3 Pkt.</option><option value="1">C – 1 Pkt.</option><option value="0">D – 0 Pkt.</option></select></label>' +
+      '</div>' +
+      '<div id="briefCalcOut" style="font-size:14px;"></div></div>' +
+      '<h4 style="margin:14px 0 8px;">Lösungsschlüssel (1–60)</h4><table class="info-table"><thead><tr><th>Nr.</th><th>Teil</th><th>Schwerpunkt</th><th>Gewählt</th><th>Richtig</th><th>Status</th></tr></thead><tbody>';
+    ev.items.forEach(function(it) {
+      var g = state.answers[it.nr] || "—";
+      var ok = g === it.ans;
+      html += '<tr><td class="tabular-nums"><strong>' + it.nr + '</strong></td><td>' + it.part + '</td><td>' + esc(it.tag) + '</td><td><strong>' + esc(g) + '</strong></td><td><strong>' + esc(it.ans) + '</strong></td><td><span class="' + (ok ? 'badge-good' : 'badge-bad') + '">' + (ok ? 'Richtig' : 'Falsch') + '</span></td></tr>';
+    });
+    html += '</tbody></table><h4 style="margin:18px 0 8px;">Transkriptionen · Hörverstehen</h4>' +
+      '<div class="transcript-box"><strong>Teil 1 (41–45)</strong>' + TEST_DATA.hv1.transcript.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      '<div class="transcript-box"><strong>Teil 2 (46–55)</strong>' + TEST_DATA.hv2.transcript.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      '<div class="transcript-box"><strong>Teil 3 (56–60)</strong>' + TEST_DATA.hv3.transcript.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join('') + '</div></div>';
+  }
+  document.getElementById("pane-res").innerHTML = html;
+  if (teacherUnlocked) calcBriefScore();
+}
+
+window.addEventListener("resize", function() {
+  if (state.started && state.currentSec === "lv") {
+    if (state.currentSub.lv === "lv2") renderLV2();
+    if (state.currentSub.lv === "lv3") renderLV3();
+  }
+});
+
+initAudio();
+loadState();
+if (state.started) { enterExamUI(); }
+</script>
+</body>
+</html>
