@@ -158,15 +158,22 @@ function sendToSheet(ok) {
   try {
     fetch(SHEET_URL, {
       method: 'POST',
-      mode: 'no-cors',
+      redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
-    }).then(function() {
+    }).then(function(res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function(data) {
       var st = document.getElementById('sheetStatus');
-      if (st) st.textContent = '✓ Ergebnis wurde automatisch an die Lehrkraft gesendet.';
+      if (data && data.ok) {
+        if (st) { st.style.color = '#175e42'; st.textContent = '✓ Ergebnis wurde automatisch an die Lehrkraft gesendet.'; }
+      } else {
+        throw new Error((data && data.error) || 'Unbekannter Fehler');
+      }
     }).catch(function() {
       var st = document.getElementById('sheetStatus');
-      if (st) st.textContent = 'Hinweis: Automatisches Senden fehlgeschlagen – bitte per Zalo kopieren.';
+      if (st) { st.style.color = '#a62639'; st.textContent = '⚠ Automatisches Senden fehlgeschlagen – bitte „Bericht kopieren (Zalo)“ nutzen.'; }
     });
   } catch (e) {}
 }
