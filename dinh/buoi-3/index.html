@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>telc Deutsch B1 · Sitzung 3 · Arbeitsblatt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --az-1: #f9fbff;
+  --az-2: #edf3fc;
+  --az-3: #e5effb;
+  --az-4: #dce8f8;
+  --az-6: #dce6f4;
+  --az-7: #c5d7ee;
+  --brand-deep: #294e91;
+  --brand-mid: #3b6dbb;
+  --brand-soft: #5484c5;
+  --grad-hero: linear-gradient(120deg, #294e91 0%, #3b6dbb 64%, #5484c5 100%);
+  --ink: #142b50;
+  --muted: #4a638a;
+  --red: #b91c34;
+  --green: #175e42;
+  --p1: #294e91;
+  --p2: #0e7490;
+  --p3: #0f766e;
+  --p4: #4338ca;
+  --p5: #b45309;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--az-2);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 56px;
+}
+
+/* Sticky Topbar + Scroll-Spy */
+.topbar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--az-1);
+  border-bottom: 1px solid var(--az-6);
+  padding: 10px 18px;
+}
+.topbar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav { display: flex; flex-wrap: wrap; align-items: center; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 11px;
+  border-radius: 8px;
+  margin: 2px 5px 2px 0;
+  transition: background 150ms ease, color 150ms ease;
+}
+.nav a:hover { background: var(--az-3); color: var(--brand-deep); }
+.nav a.active { background: var(--brand-deep); color: #ffffff; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; flex-shrink: 0; }
+.nav a.active .nav-dot { background: #ffffff !important; }
+.btn-print {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--az-7);
+  background: #ffffff;
+  color: var(--brand-deep);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-print:hover { background: var(--az-3); }
+
+/* Single Clean Editorial Sheet */
+.wrap { max-width: 900px; margin: 18px auto 0; padding: 0 16px; }
+.sheet {
+  background: #ffffff;
+  border: 1px solid var(--az-6);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px -6px rgba(29, 76, 147, 0.10);
+  overflow: hidden;
+}
+
+/* Canonical Azure Hero */
+.hero {
+  background: var(--grad-hero);
+  color: #ffffff;
+  padding: 28px 34px 24px;
+}
+.hero-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #dbeaff; margin: 0 0 6px; }
+.hero h1 { margin: 0 0 8px; font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif; font-size: 27px; line-height: 1.22; }
+.hero-sub { margin: 0; font-size: 15px; color: #eaf3ff; }
+
+/* Sections */
+section.phase {
+  padding: 30px 34px;
+  border-top: 1px solid var(--az-6);
+  scroll-margin-top: 62px;
+}
+section.phase:first-of-type { border-top: 0; }
+
+.phase-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--phase-color, var(--brand-deep));
+}
+.phase-title-row { display: flex; align-items: center; }
+.phase-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--phase-color, var(--brand-deep));
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 14px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+.phase-title {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif;
+  font-size: 20px;
+  color: var(--phase-color, var(--brand-deep));
+}
+.phase-time {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--az-2);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.sub-label {
+  margin: 22px 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--phase-color, var(--brand-deep));
+}
+.sub-label:first-of-type { margin-top: 6px; }
+
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+
+.key { color: var(--brand-deep); font-weight: 700; }
+.warn { color: var(--red); font-weight: 700; }
+.ok { color: var(--green); font-weight: 700; }
+.ipa { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; color: var(--muted); background: var(--az-2); padding: 1px 6px; border-radius: 4px; }
+
+/* Subtle Tint Strips (No Nested Borders) */
+.tint {
+  background: var(--az-1);
+  border-left: 3px solid var(--phase-color, var(--brand-deep));
+  padding: 13px 16px;
+  border-radius: 0 10px 10px 0;
+  margin: 12px 0 16px;
+}
+.tint-ok {
+  background: #f2fbf6;
+  border-left: 3px solid var(--green);
+  padding: 13px 16px;
+  border-radius: 0 10px 10px 0;
+  margin: 12px 0 16px;
+}
+
+/* Tables */
+table.clean {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 10px 0 16px;
+  font-size: 15px;
+}
+table.clean th {
+  text-align: left;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  background: var(--az-1);
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--az-6);
+}
+table.clean td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--az-6);
+  vertical-align: top;
+}
+table.clean tr:last-child td { border-bottom: 0; }
+
+/* Word Chips */
+.word-row { display: flex; flex-wrap: wrap; margin: 6px 0 14px; }
+.w-chip {
+  display: inline-block;
+  background: var(--az-2);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14.5px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  margin: 0 7px 7px 0;
+}
+
+/* Interactive Controls */
+.btn-sec {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--az-7);
+  background: #ffffff;
+  color: var(--brand-deep);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-sec:hover { background: var(--az-3); }
+.btn-pri {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--brand-deep);
+  background: var(--brand-deep);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-pri:hover { background: var(--brand-mid); }
+.btn-pri:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Writing Area */
+.mail-area {
+  width: 100%;
+  min-height: 170px;
+  padding: 13px 15px;
+  font-family: inherit;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--az-1);
+  border: 1px solid var(--az-7);
+  border-radius: 10px;
+  resize: vertical;
+}
+.mail-area:focus { outline: 2px solid var(--brand-mid); background: #ffffff; }
+.word-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Audio Practice List */
+.hv-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--az-6);
+}
+.hv-item:last-child { border-bottom: 0; }
+.hv-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.hv-tag {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--p3);
+  background: #e6f6f4;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.hv-stmt { font-size: 16px; font-weight: 600; margin: 6px 0 10px; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; }
+.tf-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--az-7);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 0 8px 6px 0;
+}
+.tf-btn.sel { background: var(--brand-deep); border-color: var(--brand-deep); color: #ffffff; }
+.tf-btn.right { background: var(--green); border-color: var(--green); color: #ffffff; }
+.tf-btn.wrong { background: var(--red); border-color: var(--red); color: #ffffff; }
+.hv-play {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--p3);
+  background: var(--p3);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.hv-play:disabled { opacity: 0.45; cursor: not-allowed; }
+.hv-fb { margin: 6px 0 0; font-size: 14px; }
+.hidden { display: none !important; }
+
+@media (max-width: 680px) {
+  .hero { padding: 22px 20px 18px; }
+  .hero h1 { font-size: 22px; }
+  section.phase { padding: 22px 18px; }
+  .phase-title { font-size: 18px; }
+}
+@media print {
+  .topbar, .btn-sec, .btn-pri, .hv-play { display: none !important; }
+  body { background: #ffffff; }
+  .sheet { border: 0; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <nav class="nav" id="topNav">
+      <a href="#p1" class="active"><span class="nav-dot" style="background:var(--p1)"></span>1. Aussprache</a>
+      <a href="#p2"><span class="nav-dot" style="background:var(--p2)"></span>2. Nebensatz</a>
+      <a href="#p3"><span class="nav-dot" style="background:var(--p3)"></span>3. Hören 1×</a>
+      <a href="#p4"><span class="nav-dot" style="background:var(--p4)"></span>4. Teil 3 Planen</a>
+      <a href="#p5"><span class="nav-dot" style="background:var(--p5)"></span>5. Simulation</a>
+    </nav>
+    <button class="btn-print" onclick="window.print()">Drucken / PDF</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <header class="hero">
+      <p class="hero-kicker">telc Deutsch B1 · Intensivtraining · Sitzung 3</p>
+      <h1>Aussprache, Satzbau, Hörfallen &amp; Sprechen Teil 3</h1>
+      <p class="hero-sub">Gezieltes Training für Ausbildung, Alltag und Prüfung (120 Minuten)</p>
+    </header>
+
+    <!-- PHASE 1: AUSSPRACHE -->
+    <section class="phase" id="p1" style="--phase-color:var(--p1)">
+      <div class="phase-head">
+        <div class="phase-title-row">
+          <span class="phase-num">01</span>
+          <h2 class="phase-title">Aussprache-Training (3 Schwerpunkte)</h2>
+        </div>
+        <span class="phase-time">00–15 Min.</span>
+      </div>
+
+      <p>Wir trainieren heute drei wichtige Lautgruppen im Deutschen. Achten Sie auf <span class="key">klare Endungen</span> und <span class="key">flüssige Verbindungen</span> – zuerst im Wort, dann im ganzen Satz.</p>
+
+      <div class="sub-label">1. Endkonsonanten: -lt / -ld (das „l“ deutlich halten!)</div>
+      <p>Sprechen Sie Schritt für Schritt verbunden: <span class="ipa">[ɛ]</span> → <span class="ipa">[ɛl]</span> → <span class="ipa">[ɛlt]</span> → <span class="key">Geld</span> <span class="ipa">[ɡɛlt]</span></p>
+      <table class="clean">
+        <thead><tr><th>Einzelwörter</th><th>Wortverbindungen</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Geld</strong> <span class="ipa">[ɡɛlt]</span> · <strong>Welt</strong> <span class="ipa">[vɛlt]</span> · <strong>kalt</strong> <span class="ipa">[kalt]</span> · <strong>bald</strong> <span class="ipa">[balt]</span> · <strong>Bild</strong> <span class="ipa">[bɪlt]</span></td>
+            <td>viel Geld · genug Geld · Geld verdienen · Geld ausgeben · Geld sparen</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="tint">
+        <strong>Satzübung:</strong> „Ich möchte genug <strong>Geld</strong> verdienen, um eine eigene Wohnung zu mieten.“
+      </div>
+
+      <div class="sub-label">2. Unbetonte Endungen: -es [əs] vs. -est [əst]</div>
+      <p>Die erste Silbe trägt den Akzent. Die Endung bleibt <span class="key">kurz, leicht und weich</span> – das <span class="key">-s</span> am Ende deutlich hörbar lassen.</p>
+      <table class="clean">
+        <thead><tr><th>Gruppe A · Endung -es <span class="ipa">[əs]</span></th><th>Gruppe B · Endung -est <span class="ipa">[əst]</span></th></tr></thead>
+        <tbody>
+          <tr><td><strong>gu</strong>tes · <strong>al</strong>tes · <strong>kal</strong>tes · <strong>neu</strong>es · <strong>schö</strong>nes</td><td><strong>möch</strong>test · <strong>ar</strong>beitest · <strong>war</strong>test · <strong>ant</strong>wortest · <strong>fin</strong>dest</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><strong>Möchtest</strong> du etwas <strong>Kaltes</strong> trinken?</li>
+        <li>Heute ist wirklich <strong>gutes</strong> Wetter.</li>
+        <li>Wie lange <strong>arbeitest</strong> du heute?</li>
+        <li>Was machst du, wenn du auf den Bus <strong>wartest</strong>?</li>
+      </ul>
+
+      <div class="sub-label">3. Konsonantenverbindung: tr- [tʁ]</div>
+      <p>Verbinden Sie <span class="key">t + r direkt ohne Vokal dazwischen</span>. Die Endung <em>-en</em> sprechen Sie leicht und sauber.</p>
+      <div class="word-row">
+        <span class="w-chip">tragen</span><span class="w-chip">treffen</span><span class="w-chip">trinken</span><span class="w-chip">träumen</span><span class="w-chip">trainieren</span>
+        <span class="w-chip">trotzdem</span><span class="w-chip">Vertrag</span><span class="w-chip">Getränke</span><span class="w-chip">Eintritt</span><span class="w-chip">Betrieb</span>
+      </div>
+
+      <div class="sub-label">4. Aufnahme-Check (Anfang &amp; Ende der Sitzung)</div>
+      <div class="tint-ok">
+        <ol style="margin-bottom:0">
+          <li><strong>Möchtest</strong> du heute etwas <strong>Kaltes trinken</strong>?</li>
+          <li>Wir <strong>treffen</strong> uns <strong>bald</strong> vor dem <strong>Betrieb</strong>.</li>
+          <li>Du <strong>arbeitest</strong> viel und verdienst <strong>gutes Geld</strong>.</li>
+          <li><strong>Trotz</strong> des schlechten Wetters <strong>treffen</strong> wir uns in der Altstadt.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PHASE 2: NEBENSATZ & INDIREKTE FRAGEN -->
+    <section class="phase" id="p2" style="--phase-color:var(--p2)">
+      <div class="phase-head">
+        <div class="phase-title-row">
+          <span class="phase-num">02</span>
+          <h2 class="phase-title">Verbposition: Nebensätze &amp; Indirekte Fragen</h2>
+        </div>
+        <span class="phase-time">15–40 Min.</span>
+      </div>
+
+      <div class="sub-label">Schritt 1 · Kontrastierung (5 Min.)</div>
+      <p>Vergleichen Sie die Position des konjugierten Verbs in allen sechs Satztypen:</p>
+      <div id="grammarTableWrap">
+        <table class="clean">
+          <thead><tr><th>Satztyp</th><th>Beispiel (Verbposition beachten)</th></tr></thead>
+          <tbody>
+            <tr><td>Hauptsatz</td><td>Ich <span class="key">arbeite</span> morgen.</td></tr>
+            <tr><td>Direkte Frage</td><td>Wann <span class="key">arbeitest</span> du morgen?</td></tr>
+            <tr><td>Indirekte Frage</td><td>Weißt du, <span class="warn">wann</span> ich morgen <span class="key">arbeite</span>?</td></tr>
+            <tr><td>dass-Satz</td><td>Ich glaube, <span class="warn">dass</span> ich morgen <span class="key">arbeite</span>.</td></tr>
+            <tr><td>weil-Satz</td><td>Ich kann nicht kommen, <span class="warn">weil</span> ich morgen <span class="key">arbeite</span>.</td></tr>
+            <tr><td>Nebensatz vorne</td><td><span class="warn">Wenn</span> ich morgen <span class="key">arbeite</span>, <span class="key">komme</span> ich später.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <button class="btn-sec" id="toggleTableBtn" onclick="toggleGrammarTable()">Tabelle für Schreibübung ausblenden</button>
+
+      <div class="sub-label">Schritt 2 · Mündliches Training: Direkt ↔ Indirekt (10 Min.)</div>
+      <div class="tint">
+        <ul style="margin-bottom:0">
+          <li><strong>Runde 1:</strong> Ihre Lehrkraft stellt eine <strong>direkte Frage</strong> zum Thema Ausbildung. Formulieren Sie sofort eine <strong>indirekte Frage</strong> (<em>Können Sie mir sagen, … / Wissen Sie, … / Ich möchte wissen, …</em>).</li>
+          <li><strong>Runde 2:</strong> Umgekehrt – verwandeln Sie indirekte Fragen wieder in klare direkte Fragen.</li>
+        </ul>
+      </div>
+
+      <div class="sub-label">Schritt 3 · Kurze E-Mail an Frau Müller (10 Min. · 60–80 Wörter)</div>
+      <p><strong>Situation:</strong> Sie beginnen nächsten Monat eine Ausbildung in einem deutschen Betrieb. Schreiben Sie eine kurze, höfliche E-Mail an Frau Müller (Personalabteilung). <em>(Bitte blenden Sie oben zuerst die Grammatiktabelle aus!)</em></p>
+      <ul>
+        <li>Fragen Sie nach Ihrem <strong>ersten Arbeitstag</strong>.</li>
+        <li>Erkundigen Sie sich nach der <strong>Arbeitskleidung</strong>.</li>
+        <li>Fragen Sie, <strong>welche Unterlagen</strong> Sie mitbringen müssen.</li>
+        <li>Fragen Sie, <strong>ob</strong> Sie am Wochenende arbeiten müssen.</li>
+      </ul>
+      <textarea class="mail-area" id="mailInput" placeholder="Sehr geehrte Frau Müller,&#10;&#10;..."></textarea>
+      <div class="word-meta">
+        <span>Wortzahl: <strong id="wordCount">0</strong> Wörter (Ziel: 60–80 Wörter)</span>
+        <button class="btn-sec" onclick="copyMail()">Text kopieren</button>
+      </div>
+    </section>
+
+    <!-- PHASE 3: HÖREN 1X -->
+    <section class="phase" id="p3" style="--phase-color:var(--p3)">
+      <div class="phase-head">
+        <div class="phase-title-row">
+          <span class="phase-num">03</span>
+          <h2 class="phase-title">Hören 1× · Bedeutungskontraste erkennen</h2>
+        </div>
+        <span class="phase-time">40–70 Min.</span>
+      </div>
+
+      <p>Beim ersten Hören entscheiden oft <span class="warn">kleine Wörter</span> darüber, ob eine Aussage richtig oder falsch ist. Achten Sie gezielt auf diese 10 Kontrastgruppen:</p>
+      <table class="clean">
+        <thead><tr><th>Gruppe</th><th>Wichtige Signalwörter</th></tr></thead>
+        <tbody>
+          <tr><td>Negation</td><td>nicht · nicht mehr · noch nicht</td></tr>
+          <tr><td>Ausnahme</td><td>alle · fast alle · außer · Ausnahmen</td></tr>
+          <tr><td>Bedingung</td><td>mit · ohne · erst wenn</td></tr>
+          <tr><td>Zeit</td><td>schon · erst · noch · sobald</td></tr>
+          <tr><td>Änderung</td><td>ursprünglich · stattdessen · allerdings</td></tr>
+          <tr><td>Häufigkeit</td><td>einmal · einmal im Monat · jedes Jahr</td></tr>
+          <tr><td>Menge / Grenze</td><td>mindestens · höchstens</td></tr>
+          <tr><td>Korrektur</td><td>nicht …, sondern … · entweder … oder …</td></tr>
+          <tr><td>Einschränkung</td><td>zwar …, aber … · jedoch</td></tr>
+          <tr><td>Reihenfolge</td><td>zuerst · danach · schließlich</td></tr>
+        </tbody>
+      </table>
+
+      <div class="tint">
+        <strong>Unser Ablauf pro Abschnitt:</strong>
+        <ol style="margin-bottom:0">
+          <li>Aussage lesen &amp; Schlüsselinformation markieren.</li>
+          <li>Aufnahme <strong>einmal (1×)</strong> hören → sofort <strong>Richtig (+)</strong> oder <strong>Falsch (–)</strong> wählen.</li>
+          <li><strong>Auf Deutsch erklären:</strong> Was genau haben Sie gehört?</li>
+          <li>Noch einmal hören &amp; den entscheidenden Satz als <strong>Mikrodiktat</strong> notieren.</li>
+        </ol>
+      </div>
+
+      <div id="hvList"></div>
+      <div style="margin-top:14px; display:flex; flex-wrap:wrap; align-items:center;">
+        <button class="btn-pri" id="btnCheckHv" onclick="checkHv()" style="margin-right:10px;margin-bottom:8px;">Auswerten &amp; 2. Hören freischalten</button>
+        <button class="btn-sec" onclick="resetHv()" style="margin-bottom:8px;">Neu starten</button>
+        <span id="hvScore" style="margin-left:12px;font-weight:700;color:var(--p3);"></span>
+      </div>
+
+      <audio id="ha1" src="audio/h1.mp3" preload="metadata" playsinline></audio>
+      <audio id="ha2" src="audio/h2.mp3" preload="metadata" playsinline></audio>
+      <audio id="ha3" src="audio/h3.mp3" preload="metadata" playsinline></audio>
+      <audio id="ha4" src="audio/h4.mp3" preload="metadata" playsinline></audio>
+      <audio id="ha5" src="audio/h5.mp3" preload="metadata" playsinline></audio>
+      <audio id="ha6" src="audio/h6.mp3" preload="metadata" playsinline></audio>
+    </section>
+
+    <!-- PHASE 4: SPRECHEN TEIL 3 -->
+    <section class="phase" id="p4" style="--phase-color:var(--p4)">
+      <div class="phase-head">
+        <div class="phase-title-row">
+          <span class="phase-num">04</span>
+          <h2 class="phase-title">Sprechen Teil 3 · Gemeinsam etwas planen</h2>
+        </div>
+        <span class="phase-time">75–105 Min.</span>
+      </div>
+
+      <p>Lösen Sie immer <span class="key">einen Planungspunkt nach dem anderen</span> – springen Sie erst zum nächsten Punkt, wenn Sie sich geeinigt haben.</p>
+      <div class="tint">
+        <strong>Die 2-Schritte-Formel für Teil 3:</strong><br>
+        1. <span class="key">Vorschlag → Begründung → Rückfrage</span><br>
+        2. <span class="ok">Reaktion → Einigung → Themenwechsel</span>
+      </div>
+      <div class="tint-ok">
+        <strong>Kurzbeispiel:</strong><br>
+        <strong>A:</strong> „Wie wäre es mit einem Hotel im Stadtzentrum? Dann können wir viele Sehenswürdigkeiten zu Fuß erreichen. <em>Was meinst du?</em>“<br>
+        <strong>B:</strong> „Das ist mir zu teuer.“<br>
+        <strong>A:</strong> „Das verstehe ich. Dann könnten wir eine günstigere Ferienwohnung suchen. <em>Wäre das für dich in Ordnung?</em>“<br>
+        <strong>B:</strong> „Ja, gerne.“<br>
+        <strong>A:</strong> „Gut, dann nehmen wir eine Ferienwohnung. <em>Wer kümmert sich um die Buchung?</em>“
+      </div>
+
+      <div class="sub-label">Aufgabe 1 · Abschiedsfeier im Betrieb</div>
+      <p>Ein Kollege aus Ihrem Betrieb zieht nächsten Monat in eine andere Stadt. Sie möchten zusammen eine kleine Abschiedsfeier organisieren.</p>
+      <ul>
+        <li>Wann und wo?</li>
+        <li>Wen einladen?</li>
+        <li>Essen und Getränke?</li>
+        <li>Geschenk?</li>
+        <li>Kosten?</li>
+        <li>Aufgabenverteilung?</li>
+      </ul>
+
+      <div class="sub-label">Aufgabe 2 · Besuch aus Deutschland</div>
+      <p>Zwei Freunde aus Deutschland kommen für ein Wochenende nach Vietnam. Sie möchten gemeinsam ein Programm für die beiden organisieren.</p>
+      <ul>
+        <li>Ankunft und Abholung</li>
+        <li>Unterkunft</li>
+        <li>Sehenswürdigkeiten</li>
+        <li>Essen</li>
+        <li>Verkehrsmittel</li>
+        <li>Kosten</li>
+      </ul>
+
+      <div class="sub-label">Wichtige Redemittel für Teil 3</div>
+      <table class="clean">
+        <thead><tr><th>Funktion</th><th>Redemittel</th></tr></thead>
+        <tbody>
+          <tr><td>Vorschlagen</td><td>Wie wäre es mit …? · Ich schlage vor, dass wir …</td></tr>
+          <tr><td>Nachfragen</td><td>Was meinst du dazu? · Passt dir das?</td></tr>
+          <tr><td>Ablehnen &amp; Alternative</td><td>Das verstehe ich, aber … · Wir könnten stattdessen …</td></tr>
+          <tr><td>Zum Thema zurück</td><td>Kommen wir noch einmal auf … zurück. · Lass uns zuerst … klären.</td></tr>
+          <tr><td>Einigen &amp; weitergehen</td><td>Gut, dann halten wir fest, dass … · Als Nächstes müssen wir noch … besprechen.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PHASE 5: MINI-SIMULATION & HAUSAUFGABEN -->
+    <section class="phase" id="p5" style="--phase-color:var(--p5)">
+      <div class="phase-head">
+        <div class="phase-title-row">
+          <span class="phase-num">05</span>
+          <h2 class="phase-title">Mini-Simulation Teil 3 &amp; Hausaufgaben</h2>
+        </div>
+        <span class="phase-time">105–120 Min.</span>
+      </div>
+
+      <div class="sub-label">Prüfungssimulation · Einen Betriebsausflug organisieren</div>
+      <p><strong>Situation:</strong> Sie arbeiten zusammen in einer Firma. Ihre Chefin möchte, dass Sie einen Betriebsausflug für <strong>15 Mitarbeiter</strong> organisieren. Sie haben insgesamt <strong>600 Euro</strong> zur Verfügung.</p>
+      <p><em>Vorbereitung: 3 Minuten · Gespräch: 5–6 Minuten (ohne Unterbrechung)</em></p>
+      <ul>
+        <li>Ziel</li>
+        <li>Termin</li>
+        <li>Anreise</li>
+        <li>Aktivitäten</li>
+        <li>Verpflegung</li>
+        <li>Kosten</li>
+        <li>Organisation</li>
+      </ul>
+
+      <div class="sub-label">Hausaufgaben bis Sitzung 4</div>
+      <div class="tint">
+        <ol style="margin-bottom:0">
+          <li><strong>Aussprache:</strong> Die 4 Sätze aus Phase 1 noch einmal mit <em>Meine Stimme</em> aufnehmen und mit der Aufnahme vom Stundenanfang vergleichen.</li>
+          <li><strong>Schreiben (120–150 Wörter):</strong> E-Mail an Frau Müller aus Phase 2 sauber überarbeiten – mindestens <strong>4 Nebensätze / indirekte Fragen</strong> mit korrekter Verbposition.</li>
+          <li><strong>Wortschatz &amp; Hören:</strong> Täglich 15 Minuten Wortschatz B1 + 1 Hörtext (1× hören, Schlüsselwörter notieren).</li>
+        </ol>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+// Scroll-Spy Navigation
+(function() {
+  var links = document.querySelectorAll('#topNav a');
+  var secs = [];
+  for (var i = 0; i < links.length; i++) {
+    var el = document.querySelector(links[i].getAttribute('href'));
+    if (el) secs.push({ el: el, a: links[i] });
+  }
+  function onScroll() {
+    var y = window.pageYOffset + 110;
+    var cur = secs[0];
+    for (var j = 0; j < secs.length; j++) {
+      if (secs[j].el.offsetTop <= y) cur = secs[j];
+    }
+    for (var k = 0; k < links.length; k++) links[k].classList.remove('active');
+    if (cur) cur.a.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// Toggle Grammar Table
+function toggleGrammarTable() {
+  var w = document.getElementById('grammarTableWrap');
+  var b = document.getElementById('toggleTableBtn');
+  if (w.classList.contains('hidden')) {
+    w.classList.remove('hidden');
+    b.textContent = 'Tabelle für Schreibübung ausblenden';
+  } else {
+    w.classList.add('hidden');
+    b.textContent = 'Tabelle wieder einblenden';
+  }
+}
+
+// Live Word Counter for E-Mail
+(function() {
+  var ta = document.getElementById('mailInput');
+  var wc = document.getElementById('wordCount');
+  if (!ta || !wc) return;
+  ta.addEventListener('input', function() {
+    var t = ta.value.trim();
+    wc.textContent = t ? t.split(/\s+/).length : 0;
+  });
+})();
+function copyMail() {
+  var ta = document.getElementById('mailInput');
+  if (!ta) return;
+  ta.select();
+  try { document.execCommand('copy'); alert('E-Mail-Text kopiert!'); } catch (e) {}
+}
+
+// Phase 3 Interactive Hören 1x
+var HV_ITEMS = [
+  { id: 1, tag: 'Reklamation · Entscheidung', stmt: 'Der Kunde möchte seine defekte Kaffeemaschine kostenlos reparieren lassen.', ans: '-' },
+  { id: 2, tag: 'Reklamation · Bedingung', stmt: 'Der Kunde bekommt ein kostenloses Rücksendeetikett und das neue Gerät wird verschickt, sobald das Paket bei der Post gescannt wird.', ans: '+' },
+  { id: 3, tag: 'Radio-Interview · Ursache', stmt: 'Der häufigste Grund für Schlafprobleme ist, dass der Kopf abends nicht abschalten kann.', ans: '+' },
+  { id: 4, tag: 'Radio-Interview · Zeit & Grenze', stmt: 'Dr. Berger empfiehlt, höchstens 30 Minuten vor dem Schlafen das Handy wegzulegen und nach 14 Uhr keinen Kaffee mehr zu trinken.', ans: '-' },
+  { id: 5, tag: 'Radio-Interview · Wochenende', stmt: 'Laut Dr. Berger kann man fehlenden Schlaf unter der Woche am Wochenende problemlos nachholen.', ans: '-' },
+  { id: 6, tag: 'Diskussion · Ausnahmen', stmt: 'Laura Sommer möchte Ausnahmen für Lieferwagen am Morgen und Sonderparkplätze für Menschen mit Gehbehinderung behalten.', ans: '+' }
+];
+var hvAns = {};
+var hvEnded = { 1:false, 2:false, 3:false, 4:false, 5:false, 6:false };
+var hvChecked = false;
+
+function getPlayingHv() {
+  for (var i = 1; i <= 6; i++) {
+    var a = document.getElementById('ha' + i);
+    if (a && !a.paused && !a.ended) return i;
+  }
+  return 0;
+}
+for (var idx = 1; idx <= 6; idx++) {
+  (function(n) {
+    var a = document.getElementById('ha' + n);
+    a.addEventListener('playing', function() { renderHv(); });
+    a.addEventListener('pause', function() { renderHv(); });
+    a.addEventListener('ended', function() { hvEnded[n] = true; renderHv(); });
+  })(idx);
+}
+function playHv(n) {
+  var run = getPlayingHv();
+  if (run && run !== n) {
+    var prev = document.getElementById('ha' + run);
+    if (prev) prev.pause();
+  }
+  if (!hvChecked && hvEnded[n]) return;
+  var a = document.getElementById('ha' + n);
+  if (hvChecked || a.ended) { try { a.currentTime = 0; } catch (e) {} }
+  var p = a.play();
+  if (p && typeof p.catch === 'function') p.catch(function() { alert('Audio konnte nicht gestartet werden. Bitte erneut tippen.'); });
+}
+function pickHv(n, val) {
+  if (hvChecked) return;
+  hvAns[n] = val;
+  renderHv();
+}
+function renderHv() {
+  var html = '';
+  for (var i = 0; i < HV_ITEMS.length; i++) {
+    var it = HV_ITEMS[i];
+    var a = document.getElementById('ha' + it.id);
+    var isPlay = a && !a.paused && !a.ended;
+    var dis = isPlay || (!hvChecked && hvEnded[it.id]);
+    var btnTxt = isPlay ? 'Läuft …' : (hvChecked ? '▶ Noch einmal hören (Mikrodiktat)' : (hvEnded[it.id] ? '1× abgespielt' : '▶ Abschnitt ' + it.id + ' (1×)'));
+    var g = hvAns[it.id];
+    var clsPlus = 'tf-btn' + (g === '+' ? (hvChecked ? (it.ans === '+' ? ' right' : ' wrong') : ' sel') : '');
+    var clsMinus = 'tf-btn' + (g === '-' ? (hvChecked ? (it.ans === '-' ? ' right' : ' wrong') : ' sel') : '');
+    html += '<div class="hv-item"><div class="hv-top"><span class="hv-tag">' + it.id + '. ' + it.tag + '</span>';
+    html += '<button class="hv-play"' + (dis ? ' disabled' : '') + ' onclick="playHv(' + it.id + ')">' + btnTxt + '</button></div>';
+    html += '<p class="hv-stmt">' + it.id + '. ' + it.stmt + '</p>';
+    html += '<div class="tf-row">';
+    html += '<button class="' + clsPlus + '"' + (hvChecked ? ' disabled' : '') + ' onclick="pickHv(' + it.id + ',\'+\')">+ Richtig</button>';
+    html += '<button class="' + clsMinus + '"' + (hvChecked ? ' disabled' : '') + ' onclick="pickHv(' + it.id + ',\'-\')">– Falsch</button>';
+    html += '</div>';
+    if (hvChecked) {
+      var ok = (g === it.ans);
+      html += '<p class="hv-fb ' + (ok ? 'ok' : 'warn') + '">' + (ok ? '✓ Richtig!' : '✗ Richtige Lösung: ' + (it.ans === '+' ? '+ Richtig' : '– Falsch')) + '</p>';
+    }
+    html += '</div>';
+  }
+  document.getElementById('hvList').innerHTML = html;
+}
+function checkHv() {
+  hvChecked = true;
+  var ok = 0;
+  for (var i = 0; i < HV_ITEMS.length; i++) if (hvAns[HV_ITEMS[i].id] === HV_ITEMS[i].ans) ok++;
+  document.getElementById('hvScore').textContent = 'Ergebnis: ' + ok + ' / ' + HV_ITEMS.length + ' richtig · 2. Hören (Mikrodiktat) freigeschaltet';
+  renderHv();
+}
+function resetHv() {
+  hvAns = {};
+  hvChecked = false;
+  for (var i = 1; i <= 6; i++) {
+    hvEnded[i] = false;
+    var a = document.getElementById('ha' + i);
+    if (a) { a.pause(); try { a.currentTime = 0; } catch (e) {} }
+  }
+  document.getElementById('hvScore').textContent = '';
+  renderHv();
+}
+renderHv();
+</script>
+</body>
+</html>
