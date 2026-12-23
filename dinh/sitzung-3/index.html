@@ -219,18 +219,31 @@ table.clean td {
 }
 table.clean tr:last-child td { border-bottom: 0; }
 
-/* Word Chips */
+/* Word Chips + Native Audio Buttons */
 .word-row { display: flex; flex-wrap: wrap; margin: 6px 0 14px; }
-.w-chip {
-  display: inline-block;
-  background: var(--az-2);
+.w-play {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--az-6);
+  background: var(--az-1);
   color: var(--ink);
-  font-weight: 600;
+  font-family: inherit;
+  font-weight: 700;
   font-size: 14.5px;
-  padding: 5px 12px;
+  padding: 5px 11px;
   border-radius: 8px;
-  margin: 0 7px 7px 0;
+  margin: 0 6px 7px 0;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
 }
+.w-play:hover { background: var(--az-3); border-color: var(--brand-soft); color: var(--brand-deep); }
+.w-play.playing { background: var(--brand-deep); border-color: var(--brand-deep); color: #ffffff; }
+.w-ico { font-size: 12px; margin-right: 5px; opacity: 0.8; }
+.w-ipa { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+.w-play.playing .w-ipa { color: #dbeaff; }
+.audio-credit { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
 
 /* Interactive Controls */
 .btn-sec {
@@ -465,15 +478,21 @@ table.clean tr:last-child td { border-bottom: 0; }
         <span class="phase-time">00–15 Min.</span>
       </div>
 
-      <p>Wir trainieren heute drei wichtige Lautgruppen im Deutschen. Achten Sie auf <span class="key">klare Endungen</span> und <span class="key">flüssige Verbindungen</span> – zuerst im Wort, dann im ganzen Satz.</p>
+      <p>Wir trainieren heute drei wichtige Lautgruppen im Deutschen. Achten Sie auf <span class="key">klare Endungen</span> und <span class="key">flüssige Verbindungen</span> – tippen Sie auf jedes Wort für die <span class="key">muttersprachliche Aussprache</span>.</p>
 
       <div class="sub-label">1. Endkonsonanten: -lt / -ld (das „l“ deutlich halten!)</div>
       <p>Sprechen Sie Schritt für Schritt verbunden: <span class="ipa">[ɛ]</span> → <span class="ipa">[ɛl]</span> → <span class="ipa">[ɛlt]</span> → <span class="key">Geld</span> <span class="ipa">[ɡɛlt]</span></p>
       <table class="clean">
-        <thead><tr><th>Einzelwörter</th><th>Wortverbindungen</th></tr></thead>
+        <thead><tr><th>Einzelwörter (antippen zum Hören)</th><th>Wortverbindungen</th></tr></thead>
         <tbody>
           <tr>
-            <td><strong>Geld</strong> <span class="ipa">[ɡɛlt]</span> · <strong>Welt</strong> <span class="ipa">[vɛlt]</span> · <strong>kalt</strong> <span class="ipa">[kalt]</span> · <strong>bald</strong> <span class="ipa">[balt]</span> · <strong>Bild</strong> <span class="ipa">[bɪlt]</span></td>
+            <td>
+              <button class="w-play" onclick="playWord('geld',this)"><span class="w-ico">▶</span>Geld<span class="w-ipa">[ɡɛlt]</span></button>
+              <button class="w-play" onclick="playWord('welt',this)"><span class="w-ico">▶</span>Welt<span class="w-ipa">[vɛlt]</span></button>
+              <button class="w-play" onclick="playWord('kalt',this)"><span class="w-ico">▶</span>kalt<span class="w-ipa">[kalt]</span></button>
+              <button class="w-play" onclick="playWord('bald',this)"><span class="w-ico">▶</span>bald<span class="w-ipa">[balt]</span></button>
+              <button class="w-play" onclick="playWord('bild',this)"><span class="w-ico">▶</span>Bild<span class="w-ipa">[bɪlt]</span></button>
+            </td>
             <td>viel Geld · genug Geld · Geld verdienen · Geld ausgeben · Geld sparen</td>
           </tr>
         </tbody>
@@ -487,7 +506,22 @@ table.clean tr:last-child td { border-bottom: 0; }
       <table class="clean">
         <thead><tr><th>Gruppe A · Endung -es <span class="ipa">[əs]</span></th><th>Gruppe B · Endung -est <span class="ipa">[əst]</span></th></tr></thead>
         <tbody>
-          <tr><td><strong>gu</strong>tes · <strong>al</strong>tes · <strong>kal</strong>tes · <strong>neu</strong>es · <strong>schö</strong>nes</td><td><strong>möch</strong>test · <strong>ar</strong>beitest · <strong>war</strong>test · <strong>ant</strong>wortest · <strong>fin</strong>dest</td></tr>
+          <tr>
+            <td>
+              <button class="w-play" onclick="playWord('gutes',this)"><span class="w-ico">▶</span>gutes</button>
+              <button class="w-play" onclick="playWord('altes',this)"><span class="w-ico">▶</span>altes</button>
+              <button class="w-play" onclick="playWord('kaltes',this)"><span class="w-ico">▶</span>kaltes</button>
+              <button class="w-play" onclick="playWord('neues',this)"><span class="w-ico">▶</span>neues</button>
+              <button class="w-play" onclick="playWord('schoenes',this)"><span class="w-ico">▶</span>schönes</button>
+            </td>
+            <td>
+              <button class="w-play" onclick="playWord('moechtest',this)"><span class="w-ico">▶</span>möchtest</button>
+              <button class="w-play" onclick="playWord('arbeitest',this)"><span class="w-ico">▶</span>arbeitest</button>
+              <button class="w-play" onclick="playWord('wartest',this)"><span class="w-ico">▶</span>wartest</button>
+              <button class="w-play" onclick="playWord('antwortest',this)"><span class="w-ico">▶</span>antwortest</button>
+              <button class="w-play" onclick="playWord('findest',this)"><span class="w-ico">▶</span>findest</button>
+            </td>
+          </tr>
         </tbody>
       </table>
       <ul>
@@ -500,9 +534,18 @@ table.clean tr:last-child td { border-bottom: 0; }
       <div class="sub-label">3. Konsonantenverbindung: tr- [tʁ]</div>
       <p>Verbinden Sie <span class="key">t + r direkt ohne Vokal dazwischen</span>. Die Endung <em>-en</em> sprechen Sie leicht und sauber.</p>
       <div class="word-row">
-        <span class="w-chip">tragen</span><span class="w-chip">treffen</span><span class="w-chip">trinken</span><span class="w-chip">träumen</span><span class="w-chip">trainieren</span>
-        <span class="w-chip">trotzdem</span><span class="w-chip">Vertrag</span><span class="w-chip">Getränke</span><span class="w-chip">Eintritt</span><span class="w-chip">Betrieb</span>
+        <button class="w-play" onclick="playWord('tragen',this)"><span class="w-ico">▶</span>tragen</button>
+        <button class="w-play" onclick="playWord('treffen',this)"><span class="w-ico">▶</span>treffen</button>
+        <button class="w-play" onclick="playWord('trinken',this)"><span class="w-ico">▶</span>trinken</button>
+        <button class="w-play" onclick="playWord('traeumen',this)"><span class="w-ico">▶</span>träumen</button>
+        <button class="w-play" onclick="playWord('trainieren',this)"><span class="w-ico">▶</span>trainieren</button>
+        <button class="w-play" onclick="playWord('trotzdem',this)"><span class="w-ico">▶</span>trotzdem</button>
+        <button class="w-play" onclick="playWord('vertrag',this)"><span class="w-ico">▶</span>Vertrag</button>
+        <button class="w-play" onclick="playWord('getraenke',this)"><span class="w-ico">▶</span>Getränke</button>
+        <button class="w-play" onclick="playWord('eintritt',this)"><span class="w-ico">▶</span>Eintritt</button>
+        <button class="w-play" onclick="playWord('betrieb',this)"><span class="w-ico">▶</span>Betrieb</button>
       </div>
+      <p class="audio-credit">Aussprache-Aufnahmen: Muttersprachler (Wiktionary / Wikimedia Commons, CC BY-SA).</p>
 
       <div class="sub-label">4. Aufnahme-Check direkt hier (Anfang &amp; Ende der Sitzung)</div>
       <div class="tint-ok">
@@ -737,6 +780,28 @@ table.clean tr:last-child td { border-bottom: 0; }
 </div>
 
 <script>
+// Native German word pronunciation player (Wiktionary CC BY-SA MP3)
+var wordAudio = new Audio();
+var activeWordBtn = null;
+wordAudio.addEventListener('ended', function() {
+  if (activeWordBtn) { activeWordBtn.classList.remove('playing'); activeWordBtn = null; }
+});
+wordAudio.addEventListener('error', function() {
+  if (activeWordBtn) { activeWordBtn.classList.remove('playing'); activeWordBtn = null; }
+});
+function playWord(slug, btn) {
+  if (activeWordBtn) activeWordBtn.classList.remove('playing');
+  activeWordBtn = btn || null;
+  if (activeWordBtn) activeWordBtn.classList.add('playing');
+  wordAudio.pause();
+  wordAudio.src = 'audio/w/' + slug + '.mp3';
+  try { wordAudio.currentTime = 0; } catch (e) {}
+  var p = wordAudio.play();
+  if (p && typeof p.catch === 'function') {
+    p.catch(function() { if (activeWordBtn) { activeWordBtn.classList.remove('playing'); activeWordBtn = null; } });
+  }
+}
+
 // Scroll-Spy Navigation
 (function() {
   var links = document.querySelectorAll('#topNav a');
