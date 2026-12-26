@@ -303,6 +303,43 @@ table.clean tr:last-child td { border-bottom: 0; }
   cursor: pointer;
 }
 .play-btn:hover { opacity: 0.9; }
+.reveal-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 1px solid var(--az-7);
+  background: #ffffff;
+  color: var(--brand-deep);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 6px;
+}
+.reveal-btn:hover { background: var(--az-3); }
+.sol-box {
+  margin-top: 10px;
+  padding: 10px 13px;
+  background: var(--az-1);
+  border-left: 3px solid var(--p2);
+  border-radius: 0 8px 8px 0;
+  font-size: 14.5px;
+}
+.hidden { display: none !important; }
+.idea-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.idea-tab {
+  border: 1px solid var(--az-7);
+  background: #ffffff;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.idea-tab.active { background: var(--p1); border-color: var(--p1); color: #ffffff; }
 .vocab-line {
   font-size: 14px;
   background: var(--az-1);
@@ -436,13 +473,17 @@ table.clean tr:last-child td { border-bottom: 0; }
       </div>
 
       <div class="sub-label">Schritt 1 · 5-Ideen-Sprint (2 Minuten pro Thema)</div>
-      <p>Bevor wir sprechen, sammeln Sie schnell <strong>5 konkrete Stichwörter</strong> (Ort, Essen, Geschenk, Zeit, Kosten) und bilden daraus direkt kurze Vorschlagssätze:</p>
+      <p>Wählen Sie die Aufgabe, sammeln Sie schnell <strong>5 konkrete Stichwörter</strong> und bilden Sie direkt kurze Vorschlagssätze:</p>
+      <div class="idea-tabs">
+        <button class="idea-tab active" id="tabIdeaA" onclick="switchIdeaTask('A')">Aufgabe A · Abschiedsfeier</button>
+        <button class="idea-tab" id="tabIdeaB" onclick="switchIdeaTask('B')">Aufgabe B · Besuch aus Deutschland</button>
+      </div>
       <div class="idea-grid">
-        <input class="idea-inp" id="spIdea1" placeholder="Idee 1 (Wann/Wo)">
-        <input class="idea-inp" id="spIdea2" placeholder="Idee 2 (Essen)">
-        <input class="idea-inp" id="spIdea3" placeholder="Idee 3 (Geschenk)">
-        <input class="idea-inp" id="spIdea4" placeholder="Idee 4 (Kosten)">
-        <input class="idea-inp" id="spIdea5" placeholder="Idee 5 (Aufgabe)">
+        <input class="idea-inp" id="spIdea1" placeholder="1. Wann / Wo">
+        <input class="idea-inp" id="spIdea2" placeholder="2. Essen / Getränke">
+        <input class="idea-inp" id="spIdea3" placeholder="3. Geschenk">
+        <input class="idea-inp" id="spIdea4" placeholder="4. Kosten">
+        <input class="idea-inp" id="spIdea5" placeholder="5. Aufgaben">
       </div>
 
       <div class="sub-label">Aufgabe A · Abschiedsfeier im Betrieb</div>
@@ -482,26 +523,25 @@ table.clean tr:last-child td { border-bottom: 0; }
       </div>
 
       <div class="kpi-strip">
-        <div><div class="kpi-val">153 / 180</div><div class="kpi-lbl">Test 3 gesamt (85%)</div></div>
+        <div><div class="kpi-val">153 / 180</div><div class="kpi-lbl">Test 3 (ohne Schreiben · 85%)</div></div>
         <div><div class="kpi-val good">5 / 5</div><div class="kpi-lbl">Hören Teil 1 (100%)</div></div>
-        <div><div class="kpi-val good">11 / 11</div><div class="kpi-lbl">Nebensatz-Verben (2 Briefe)</div></div>
-        <div><div class="kpi-val">95 Wörter</div><div class="kpi-lbl">Brief (Ziel: 120–140)</div></div>
+        <div><div class="kpi-val good">11 / 11</div><div class="kpi-lbl">Verbposition in Nebensätzen (2 Briefe)</div></div>
+        <div><div class="kpi-val">95 Wörter</div><div class="kpi-lbl">Brief Test 3 (Ziel: 120–140)</div></div>
       </div>
 
       <div class="bar-row"><span class="bar-name">Lesen (Test 3)</span><div class="bar-track"><div class="bar-fill good" style="width:90%"></div></div><span class="bar-meta">67,5 / 75 (90%)</span></div>
       <div class="bar-row"><span class="bar-name">Sprachbausteine</span><div class="bar-track"><div class="bar-fill mid" style="width:85%"></div></div><span class="bar-meta">25,5 / 30 (85%)</span></div>
       <div class="bar-row"><span class="bar-name">Hören (Test 3)</span><div class="bar-track"><div class="bar-fill" style="width:80%"></div></div><span class="bar-meta">60 / 75 (80%)</span></div>
 
-      <div class="sub-label">Teil A · Grammatik-Schwerpunkt: Nebensatz (Verb am Ende) vs. Hauptsatz (Position 2)</div>
-      <p>Im Test 3 waren alle 5 Nebensätze korrekt, aber bei <span class="warn">sonst</span> stand das Verb am Ende. Merken Sie sich genau diesen Unterschied:</p>
+      <div class="sub-label">Teil A · Satzpaare: Nebensatz (Verb am Ende) ↔ Hauptsatz (Position 2)</div>
+      <p>Im Test 3 waren alle 5 Nebensätze korrekt, aber bei <span class="warn">sonst</span> stand das Verb am Ende. Vergleichen Sie denselben Inhalt in beiden Satzformen:</p>
       <table class="clean">
         <thead><tr><th>Nebensatz → Verb am ENDE</th><th>Hauptsatz-Adverb → Verb auf POSITION 2</th></tr></thead>
         <tbody>
-          <tr><td><strong>weil</strong> ich den Bus nicht verpassen <span class="key">möchte</span>.</td><td><strong>Deshalb</strong> <span class="ok">muss</span> ich auf die Zeit achten.</td></tr>
-          <tr><td><strong>obwohl</strong> ich noch ein bisschen nervös <span class="key">bin</span>.</td><td><strong>Trotzdem</strong> <span class="ok">freue</span> ich mich auf die Ausbildung.</td></tr>
-          <tr><td><strong>wenn</strong> ich den letzten Bus <span class="key">nehme</span>.</td><td><strong>Dann</strong> <span class="ok">komme</span> ich pünktlich nach Hause.</td></tr>
-          <tr><td><strong>damit</strong> ich den Bus nicht <span class="key">verpasse</span>.</td><td><strong>Dafür</strong> <span class="ok">stelle</span> ich mir einen Wecker.</td></tr>
-          <tr><td><strong>falls</strong> ich nicht auf die Zeit <span class="key">achte</span>.</td><td><strong>Sonst</strong> <span class="ok">verpasse</span> ich den Bus. <span class="warn">(NICHT: sonst ich … verpasse!)</span></td></tr>
+          <tr><td><strong>Weil</strong> ich morgen arbeiten <span class="key">muss</span>, gehe ich früh ins Bett.</td><td>Ich muss morgen arbeiten. <strong>Deshalb</strong> <span class="ok">gehe</span> ich früh ins Bett.</td></tr>
+          <tr><td><strong>Obwohl</strong> ich müde <span class="key">bin</span>, lerne ich weiter.</td><td>Ich bin müde. <strong>Trotzdem</strong> <span class="ok">lerne</span> ich weiter.</td></tr>
+          <tr><td><strong>Wenn</strong> ich Zeit <span class="key">habe</span>, komme ich mit.</td><td>Ich habe vielleicht Zeit. <strong>Dann</strong> <span class="ok">komme</span> ich mit.</td></tr>
+          <tr><td><strong>Falls</strong> ich mich nicht <span class="key">beeile</span>, verpasse ich den Bus.</td><td>Ich muss mich beeilen. <strong>Sonst</strong> <span class="ok">verpasse</span> ich den Bus. <span class="warn">(NICHT: sonst ich … verpasse!)</span></td></tr>
         </tbody>
       </table>
 
@@ -516,57 +556,72 @@ table.clean tr:last-child td { border-bottom: 0; }
         </tbody>
       </table>
 
-      <div class="sub-label">Teil B · Die 5 Fehler aus Hören (Anhören + Synonym / Antonym / Negation)</div>
-      <p>Hören Sie jeden Ausschnitt noch einmal gezielt an und achten Sie auf die <strong>Schlüsselwörter und Paraphrasen</strong>:</p>
+      <div class="sub-label">Teil B · Die 5 Fehler aus Hören (1. Hören → 2. Begründen → 3. Lösung anzeigen)</div>
+      <p>Hören Sie jeden Ausschnitt zuerst <strong>ohne Lösung</strong> noch einmal an, erklären Sie Ihrer Lehrkraft, was Sie hören, und öffnen Sie erst danach die Auflösung:</p>
 
       <div class="err-item">
         <div class="err-top">
-          <span class="err-badge">Nr. 46 · Paraphrase · Lösung: + Richtig</span>
+          <span class="err-badge">Nr. 46 · Ihre Antwort im Test 3: – Falsch</span>
           <button class="play-btn" onclick="playErr(46)">▶ Ausschnitt Nr. 46 hören</button>
         </div>
         <p><strong>Aussage:</strong> Die Idee zum Reparatur-Café entstand, weil Herr Bergmanns eigene Kaffeemaschine kaputt war.</p>
-        <p><strong>Im Audio:</strong> „<strong>Auslöser</strong> war meine eigene Kaffeemaschine…“</p>
-        <div class="vocab-line"><span class="v-tag">Synonym:</span> der Auslöser = der Grund / die Ursache · <span class="v-tag">Merke:</span> entstehen = beginnen</div>
+        <button class="reveal-btn" id="revBtn46" onclick="toggleSol(46)">Lösung &amp; Erklärung anzeigen</button>
+        <div class="sol-box hidden" id="sol46">
+          <p><strong class="ok">Lösung: + Richtig</strong> · <strong>Im Audio:</strong> „<strong>Auslöser</strong> war meine eigene Kaffeemaschine…“</p>
+          <p style="margin:0"><span class="v-tag">Synonym:</span> der Auslöser = der Grund / die Ursache · <span class="v-tag">Paraphrase:</span> Wie entstand die Idee? → Wie kam es zu der Idee?</p>
+        </div>
       </div>
 
       <div class="err-item">
         <div class="err-top">
-          <span class="err-badge">Nr. 47 · Einschränkung · Lösung: – Falsch</span>
+          <span class="err-badge">Nr. 47 · Ihre Antwort im Test 3: + Richtig</span>
           <button class="play-btn" onclick="playErr(47)">▶ Ausschnitt Nr. 47 hören</button>
         </div>
         <p><strong>Aussage:</strong> Beim ersten Treffen meldeten sich <strong>ausschließlich</strong> ältere Rentner als Helfer.</p>
-        <p><strong>Im Audio:</strong> „Rentner, Elektriker, <strong>aber auch zwei Studentinnen</strong>.“</p>
-        <div class="vocab-line"><span class="v-tag">Synonym:</span> ausschließlich = nur / ausnahmslos · <span class="v-tag">Antonym:</span> teilweise / nicht nur / auch andere</div>
+        <button class="reveal-btn" id="revBtn47" onclick="toggleSol(47)">Lösung &amp; Erklärung anzeigen</button>
+        <div class="sol-box hidden" id="sol47">
+          <p><strong class="warn">Lösung: – Falsch</strong> · <strong>Im Audio:</strong> „Rentner, Elektriker, <strong>aber auch zwei Studentinnen</strong>.“</p>
+          <p style="margin:0"><span class="v-tag">Synonym:</span> ausschließlich = nur · <span class="v-tag">Gegensatz:</span> nicht nur / teilweise / auch andere</p>
+        </div>
       </div>
 
       <div class="err-item">
         <div class="err-top">
-          <span class="err-badge">Nr. 52 · Ausnahme / Kosten · Lösung: – Falsch</span>
+          <span class="err-badge">Nr. 52 · Ihre Antwort im Test 3: + Richtig</span>
           <button class="play-btn" onclick="playErr(52)">▶ Ausschnitt Nr. 52 hören</button>
         </div>
-        <p><strong>Aussage:</strong> Wenn ein neues Ersatzteil nötig ist, übernimmt die Kasse alle Kosten.</p>
-        <p><strong>Im Audio:</strong> „Die Hilfe selbst ist völlig kostenlos. <strong>Nur wenn</strong> ein spezielles Ersatzteil bestellt werden muss, bezahlen die Eigentümer dieses Teil <strong>selbst</strong>.“</p>
-        <div class="vocab-line"><span class="v-tag">Synonym:</span> kostenlos = gratis / ohne Gebühr · <span class="v-tag">Antonym:</span> kostenpflichtig / selbst bezahlen · <span class="v-tag">Negation:</span> nicht alle Kosten</div>
+        <p><strong>Aussage:</strong> Wenn ein neues Ersatzteil nötig ist, übernimmt die Kasse des Reparatur-Cafés alle Kosten.</p>
+        <button class="reveal-btn" id="revBtn52" onclick="toggleSol(52)">Lösung &amp; Erklärung anzeigen</button>
+        <div class="sol-box hidden" id="sol52">
+          <p><strong class="warn">Lösung: – Falsch</strong> · <strong>Im Audio:</strong> „Die Hilfe selbst ist völlig kostenlos. <strong>Nur wenn</strong> ein spezielles Ersatzteil bestellt werden muss, bezahlen die Eigentümer dieses Teil <strong>selbst</strong>.“</p>
+          <p style="margin:0"><span class="v-tag">Antonym:</span> kostenlos ↔ kostenpflichtig · <span class="v-tag">Wichtig:</span> Arbeitsleistung kostenlos, aber Ersatzteile selbst bezahlen (nicht alle Kosten).</p>
+        </div>
       </div>
 
       <div class="err-item">
         <div class="err-top">
-          <span class="err-badge">Nr. 54 · Wortschatz &amp; sich lassen · Lösung: + Richtig</span>
+          <span class="err-badge">Nr. 54 · Ihre Antwort im Test 3: – Falsch</span>
           <button class="play-btn" onclick="playErr(54)">▶ Ausschnitt Nr. 54 hören</button>
         </div>
         <p><strong>Aussage:</strong> Manche sehr günstigen Geräte <strong>lassen sich nicht öffnen</strong>, weil sie <strong>fest verklebt</strong> sind.</p>
-        <p><strong>Im Audio:</strong> „Bei sehr billigen Produkten ist das <strong>Gehäuse fest verklebt</strong> und zerbricht beim Öffnen.“</p>
-        <div class="vocab-line"><span class="v-tag">Synonym:</span> günstig = billig · sich nicht öffnen lassen = man kann es nicht öffnen · <span class="v-tag">Antonym:</span> leicht zu öffnen / verschraubt</div>
+        <button class="reveal-btn" id="revBtn54" onclick="toggleSol(54)">Lösung &amp; Erklärung anzeigen</button>
+        <div class="sol-box hidden" id="sol54">
+          <p><strong class="ok">Lösung: + Richtig</strong> · <strong>Im Audio:</strong> „Bei sehr billigen Produkten ist das <strong>Gehäuse fest verklebt</strong> und zerbricht beim Öffnen.“</p>
+          <p style="margin:0"><span class="v-tag">Synonym:</span> günstig = billig · sich nicht öffnen lassen = man kann es nicht öffnen · <span class="v-tag">Kontrast:</span> fest verklebt ↔ leicht zu öffnen</p>
+        </div>
       </div>
 
       <div class="err-item">
         <div class="err-top">
-          <span class="err-badge">Nr. 60 · Paraphrase &amp; Negation · Lösung: + Richtig</span>
+          <span class="err-badge">Nr. 60 · Ihre Antwort im Test 3: – Falsch</span>
           <button class="play-btn" onclick="playErr(60)">▶ Ausschnitt Nr. 60 hören</button>
         </div>
         <p><strong>Aussage:</strong> Gäste des Freibads dürfen nach 17:30 Uhr mit demselben Ticket <strong>kostenlos</strong> im Hallenbad weiterschwimmen.</p>
-        <p><strong>Im Audio:</strong> „Ihre heutige <strong>Eintrittskarte gilt dort ohne Aufpreis weiter</strong>.“</p>
-        <div class="vocab-line"><span class="v-tag">Synonym:</span> Eintrittskarte = Ticket · ohne Aufpreis = kostenlos / gratis · <span class="v-tag">Antonym:</span> gegen Aufpreis / extra bezahlen</div>
+        <button class="reveal-btn" id="revBtn60" onclick="toggleSol(60)">Lösung &amp; Erklärung anzeigen</button>
+        <div class="sol-box hidden" id="sol60">
+          <p><strong class="ok">Lösung: + Richtig</strong> · <strong>Im Audio:</strong> „Ihre heutige <strong>Eintrittskarte gilt dort ohne Aufpreis weiter</strong>.“</p>
+          <p style="margin:0"><span class="v-tag">Bedeutung:</span> Eintrittskarte = Ticket · ohne Aufpreis = <strong>ohne zusätzliche Kosten</strong> (das erste Ticket wurde schon bezahlt!) · <span class="v-tag">Gegensatz:</span> gegen Aufpreis / extra bezahlen</p>
+        </div>
       </div>
 
       <audio id="ea46" src="audio/q46.mp3" preload="metadata" playsinline></audio>
@@ -600,20 +655,20 @@ table.clean tr:last-child td { border-bottom: 0; }
           </p>
         </div>
         <div class="diff-col-good">
-          <p class="diff-head ok">Verbesserte B1-Version (132 Wörter · klar &amp; natürlich)</p>
-          <p style="font-size:14.5px;margin:0">
+          <p class="diff-head ok">Verbesserte B1-Version (139 Wörter · klar &amp; natürlich)</p>
+          <p style="font-size:14.5px;margin:0" id="modelBriefText">
             <strong>Hanoi, den 25. Dezember 2026</strong><br>
             Hallo Markus,<br>
-            vielen Dank für deine Einladung zum <strong>Kennenlerntreffen</strong>. Ich komme am Samstag sehr gerne und freue mich darauf, die anderen Auszubildenden kennenzulernen.<br>
+            vielen Dank für deine Einladung zum <strong>Kennenlerntreffen</strong>. Ich komme am Samstag sehr gerne und freue mich darauf, die anderen Auszubildenden kennenzulernen. Ich finde es toll, dass wir uns schon vor dem ersten Schultag kennenlernen können. Dann ist der Anfang bestimmt leichter.<br>
             Soll ich etwas zu essen oder zu trinken mitbringen? Ich könnte zum Beispiel einen Salat machen oder Getränke besorgen.<br>
             <strong>Wo genau treffen wir uns?</strong> Kannst du mir bitte sagen, wie ich am besten mit <strong>öffentlichen Verkehrsmitteln</strong> dorthin komme? Ich kenne mich in der Gegend noch nicht so gut aus.<br>
-            Außerdem möchte ich gern wissen, wie lange das Treffen ungefähr dauert<strong>.</strong> Ich muss nämlich den letzten Bus nehmen, <strong>sonst verpasse ich ihn</strong>.<br>
-            Vielen Dank für deine Hilfe und bis Samstag!<br>Viele Grüße · Dinh Nguyen
+            Außerdem möchte ich gern wissen, wie lange das Treffen ungefähr dauert<strong>.</strong> Ich muss nämlich <strong>spätestens um 21 Uhr losfahren, sonst verpasse ich den letzten Bus nach Hause</strong>.<br>
+            Vielen Dank für deine Hilfe und bis Samstag!<br>Viele Grüße<br>Dinh Nguyen
           </p>
         </div>
       </div>
 
-      <div class="sub-label">Schritt 2 · Neue Schreibaufgabe (15 Min. · 120–140 Wörter)</div>
+      <div class="sub-label">Schritt 2 · Neue Schreibaufgabe (18 Min. · 120–140 Wörter)</div>
       <p><strong>Situation:</strong> Nächsten Monat beginnt Ihre Ausbildung. Die Sekretärin der Berufsschule, <strong>Frau Weber</strong>, hat Ihnen mitgeteilt, dass Sie in der Klasse 10A eingeteilt sind. Schreiben Sie eine kurze, höfliche E-Mail an Frau Weber:</p>
       <ul>
         <li>Sich für die Information bedanken und sagen, dass Sie sich auf die Berufsschule freuen.</li>
@@ -681,16 +736,59 @@ function playErr(nr) {
   else { try { cur.currentTime = 0; } catch (e) {} var p = cur.play(); if (p && p.catch) p.catch(function(){}); }
 }
 
+// Reveal solution per Hören item (Hidden before listening!)
+function toggleSol(nr) {
+  var box = document.getElementById('sol' + nr);
+  var btn = document.getElementById('revBtn' + nr);
+  if (!box || !btn) return;
+  if (box.classList.contains('hidden')) {
+    box.classList.remove('hidden');
+    btn.textContent = 'Lösung wieder ausblenden';
+  } else {
+    box.classList.add('hidden');
+    btn.textContent = 'Lösung & Erklärung anzeigen';
+  }
+}
+
+// 5-Ideen-Sprint task switcher (separate localStorage per task)
+var curIdeaTask = 'A';
+var IDEA_PH = {
+  A: ['1. Wann / Wo', '2. Essen / Getränke', '3. Geschenk', '4. Kosten', '5. Aufgaben'],
+  B: ['1. Ankunft / Abholung', '2. Unterkunft', '3. Sehenswürdigkeiten', '4. Essen', '5. Verkehr / Kosten']
+};
+function loadIdeaTask(task) {
+  curIdeaTask = task;
+  document.getElementById('tabIdeaA').classList.toggle('active', task === 'A');
+  document.getElementById('tabIdeaB').classList.toggle('active', task === 'B');
+  for (var i = 1; i <= 5; i++) {
+    var el = document.getElementById('spIdea' + i);
+    if (!el) continue;
+    el.placeholder = IDEA_PH[task][i - 1];
+    try { el.value = localStorage.getItem('s4_idea_' + task + '_' + i) || ''; } catch (e) { el.value = ''; }
+  }
+}
+function switchIdeaTask(task) { loadIdeaTask(task); }
+
 // Auto-save idea boxes + brief textarea
 (function() {
-  var ids = ['spIdea1','spIdea2','spIdea3','spIdea4','spIdea5','brIdea1','brIdea2','brIdea3','brIdea4','brIdea5'];
-  for (var i = 0; i < ids.length; i++) {
+  for (var i = 1; i <= 5; i++) {
+    (function(idx) {
+      var el = document.getElementById('spIdea' + idx);
+      if (!el) return;
+      el.addEventListener('input', function() {
+        try { localStorage.setItem('s4_idea_' + curIdeaTask + '_' + idx, el.value); } catch (e) {}
+      });
+    })(i);
+  }
+  loadIdeaTask('A');
+  var ids = ['brIdea1','brIdea2','brIdea3','brIdea4','brIdea5'];
+  for (var j = 0; j < ids.length; j++) {
     (function(id) {
       var el = document.getElementById(id);
       if (!el) return;
       try { var s = localStorage.getItem('s4_' + id); if (s) el.value = s; } catch (e) {}
       el.addEventListener('input', function() { try { localStorage.setItem('s4_' + id, el.value); } catch (e) {} });
-    })(ids[i]);
+    })(ids[j]);
   }
   var ta = document.getElementById('briefInput');
   var wc = document.getElementById('briefWc');

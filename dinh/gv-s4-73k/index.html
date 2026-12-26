@@ -162,7 +162,7 @@ table.clean tr:last-child td { border-bottom: 0; }
       <span class="timer-val" id="timerDisp">02:00</span>
       <button class="t-btn" onclick="setTimer(120)">2'</button>
       <button class="t-btn" onclick="setTimer(360)">6'</button>
-      <button class="t-btn" onclick="setTimer(900)">15'</button>
+      <button class="t-btn" onclick="setTimer(1080)">18'</button>
       <button class="t-btn primary" id="btnToggle" onclick="toggleTimer()">Start</button>
       <button class="t-btn" onclick="resetTimer()">Reset</button>
       <a class="t-btn sheet-link" href="https://docs.google.com/spreadsheets/d/1ADBv80JRJRp3lt5go82ihU_pP5mXkN-5CtQIrtUYyec/edit?gid=0#gid=0" target="_blank" rel="noopener">Mở Sheet xem bài nộp ↗</a>
@@ -209,11 +209,20 @@ table.clean tr:last-child td { border-bottom: 0; }
             <li>Im lặng 4–5 giây khi Định hỏi câu mở → xem Định có biết đổi sang câu hỏi lựa chọn (<em>„Samstag oder Sonntag?“</em>) không.</li>
             <li>Các lượt sau trả lời cụt: <em>„Ja.“ / „Weiß ich nicht.“ / „Mir egal.“</em></li>
           </ul>
-          <div class="sub-label">3. Aufgabe B (20') · Đóng vai PARTNER KHÓ &amp; GIÀNH LỜI</div>
+          <div class="sub-label">3. Aufgabe B (14') · Đóng vai PARTNER KHÓ &amp; GIÀNH LỜI</div>
           <ul>
             <li>Thả 4 câu phá bĩnh: <em>(1) 2 ngày đi Hanoi–Da Nang–Phu Quoc; (2) ngủ khách sạn 5 sao; (3) không cần kế hoạch; (4) lạc đề sang chuyến đi Thái Lan</em>.</li>
             <li><strong>Cài thêm Partner giành lời:</strong> Anh nói liên tục 30–40 giây không chốt → xem Định có dùng <em>„Darf ich kurz etwas dazu sagen?“</em> để ngắt lịch sự và chốt ý không.</li>
           </ul>
+          <div class="tint-ok">
+            <strong>4. Überraschungsaufgabe (6' cuối · CHỈ CÓ TRÊN BẢN GV · Không dùng Redemittel):</strong><br>
+            <strong>Đề bất ngờ: Eine Lerngruppe organisieren</strong><br>
+            <em>„Sie und Ihr Gesprächspartner möchten sich gemeinsam auf die B1-Prüfung vorbereiten. Organisieren Sie eine Lerngruppe.“</em>
+            <ul style="margin:6px 0 0">
+              <li>Wann und wie oft? · Wo? · Lernmaterialien? · Welche Fertigkeiten? · Aufgabenverteilung? · Kosten?</li>
+            </ul>
+            <em>(Anh không nhắc Redemittel — chỉ quan sát và ghi lỗi xem Định có tự vận dụng được không.)</em>
+          </div>
           <p style="font-size:13.5px;color:var(--muted);"><em>(45–50': Nghỉ giải lao 5 phút.)</em></p>
         </div>
       </div>
@@ -240,8 +249,10 @@ table.clean tr:last-child td { border-bottom: 0; }
         </div>
         <div class="col-tea">
           <p class="col-head">Dịch Việt–Đức (20') &amp; Giảng sâu 5 câu Hören (20')</p>
-          <div class="sub-label">A. 6 câu Dịch Việt – Đức (Bắt buộc bật cấu trúc ngay, không nhìn đáp án!)</div>
-          <p>Anh đọc câu tiếng Việt → Định dịch miệng ngay sang tiếng Đức (đánh thẳng vào lỗi `sonst`, `deshalb`, `obwohl`, `würde`, `sich bedanken`, câu hỏi gián tiếp):</p>
+          <div class="sub-label">A. Dịch Việt – Đức 3 vòng (20' · 18 lượt phản xạ)</div>
+          <p><strong>Vòng 1 (6'):</strong> Dịch 6 câu Việt → Đức bên dưới.<br>
+          <strong>Vòng 2 (7'):</strong> Đổi chủ ngữ, động từ, tình huống (VD câu 1 → <em>„Wir müssen uns beeilen, sonst verpassen wir den Zug.“</em>).<br>
+          <strong>Vòng 3 (7'):</strong> Chuyển đổi <strong>Hauptsatz ↔ Nebensatz</strong> (VD → <em>„Wenn wir uns nicht beeilen, verpassen wir den Zug.“</em> rồi hỏi ngược: <em>„Wie mit ‚sonst‘?“</em>).</p>
           <table class="clean">
             <thead><tr><th>GV đọc (Tiếng Việt)</th><th>Đáp án Đức chuẩn (kiểm tra Verbposition!)</th></tr></thead>
             <tbody>
@@ -254,26 +265,32 @@ table.clean tr:last-child td { border-bottom: 0; }
             </tbody>
           </table>
 
-          <div class="sub-label">B. Nghe lại &amp; Giảng sâu 5 câu sai Hören Test 3 (Synonym / Antonym / Negation)</div>
+          <div class="sub-label">B. Nghe lại 5 câu sai Hören (Đáp án đang ẨN bên màn hình Định!)</div>
+          <div class="tint">
+            <strong>Quy trình 3 bước cho mỗi câu:</strong><br>
+            1. <strong>Noch einmal hören:</strong> Bấm phát clip (Định chưa thấy đáp án).<br>
+            2. <strong>Begründen:</strong> Anh hỏi 3 câu: <em>„Was hast du beim ersten Mal verstanden? · Welches Wort hat dich zu dieser Antwort gebracht? · Würdest du dich jetzt anders entscheiden? Warum?“</em><br>
+            3. <strong>Auflösen:</strong> Cho Định bấm <em>„Lösung anzeigen“</em> → xác định nguyên nhân (không nghe ra âm / không biết từ / Paraphrase / quyết định vội).
+          </div>
           <div class="clip-row">
             <div class="clip-head"><strong>Nr. 46 (+ Richtig) · Auslöser = Grund</strong><button class="clip-play" onclick="playT(46)">▶ Phát Clip 46</button></div>
-            <p>Hỏi Định có biết từ <em>der Auslöser</em> không → mở rộng: <em>Auslöser = Grund / Ursache</em> → cho Định tự đặt 1 câu với <em>Grund</em>.</p>
+            <p>Hỏi Định có biết <em>der Auslöser</em> không → mở rộng: <em>Auslöser = Grund / Ursache</em>; <em>Wie entstand die Idee? → Wie kam es zu der Idee?</em></p>
           </div>
           <div class="clip-row">
             <div class="clip-head"><strong>Nr. 47 (– Falsch) · ausschließlich = nur</strong><button class="clip-play" onclick="playT(47)">▶ Phát Clip 47</button></div>
-            <p>Giảng sâu nhóm từ giới hạn: <em>ausschließlich / ausnahmslos (= nur)</em> ↔ <em>teilweise / überwiegend / auch andere</em>.</p>
+            <p>Giảng sâu từ giới hạn: <em>ausschließlich = nur</em> ↔ <em>nicht nur / teilweise / auch andere</em>.</p>
           </div>
           <div class="clip-row">
-            <div class="clip-head"><strong>Nr. 52 (– Falsch) · kostenlos ↔ selbst bezahlen</strong><button class="clip-play" onclick="playT(52)">▶ Phát Clip 52</button></div>
-            <p>Chỉ rõ bẫy phạm vi: <em>Hilfe = kostenlos</em>, nhưng <em>Ersatzteile = selbst bezahlen</em> (không phải <em>alle Kosten</em>).</p>
+            <div class="clip-head"><strong>Nr. 52 (– Falsch) · kostenlos ↔ kostenpflichtig</strong><button class="clip-play" onclick="playT(52)">▶ Phát Clip 52</button></div>
+            <p>Chỉ rõ bẫy phạm vi: <em>Arbeitsleistung = kostenlos</em>, nhưng <em>Ersatzteile = selbst bezahlen</em> (không phải <em>alle Kosten</em>).</p>
           </div>
           <div class="clip-row">
-            <div class="clip-head"><strong>Nr. 54 (+ Richtig) · fest verklebt &amp; sich lassen</strong><button class="clip-play" onclick="playT(54)">▶ Phát Clip 54</button></div>
-            <p>Giải thích <em>sich öffnen lassen = man kann es öffnen</em> + cặp trái nghĩa <em>fest verklebt ↔ verschraubt / leicht zu öffnen</em>.</p>
+            <div class="clip-head"><strong>Nr. 54 (+ Richtig) · fest verklebt ↔ leicht zu öffnen</strong><button class="clip-play" onclick="playT(54)">▶ Phát Clip 54</button></div>
+            <p>Giải thích <em>sich öffnen lassen = man kann es öffnen</em> + cặp tương phản trong ngữ cảnh: <em>fest verklebt ↔ leicht zu öffnen</em>.</p>
           </div>
           <div class="clip-row">
-            <div class="clip-head"><strong>Nr. 60 (+ Richtig) · ohne Aufpreis = kostenlos</strong><button class="clip-play" onclick="playT(60)">▶ Phát Clip 60</button></div>
-            <p>Chốt 3 cặp Paraphrase hay gặp nhất ở telc B1: <em>Eintrittskarte = Ticket · ohne Aufpreis = kostenlos · gilt weiter = weiter benutzen dürfen</em>.</p>
+            <div class="clip-head"><strong>Nr. 60 (+ Richtig) · ohne Aufpreis = ohne zusätzliche Kosten</strong><button class="clip-play" onclick="playT(60)">▶ Phát Clip 60</button></div>
+            <p><span class="warn">Lưu ý quan trọng:</span> Không dạy máy móc <em>ohne Aufpreis = kostenlos</em> (khách vẫn đã mua vé vào cửa!). Nghĩa chuẩn là <strong>không phải trả thêm tiền</strong> (<em>ohne zusätzliche Kosten</em>).</p>
           </div>
         </div>
       </div>
@@ -297,7 +314,7 @@ table.clean tr:last-child td { border-bottom: 0; }
         <div class="col-stu">
           <p class="col-head">Màn hình Học viên</p>
           <ul>
-            <li>Bảng so sánh trực quan <strong>Bài 95 từ của Định ↔ Bản sửa 132 từ</strong>.</li>
+            <li>Bảng so sánh trực quan <strong>Bài 95 từ của Định ↔ Bản sửa 139 từ</strong>.</li>
             <li>Đề viết thư mới gửi <strong>Frau Weber (Berufsschule)</strong> — 4 Leitpunkte.</li>
             <li>5 ô <strong>Kurz-Plan</strong> + ô viết thư đếm từ live + nút <strong>„Brief abgeben“</strong> gửi thẳng về Google Sheet `KetQua_Telc_B1`.</li>
           </ul>
@@ -305,14 +322,10 @@ table.clean tr:last-child td { border-bottom: 0; }
         <div class="col-tea">
           <p class="col-head">Hướng dẫn chữa &amp; Theo dõi bài nộp</p>
           <ol>
-            <li><strong>Chữa Brief Test 3 (10'):</strong> Chỉ rõ 4 điểm từ bảng đối chiếu bên trái: (1) bỏ <em>natürlich + sicher</em> trùng ý; (2) sửa <em>öffentlichen Verkehrsmitteln</em> &amp; <em>Kennenlerntreffen</em>; (3) bỏ dấu <code>?</code> sau <em>Ich möchte wissen…</em>; (4) thêm <strong>1 câu mở rộng ngắn đúng trọng tâm</strong> cho mỗi Leitpunkt để đạt 120–140 từ.</li>
-            <li><strong>Viết thư mới cho Frau Weber (15'):</strong>
-              <ul>
-                <li>Bấm đồng hồ <code>2'</code> cho Định điền nhanh 5 ô <em>Kurz-Plan</em>.</li>
-                <li>Bấm <code>15'</code> cho Định gõ bài (nhắc đạt <strong>120–140 từ</strong>, thư trang trọng không hỏi <em>„Wie geht es Ihnen?“</em>).</li>
-                <li>Định bấm <strong>„Brief abgeben“</strong> → anh bấm nút xanh <strong>„Mở Sheet xem bài nộp ↗“</strong> trên thanh công cụ để đọc ngay cột cuối (<em>Nguyên văn Brief</em>) và sửa trực tiếp 5 phút cuối!</li>
-              </ul>
-            </li>
+            <li><strong>90–97' (7') · Chữa Brief Test 3:</strong> Chỉ rõ 4 điểm từ bảng đối chiếu bên trái: (1) bỏ <em>natürlich + sicher</em> trùng ý; (2) sửa <em>öffentlichen Verkehrsmitteln</em> &amp; <em>Kennenlerntreffen</em>; (3) bỏ dấu <code>?</code> sau <em>Ich möchte wissen…</em>; (4) câu mẫu <em>„spätestens um 21 Uhr losfahren, sonst verpasse ich den letzten Bus nach Hause“</em>.</li>
+            <li><strong>97–99' (2') · Kurz-Plan:</strong> Bấm đồng hồ <code>2'</code> cho Định điền nhanh 5 ô ý cho thư gửi <strong>Frau Weber</strong>.</li>
+            <li><strong>99–117' (18') · Viết bài mới:</strong> Bấm đồng hồ <code>18'</code> cho Định gõ thư đạt <strong>120–140 từ</strong> (thư trang trọng không hỏi <em>„Wie geht es Ihnen?“</em>).</li>
+            <li><strong>117–120' (3') · Nộp bài &amp; kiểm tra nhanh:</strong> Định bấm <strong>„Brief abgeben“</strong> → anh bấm nút xanh <strong>„Mở Sheet xem bài nộp ↗“</strong> kiểm tra nhanh số từ &amp; 4 Leitpunkte (phần chữa chi tiết đầu Buổi 5).</li>
           </ol>
 
           <div class="sub-label">Checklist cuối Sitzung 4 (Tự lưu sau reload)</div>
