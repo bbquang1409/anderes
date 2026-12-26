@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sitzung 4 · Bản Giáo viên (3 Khối gọn sâu · Cầm tay chỉ việc)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --az-1: #f9fbff;
+  --az-2: #edf3fc;
+  --az-3: #e5effb;
+  --az-6: #dce6f4;
+  --az-7: #c5d7ee;
+  --brand-deep: #294e91;
+  --brand-mid: #3b6dbb;
+  --grad-hero: linear-gradient(120deg, #294e91 0%, #3b6dbb 64%, #5484c5 100%);
+  --ink: #142b50;
+  --muted: #4a638a;
+  --red: #b91c34;
+  --green: #175e42;
+  --p1: #4338ca;
+  --p2: #0f766e;
+  --p3: #294e91;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink);
+  background: var(--az-2);
+  padding-bottom: 56px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--az-1);
+  border-bottom: 1px solid var(--az-6);
+  padding: 10px 18px;
+}
+.topbar-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.nav a:hover { background: var(--az-3); color: var(--brand-deep); }
+.nav a.active { background: var(--brand-deep); color: #ffffff; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.nav a.active .nav-dot { background: #ffffff !important; }
+.tools-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.timer-val { font-weight: 800; font-size: 14.5px; color: var(--brand-deep); background: var(--az-3); padding: 4px 10px; border-radius: 999px; min-width: 60px; text-align: center; }
+.t-btn { border: 1px solid var(--az-7); background: #fff; color: var(--brand-deep); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer; text-decoration: none; }
+.t-btn:hover { background: var(--az-3); }
+.t-btn.primary { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+.t-btn.sheet-link { background: var(--green); border-color: var(--green); color: #fff; }
+
+.wrap { max-width: 1220px; margin: 18px auto 0; padding: 0 16px; }
+.sheet {
+  background: #ffffff;
+  border: 1px solid var(--az-6);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px -6px rgba(29, 76, 147, 0.10);
+  overflow: hidden;
+}
+.hero { background: var(--grad-hero); color: #ffffff; padding: 24px 34px 20px; }
+.hero-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #dbeaff; margin: 0 0 6px; }
+.hero h1 { margin: 0 0 6px; font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif; font-size: 24px; line-height: 1.22; }
+.hero-sub { margin: 0; font-size: 14.5px; color: #eaf3ff; }
+
+.warn { color: var(--red); font-weight: 800; }
+.key { color: var(--brand-deep); font-weight: 700; }
+.ok { color: var(--green); font-weight: 700; }
+
+section.block { padding: 28px 34px; border-top: 1px solid var(--az-6); scroll-margin-top: 62px; }
+section.block:first-of-type { border-top: 0; }
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--blk-color, var(--brand-deep));
+}
+.block-title-row { display: flex; align-items: center; }
+.block-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px;
+  background: var(--blk-color, var(--brand-deep)); color: #fff;
+  font-weight: 800; font-size: 13.5px; margin-right: 11px; flex-shrink: 0;
+}
+.block-title { margin: 0; font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif; font-size: 19px; color: var(--blk-color, var(--brand-deep)); }
+.block-time { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--az-2); padding: 4px 11px; border-radius: 999px; }
+
+.split { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 30px; align-items: start; }
+.col-stu { padding-right: 22px; border-right: 1px solid var(--az-6); }
+.col-head { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 0 0 12px; }
+.col-tea .col-head { color: var(--blk-color, var(--brand-deep)); }
+.sub-label { margin: 18px 0 7px; font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--blk-color, var(--brand-deep)); }
+.sub-label:first-of-type { margin-top: 4px; }
+
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 12px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+.tint { background: var(--az-1); border-left: 3px solid var(--blk-color, var(--brand-deep)); padding: 11px 14px; border-radius: 0 8px 8px 0; margin: 10px 0 14px; }
+.tint-ok { background: #f1fbf6; border-left: 3px solid var(--green); padding: 11px 14px; border-radius: 0 8px 8px 0; margin: 10px 0 14px; }
+
+table.clean { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 14px; }
+table.clean th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--az-1); padding: 7px 10px; border-bottom: 1px solid var(--az-6); }
+table.clean td { padding: 7px 10px; border-bottom: 1px solid var(--az-6); vertical-align: top; }
+table.clean tr:last-child td { border-bottom: 0; }
+
+.clip-row { padding: 11px 0; border-bottom: 1px solid var(--az-6); }
+.clip-row:last-child { border-bottom: 0; }
+.clip-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.clip-play { border: 1px solid var(--p2); background: var(--p2); color: #fff; font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 7px; cursor: pointer; }
+
+.chk-list { list-style: none; padding: 0; margin: 8px 0 12px; }
+.chk-list li { display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--az-6); }
+.chk-list li:last-child { border-bottom: 0; }
+.chk-list input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--brand-deep); }
+.chk-sum { font-weight: 800; color: var(--brand-deep); margin-top: 8px; }
+
+@media (max-width: 960px) {
+  .split { grid-template-columns: 1fr; gap: 22px; }
+  .col-stu { padding-right: 0; border-right: 0; padding-bottom: 16px; border-bottom: 1px solid var(--az-6); }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <nav class="nav" id="topNav">
+      <a href="#b1" class="active"><span class="nav-dot" style="background:var(--p1)"></span>1. Sprechen Teil 3 (45')</a>
+      <a href="#b2"><span class="nav-dot" style="background:var(--p2)"></span>2. Lỗi Test 3 &amp; Dịch (40')</a>
+      <a href="#b3"><span class="nav-dot" style="background:var(--p3)"></span>3. Brief &amp; Abgeben (30')</a>
+    </nav>
+    <div class="tools-right">
+      <span class="timer-val" id="timerDisp">02:00</span>
+      <button class="t-btn" onclick="setTimer(120)">2'</button>
+      <button class="t-btn" onclick="setTimer(360)">6'</button>
+      <button class="t-btn" onclick="setTimer(900)">15'</button>
+      <button class="t-btn primary" id="btnToggle" onclick="toggleTimer()">Start</button>
+      <button class="t-btn" onclick="resetTimer()">Reset</button>
+      <a class="t-btn sheet-link" href="https://docs.google.com/spreadsheets/d/1ADBv80JRJRp3lt5go82ihU_pP5mXkN-5CtQIrtUYyec/edit?gid=0#gid=0" target="_blank" rel="noopener">Mở Sheet xem bài nộp ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <header class="hero">
+      <p class="hero-kicker">telc Deutsch B1 · Sitzung 4 (120 phút · 3 Khối gọn sâu) · Bản Giáo viên</p>
+      <h1>Dạy sâu, không chạy nước rút: Sprechen Teil 3 → Lỗi Test 3 → Viết &amp; Abgeben</h1>
+      <p class="hero-sub">Ưu tiên nói sâu, lấy thêm ví dụ, luyện bật 5 Idee &amp; Dịch Việt–Đức để kích hoạt từ vựng chủ động</p>
+    </header>
+
+    <!-- BLOCK 1 -->
+    <section class="block" id="b1" style="--blk-color:var(--p1)">
+      <div class="block-head">
+        <div class="block-title-row">
+          <span class="block-num">01</span>
+          <h2 class="block-title">Sprechen Teil 3 (Đưa lên đầu!) + 5-Ideen-Sprint</h2>
+        </div>
+        <span class="block-time">00–45 Min. (45')</span>
+      </div>
+      <div class="split">
+        <div class="col-stu">
+          <p class="col-head">Màn hình Học viên</p>
+          <ul>
+            <li>Quy tắc <strong>1 ý chính + 1 lý do + 1 câu hỏi</strong> rồi dừng.</li>
+            <li>5 ô nhập nhanh <strong>5-Ideen-Sprint</strong> (tự lưu).</li>
+            <li><strong>Aufgabe A:</strong> Abschiedsfeier im Betrieb.</li>
+            <li><strong>Aufgabe B:</strong> Besuch aus Deutschland.</li>
+            <li>Bảng Redemittel Teil 3 (kèm câu ngắt lời lịch sự).</li>
+          </ul>
+        </div>
+        <div class="col-tea">
+          <p class="col-head">Kịch bản Giáo viên (Giải quyết dứt điểm phần còn nợ)</p>
+          <div class="tint">
+            <strong>1. Kích hoạt ý — 5-Ideen-Sprint (10'):</strong><br>
+            Bấm đồng hồ <code>2'</code> → Yêu cầu Định gõ nhanh <strong>5 từ khóa</strong> cho đề <em>Abschiedsfeier</em> vào 5 ô trên màn hình (VD: <em>Samstag, Restaurant, Kuchen, Gutschein, 10 Euro</em>) → Sau đó bắt Định nhìn từng ô <strong>bật ngay thành 1 câu đề xuất hoàn chỉnh</strong> (<em>„Ich schlage vor, dass wir… weil…“</em>). Dừng lại chỉnh phát âm &amp; vị trí động từ ngay tại chỗ.
+          </div>
+          <div class="sub-label">2. Aufgabe A (15') · Đóng vai PARTNER YẾU</div>
+          <ul>
+            <li>Im lặng 4–5 giây khi Định hỏi câu mở → xem Định có biết đổi sang câu hỏi lựa chọn (<em>„Samstag oder Sonntag?“</em>) không.</li>
+            <li>Các lượt sau trả lời cụt: <em>„Ja.“ / „Weiß ich nicht.“ / „Mir egal.“</em></li>
+          </ul>
+          <div class="sub-label">3. Aufgabe B (20') · Đóng vai PARTNER KHÓ &amp; GIÀNH LỜI</div>
+          <ul>
+            <li>Thả 4 câu phá bĩnh: <em>(1) 2 ngày đi Hanoi–Da Nang–Phu Quoc; (2) ngủ khách sạn 5 sao; (3) không cần kế hoạch; (4) lạc đề sang chuyến đi Thái Lan</em>.</li>
+            <li><strong>Cài thêm Partner giành lời:</strong> Anh nói liên tục 30–40 giây không chốt → xem Định có dùng <em>„Darf ich kurz etwas dazu sagen?“</em> để ngắt lịch sự và chốt ý không.</li>
+          </ul>
+          <p style="font-size:13.5px;color:var(--muted);"><em>(45–50': Nghỉ giải lao 5 phút.)</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2 -->
+    <section class="block" id="b2" style="--blk-color:var(--p2)">
+      <div class="block-head">
+        <div class="block-title-row">
+          <span class="block-num">02</span>
+          <h2 class="block-title">Infographic Lỗi Test 3 + Dịch Việt–Đức + 5 câu Hören</h2>
+        </div>
+        <span class="block-time">50–90 Min. (40')</span>
+      </div>
+      <div class="split">
+        <div class="col-stu">
+          <p class="col-head">Màn hình Học viên</p>
+          <ul>
+            <li>Biểu đồ điểm Test 3 (`153/180 · HV1 5/5 · Verbposition 11/11`).</li>
+            <li>Bảng đối chiếu <strong>Nebensatz (Verb cuối) ↔ Hauptsatz vị trí 2 (`deshalb, trotzdem, dann, dafür, sonst`)</strong>.</li>
+            <li>Bảng 3 lỗi SB (`24, 28, 33`) + lỗi dấu <code>.</code> vs <code>?</code>.</li>
+            <li>5 câu sai Hören (`46, 47, 52, 54, 60`) có nút phát audio + bảng <strong>Synonym / Antonym / Negation</strong>.</li>
+          </ul>
+        </div>
+        <div class="col-tea">
+          <p class="col-head">Dịch Việt–Đức (20') &amp; Giảng sâu 5 câu Hören (20')</p>
+          <div class="sub-label">A. 6 câu Dịch Việt – Đức (Bắt buộc bật cấu trúc ngay, không nhìn đáp án!)</div>
+          <p>Anh đọc câu tiếng Việt → Định dịch miệng ngay sang tiếng Đức (đánh thẳng vào lỗi `sonst`, `deshalb`, `obwohl`, `würde`, `sich bedanken`, câu hỏi gián tiếp):</p>
+          <table class="clean">
+            <thead><tr><th>GV đọc (Tiếng Việt)</th><th>Đáp án Đức chuẩn (kiểm tra Verbposition!)</th></tr></thead>
+            <tbody>
+              <tr><td>1. Tôi phải chú ý giờ giấc, <strong>nếu không</strong> tôi sẽ lỡ chuyến xe buýt cuối cùng.</td><td>Ich muss auf die Zeit achten, <span class="warn">sonst verpasse ich</span> den letzten Bus.</td></tr>
+              <tr><td>2. Tôi chưa quen khu vực này, <strong>vì vậy</strong> tuyến xe buýt rất quan trọng với tôi.</td><td>Ich kenne mich hier noch nicht gut aus, <span class="key">deshalb ist</span> die Busverbindung sehr wichtig für mich.</td></tr>
+              <tr><td>3. Tôi rất mong chờ kỳ học nghề, <strong>mặc dù</strong> tôi hơi hồi hộp.</td><td>Ich freue mich sehr auf die Ausbildung, <span class="key">obwohl</span> ich ein bisschen nervös <span class="key">bin</span>.</td></tr>
+              <tr><td>4. Nếu bạn nghe tin gì, tôi sẽ rất vui nhận được tin nhắn ngắn.</td><td>Wenn du etwas hörst, <span class="key">würde ich mich</span> über eine kurze Nachricht sehr freuen.</td></tr>
+              <tr><td>5. Trước hết tôi muốn cảm ơn anh về lời mời.</td><td>Zuerst möchte ich <span class="key">mich bei dir</span> für die Einladung <span class="key">bedanken</span>.</td></tr>
+              <tr><td>6. Tôi muốn biết các ca làm việc được sắp xếp như thế nào.</td><td>Ich möchte wissen, wie die Schichten <span class="key">organisiert sind</span><strong>.</strong> (dấu chấm!)</td></tr>
+            </tbody>
+          </table>
+
+          <div class="sub-label">B. Nghe lại &amp; Giảng sâu 5 câu sai Hören Test 3 (Synonym / Antonym / Negation)</div>
+          <div class="clip-row">
+            <div class="clip-head"><strong>Nr. 46 (+ Richtig) · Auslöser = Grund</strong><button class="clip-play" onclick="playT(46)">▶ Phát Clip 46</button></div>
+            <p>Hỏi Định có biết từ <em>der Auslöser</em> không → mở rộng: <em>Auslöser = Grund / Ursache</em> → cho Định tự đặt 1 câu với <em>Grund</em>.</p>
+          </div>
+          <div class="clip-row">
+            <div class="clip-head"><strong>Nr. 47 (– Falsch) · ausschließlich = nur</strong><button class="clip-play" onclick="playT(47)">▶ Phát Clip 47</button></div>
+            <p>Giảng sâu nhóm từ giới hạn: <em>ausschließlich / ausnahmslos (= nur)</em> ↔ <em>teilweise / überwiegend / auch andere</em>.</p>
+          </div>
+          <div class="clip-row">
+            <div class="clip-head"><strong>Nr. 52 (– Falsch) · kostenlos ↔ selbst bezahlen</strong><button class="clip-play" onclick="playT(52)">▶ Phát Clip 52</button></div>
+            <p>Chỉ rõ bẫy phạm vi: <em>Hilfe = kostenlos</em>, nhưng <em>Ersatzteile = selbst bezahlen</em> (không phải <em>alle Kosten</em>).</p>
+          </div>
+          <div class="clip-row">
+            <div class="clip-head"><strong>Nr. 54 (+ Richtig) · fest verklebt &amp; sich lassen</strong><button class="clip-play" onclick="playT(54)">▶ Phát Clip 54</button></div>
+            <p>Giải thích <em>sich öffnen lassen = man kann es öffnen</em> + cặp trái nghĩa <em>fest verklebt ↔ verschraubt / leicht zu öffnen</em>.</p>
+          </div>
+          <div class="clip-row">
+            <div class="clip-head"><strong>Nr. 60 (+ Richtig) · ohne Aufpreis = kostenlos</strong><button class="clip-play" onclick="playT(60)">▶ Phát Clip 60</button></div>
+            <p>Chốt 3 cặp Paraphrase hay gặp nhất ở telc B1: <em>Eintrittskarte = Ticket · ohne Aufpreis = kostenlos · gilt weiter = weiter benutzen dürfen</em>.</p>
+          </div>
+        </div>
+      </div>
+      <audio id="ta46" src="../sitzung-4/audio/q46.mp3" preload="metadata"></audio>
+      <audio id="ta47" src="../sitzung-4/audio/q47.mp3" preload="metadata"></audio>
+      <audio id="ta52" src="../sitzung-4/audio/q52.mp3" preload="metadata"></audio>
+      <audio id="ta54" src="../sitzung-4/audio/q54.mp3" preload="metadata"></audio>
+      <audio id="ta60" src="../sitzung-4/audio/q60.mp3" preload="metadata"></audio>
+    </section>
+
+    <!-- BLOCK 3 -->
+    <section class="block" id="b3" style="--blk-color:var(--p3)">
+      <div class="block-head">
+        <div class="block-title-row">
+          <span class="block-num">03</span>
+          <h2 class="block-title">Chữa Brief Test 3 &amp; Viết thư mới (`Abgeben` về Sheet)</h2>
+        </div>
+        <span class="block-time">90–120 Min. (30')</span>
+      </div>
+      <div class="split">
+        <div class="col-stu">
+          <p class="col-head">Màn hình Học viên</p>
+          <ul>
+            <li>Bảng so sánh trực quan <strong>Bài 95 từ của Định ↔ Bản sửa 132 từ</strong>.</li>
+            <li>Đề viết thư mới gửi <strong>Frau Weber (Berufsschule)</strong> — 4 Leitpunkte.</li>
+            <li>5 ô <strong>Kurz-Plan</strong> + ô viết thư đếm từ live + nút <strong>„Brief abgeben“</strong> gửi thẳng về Google Sheet `KetQua_Telc_B1`.</li>
+          </ul>
+        </div>
+        <div class="col-tea">
+          <p class="col-head">Hướng dẫn chữa &amp; Theo dõi bài nộp</p>
+          <ol>
+            <li><strong>Chữa Brief Test 3 (10'):</strong> Chỉ rõ 4 điểm từ bảng đối chiếu bên trái: (1) bỏ <em>natürlich + sicher</em> trùng ý; (2) sửa <em>öffentlichen Verkehrsmitteln</em> &amp; <em>Kennenlerntreffen</em>; (3) bỏ dấu <code>?</code> sau <em>Ich möchte wissen…</em>; (4) thêm <strong>1 câu mở rộng ngắn đúng trọng tâm</strong> cho mỗi Leitpunkt để đạt 120–140 từ.</li>
+            <li><strong>Viết thư mới cho Frau Weber (15'):</strong>
+              <ul>
+                <li>Bấm đồng hồ <code>2'</code> cho Định điền nhanh 5 ô <em>Kurz-Plan</em>.</li>
+                <li>Bấm <code>15'</code> cho Định gõ bài (nhắc đạt <strong>120–140 từ</strong>, thư trang trọng không hỏi <em>„Wie geht es Ihnen?“</em>).</li>
+                <li>Định bấm <strong>„Brief abgeben“</strong> → anh bấm nút xanh <strong>„Mở Sheet xem bài nộp ↗“</strong> trên thanh công cụ để đọc ngay cột cuối (<em>Nguyên văn Brief</em>) và sửa trực tiếp 5 phút cuối!</li>
+              </ul>
+            </li>
+          </ol>
+
+          <div class="sub-label">Checklist cuối Sitzung 4 (Tự lưu sau reload)</div>
+          <ul class="chk-list" id="chkList">
+            <li><input type="checkbox" onchange="updChk()"><span>Hoàn thành trọn vẹn <strong>Sprechen Teil 3</strong> (đủ 2 đề + xử lý partner khó/giành lời)</span></li>
+            <li><input type="checkbox" onchange="updChk()"><span>Bật được <strong>5 Ideen trong 2 phút</strong> và dựng câu đề xuất trôi chảy</span></li>
+            <li><input type="checkbox" onchange="updChk()"><span>Dịch Việt–Đức đúng vị trí động từ với <strong>sonst / deshalb / obwohl</strong> (≥ 5/6 câu)</span></li>
+            <li><input type="checkbox" onchange="updChk()"><span>Hiểu rõ <strong>Synonym / Antonym / Negation</strong> của cả 5 câu sai Hören Test 3</span></li>
+            <li><input type="checkbox" onchange="updChk()"><span>Nộp bài <strong>Frau Weber</strong> đạt 120–140 từ, đúng dấu <code>.</code>/<code>?</code> và không lỗi <code>sonst</code></span></li>
+          </ul>
+          <p class="chk-sum" id="chkSum">Đã đạt: 0 / 5 mục</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+// Scroll-Spy
+(function() {
+  var links = document.querySelectorAll('#topNav a');
+  var secs = [];
+  for (var i = 0; i < links.length; i++) {
+    var el = document.querySelector(links[i].getAttribute('href'));
+    if (el) secs.push({ el: el, a: links[i] });
+  }
+  function onScroll() {
+    var y = window.pageYOffset + 110;
+    var cur = secs[0];
+    for (var j = 0; j < secs.length; j++) if (secs[j].el.offsetTop <= y) cur = secs[j];
+    for (var k = 0; k < links.length; k++) links[k].classList.remove('active');
+    if (cur) cur.a.classList.add('active');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// Countdown Timer
+var tPreset = 120, tRem = 120, tIv = null;
+function fmtT(s) { var m = Math.floor(s / 60), sec = s % 60; return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec; }
+function renderT() { document.getElementById('timerDisp').textContent = fmtT(tRem); }
+function setTimer(sec) { if (tIv) { clearInterval(tIv); tIv = null; document.getElementById('btnToggle').textContent = 'Start'; } tPreset = sec; tRem = sec; renderT(); }
+function toggleTimer() {
+  var btn = document.getElementById('btnToggle');
+  if (tIv) { clearInterval(tIv); tIv = null; btn.textContent = 'Start'; }
+  else {
+    btn.textContent = 'Pause';
+    tIv = setInterval(function() {
+      if (tRem > 0) { tRem--; renderT(); }
+      else { clearInterval(tIv); tIv = null; btn.textContent = 'Start'; alert('Hết giờ!'); }
+    }, 1000);
+  }
+}
+function resetTimer() { setTimer(tPreset); }
+
+// Teacher Audio Clips
+var ERR_IDS = [46, 47, 52, 54, 60];
+function playT(nr) {
+  for (var i = 0; i < ERR_IDS.length; i++) {
+    var a = document.getElementById('ta' + ERR_IDS[i]);
+    if (a && ERR_IDS[i] !== nr) { a.pause(); a.currentTime = 0; }
+  }
+  var cur = document.getElementById('ta' + nr);
+  if (!cur) return;
+  if (!cur.paused) cur.pause(); else { cur.currentTime = 0; cur.play(); }
+}
+
+// Persistent Checklist
+var CHK_KEY = 'sitzung4_gv_chk_v1';
+function updChk() {
+  var boxes = document.querySelectorAll('#chkList input[type=checkbox]');
+  var c = 0, arr = [];
+  for (var i = 0; i < boxes.length; i++) { arr.push(boxes[i].checked ? 1 : 0); if (boxes[i].checked) c++; }
+  try { localStorage.setItem(CHK_KEY, JSON.stringify(arr)); } catch (e) {}
+  document.getElementById('chkSum').textContent = 'Đã đạt: ' + c + ' / ' + boxes.length + ' mục';
+}
+(function restoreChk() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(CHK_KEY) || '[]');
+    var boxes = document.querySelectorAll('#chkList input[type=checkbox]');
+    for (var i = 0; i < boxes.length && i < saved.length; i++) boxes[i].checked = !!saved[i];
+    updChk();
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
