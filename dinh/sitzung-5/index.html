@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>telc Deutsch B1 · Sitzung 5 · Natürliches Sprechen, Fallen &amp; B1-Vielfalt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --az-1: #f9fbff;
+  --az-2: #edf3fc;
+  --az-3: #e5effb;
+  --az-6: #dce6f4;
+  --az-7: #c5d7ee;
+  --brand-deep: #294e91;
+  --brand-mid: #3b6dbb;
+  --brand-soft: #5484c5;
+  --grad-hero: linear-gradient(120deg, #294e91 0%, #3b6dbb 64%, #5484c5 100%);
+  --ink: #142b50;
+  --muted: #4a638a;
+  --red: #b91c34;
+  --red-bg: #fff5f6;
+  --green: #175e42;
+  --green-bg: #f1fbf6;
+  --p1: #4338ca;
+  --p2: #0f766e;
+  --p3: #294e91;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--az-2);
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 72px;
+}
+
+/* Topbar */
+.topbar {
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--az-1);
+  border-bottom: 1px solid var(--az-6);
+  padding: 10px 18px;
+}
+.topbar-inner {
+  max-width: 940px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: max-width 200ms ease;
+}
+body.teacher-mode .topbar-inner,
+body.teacher-mode .wrap { max-width: 1260px; }
+
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.nav a {
+  display: inline-flex; align-items: center;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  text-decoration: none; padding: 6px 11px; border-radius: 8px;
+}
+.nav a:hover { background: var(--az-3); color: var(--brand-deep); }
+.nav a.active { background: var(--brand-deep); color: #ffffff; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; flex-shrink: 0; }
+.nav a.active .nav-dot { background: #ffffff !important; }
+
+.top-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.live-pill {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  background: var(--az-2); padding: 4px 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+.live-pill.on { color: var(--green); background: var(--green-bg); }
+.live-pill.on .live-dot { background: var(--green); }
+
+.t-btn {
+  -webkit-appearance: none; appearance: none;
+  border: 1px solid var(--az-7); background: #ffffff; color: var(--brand-deep);
+  font-family: inherit; font-size: 12.5px; font-weight: 700;
+  padding: 5px 10px; border-radius: 8px; cursor: pointer; text-decoration: none;
+}
+.t-btn:hover { background: var(--az-3); }
+.t-btn.pri { background: var(--brand-deep); border-color: var(--brand-deep); color: #ffffff; }
+.t-btn.sheet-go { background: var(--green); border-color: var(--green); color: #ffffff; }
+.timer-val {
+  font-weight: 800; font-size: 14px; color: var(--brand-deep);
+  background: var(--az-3); padding: 4px 10px; border-radius: 999px;
+  min-width: 58px; text-align: center; font-variant-numeric: tabular-nums;
+}
+
+/* Teacher-only elements hidden by default */
+.tea-only { display: none !important; }
+body.teacher-mode .tea-only { display: block !important; }
+body.teacher-mode .tea-flex { display: inline-flex !important; }
+
+/* Single Clean Editorial Sheet */
+.wrap { max-width: 940px; margin: 18px auto 0; padding: 0 16px; transition: max-width 200ms ease; }
+.sheet {
+  background: #ffffff;
+  border: 1px solid var(--az-6);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px -6px rgba(29, 76, 147, 0.10);
+  overflow: hidden;
+}
+.hero { background: var(--grad-hero); color: #ffffff; padding: 26px 34px 22px; }
+.hero-kicker { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #dbeaff; margin: 0 0 6px; }
+.hero h1 { margin: 0 0 6px; font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif; font-size: 26px; line-height: 1.22; }
+.hero-sub { margin: 0; font-size: 14.5px; color: #eaf3ff; }
+
+/* Sections & Automatic 2-Column Split in Teacher Mode */
+section.block { padding: 30px 34px; border-top: 1px solid var(--az-6); scroll-margin-top: 64px; }
+section.block:first-of-type { border-top: 0; }
+.block-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  padding-bottom: 12px; margin-bottom: 20px;
+  border-bottom: 2px solid var(--blk-color, var(--brand-deep));
+}
+.block-title-row { display: flex; align-items: center; }
+.block-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 9px;
+  background: var(--blk-color, var(--brand-deep)); color: #ffffff;
+  font-weight: 800; font-size: 14px; margin-right: 12px; flex-shrink: 0;
+}
+.block-title { margin: 0; font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif; font-size: 20px; color: var(--blk-color, var(--brand-deep)); }
+.block-time { font-size: 12.5px; font-weight: 700; color: var(--muted); background: var(--az-2); padding: 4px 11px; border-radius: 999px; }
+
+.split { display: block; }
+body.teacher-mode .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 28px;
+  align-items: start;
+}
+body.teacher-mode .col-stu { padding-right: 22px; border-right: 1px solid var(--az-6); }
+.col-head { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blk-color, var(--brand-deep)); margin: 0 0 12px; }
+
+.sub-label { margin: 20px 0 8px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blk-color, var(--brand-deep)); }
+.sub-label:first-of-type { margin-top: 4px; }
+p { margin: 0 0 11px; }
+ul, ol { margin: 0 0 14px; padding-left: 21px; }
+li { margin-bottom: 6px; }
+.key { color: var(--brand-deep); font-weight: 700; }
+.warn { color: var(--red); font-weight: 700; }
+.ok { color: var(--green); font-weight: 700; }
+
+.tint { background: var(--az-1); border-left: 3px solid var(--blk-color, var(--brand-deep)); padding: 12px 15px; border-radius: 0 9px 9px 0; margin: 10px 0 15px; }
+.tint-warn { background: var(--red-bg); border-left: 3px solid var(--red); padding: 12px 15px; border-radius: 0 9px 9px 0; margin: 10px 0 15px; }
+.tint-ok { background: var(--green-bg); border-left: 3px solid var(--green); padding: 12px 15px; border-radius: 0 9px 9px 0; margin: 10px 0 15px; }
+
+/* Live Mirror Box in Teacher Column */
+.live-box {
+  background: #f5f9ff;
+  border-left: 3px solid var(--green);
+  padding: 11px 14px;
+  border-radius: 0 9px 9px 0;
+  margin: 10px 0 16px;
+  font-size: 14px;
+}
+.live-box-head { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--green); margin: 0 0 6px; }
+.live-text { white-space: pre-wrap; color: var(--ink); font-size: 14.5px; margin: 0; }
+.live-empty { color: var(--muted); font-style: italic; margin: 0; }
+
+table.clean { width: 100%; border-collapse: collapse; margin: 8px 0 15px; font-size: 14.5px; }
+table.clean th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--az-1); padding: 8px 11px; border-bottom: 1px solid var(--az-6); }
+table.clean td { padding: 8px 11px; border-bottom: 1px solid var(--az-6); vertical-align: top; }
+table.clean tr:last-child td { border-bottom: 0; }
+
+/* Inputs & Umlaut Bar */
+.umlaut-dock {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: #ffffff;
+  border: 1px solid var(--az-7);
+  box-shadow: 0 8px 24px -6px rgba(20, 43, 80, 0.22);
+  border-radius: 999px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.um-lbl { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 4px; }
+.um-btn {
+  -webkit-appearance: none; appearance: none;
+  border: 1px solid var(--az-7); background: var(--az-1); color: var(--brand-deep);
+  font-family: inherit; font-size: 14.5px; font-weight: 800;
+  min-width: 32px; height: 32px; border-radius: 8px; cursor: pointer; padding: 0 7px;
+}
+.um-btn:hover { background: var(--brand-deep); color: #ffffff; border-color: var(--brand-deep); }
+
+.idea-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.idea-tab {
+  border: 1px solid var(--az-7); background: #ffffff; color: var(--muted);
+  font-family: inherit; font-size: 13px; font-weight: 700;
+  padding: 5px 12px; border-radius: 8px; cursor: pointer;
+}
+.idea-tab.active { background: var(--p1); border-color: var(--p1); color: #ffffff; }
+.idea-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 8px 0 14px; }
+.idea-inp {
+  width: 100%; padding: 8px 10px; font-family: inherit; font-size: 14px;
+  color: var(--ink); background: var(--az-1); border: 1px solid var(--az-7); border-radius: 8px;
+}
+.idea-inp:focus { outline: 2px solid var(--brand-mid); background: #ffffff; }
+
+.falle-item { padding: 14px 0; border-bottom: 1px solid var(--az-6); }
+.falle-item:last-child { border-bottom: 0; }
+.tf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.tf-btn {
+  border: 1px solid var(--az-7); background: #ffffff; color: var(--ink);
+  font-family: inherit; font-size: 13.5px; font-weight: 700;
+  padding: 6px 14px; border-radius: 8px; cursor: pointer;
+}
+.tf-btn.sel { background: var(--brand-deep); border-color: var(--brand-deep); color: #ffffff; }
+.tf-btn.right { background: var(--green); border-color: var(--green); color: #ffffff; }
+.tf-btn.wrong { background: var(--red); border-color: var(--red); color: #ffffff; }
+.sol-box { margin-top: 8px; padding: 9px 12px; background: var(--az-1); border-left: 3px solid var(--p2); border-radius: 0 8px 8px 0; font-size: 14px; }
+.hidden { display: none !important; }
+
+.mail-area {
+  width: 100%; min-height: 205px; padding: 13px 15px;
+  font-family: inherit; font-size: 15.5px; line-height: 1.62;
+  color: var(--ink); background: var(--az-1); border: 1px solid var(--az-7);
+  border-radius: 10px; resize: vertical;
+}
+.mail-area:focus { outline: 2px solid var(--brand-mid); background: #ffffff; }
+.action-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-top: 10px; gap: 10px; }
+.btn-pri { border: 1px solid var(--brand-deep); background: var(--brand-deep); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; padding: 9px 18px; border-radius: 8px; cursor: pointer; }
+.btn-pri:hover { background: var(--brand-mid); }
+.btn-pri:disabled { opacity: 0.5; cursor: not-allowed; }
+.submit-msg { margin: 8px 0 0; font-size: 14px; font-weight: 700; }
+
+@media (max-width: 960px) {
+  body.teacher-mode .split { grid-template-columns: 1fr; }
+  body.teacher-mode .col-stu { padding-right: 0; border-right: 0; padding-bottom: 18px; border-bottom: 1px solid var(--az-6); }
+}
+@media (max-width: 680px) {
+  section.block { padding: 22px 18px; }
+  .hero { padding: 22px 20px 18px; }
+  .idea-grid { grid-template-columns: 1fr 1fr; }
+  .um-lbl { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <nav class="nav" id="topNav">
+      <a href="#b1" class="active"><span class="nav-dot" style="background:var(--p1)"></span>1. Natürliches Sprechen</a>
+      <a href="#b2"><span class="nav-dot" style="background:var(--p2)"></span>2. Fallen-Transfer</a>
+      <a href="#b3"><span class="nav-dot" style="background:var(--p3)"></span>3. B1-Schreiben</a>
+    </nav>
+    <div class="top-tools">
+      <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveLabel">Verbinden …</span></span>
+      <span class="timer-val tea-only" id="timerDisp">02:00</span>
+      <button class="t-btn tea-only" onclick="setTimer(120)">2'</button>
+      <button class="t-btn tea-only" onclick="setTimer(360)">6'</button>
+      <button class="t-btn tea-only" onclick="setTimer(1080)">18'</button>
+      <button class="t-btn pri tea-only" id="btnToggle" onclick="toggleTimer()">Start</button>
+      <a class="t-btn sheet-go tea-only" href="https://docs.google.com/spreadsheets/d/1ADBv80JRJRp3lt5go82ihU_pP5mXkN-5CtQIrtUYyec/edit?gid=0#gid=0" target="_blank" rel="noopener">Sheet ↗</a>
+      <button class="t-btn" id="btnTeacherMode" onclick="toggleTeacherMode()">Lehrkraft</button>
+    </div>
+  </div>
+</div>
+
+<!-- Persistent Umlaut Quick-Insert Dock for ALL German inputs -->
+<div class="umlaut-dock" aria-label="Deutsche Sonderzeichen einfügen">
+  <span class="um-lbl">Umlaute:</span>
+  <button type="button" class="um-btn" onmousedown="event.preventDefault()" onclick="insertUmlaut('ä')">ä</button>
+  <button type="button" class="um-btn" onmousedown="event.preventDefault()" onclick="insertUmlaut('ö')">ö</button>
+  <button type="button" class="um-btn" onmousedown="event.preventDefault()" onclick="insertUmlaut('ü')">ü</button>
+  <button type="button" class="um-btn" onmousedown="event.preventDefault()" onclick="insertUmlaut('ß')">ß</button>
+  <button type="button" class="um-btn" onmousedown="event.preventDefault()" onclick="insertUmlaut('Ä')">Ä</button>
+  <button type="button" class="um-btn" onmousedown="event.preventDefault()" onclick="insertUmlaut('Ö')">Ö</button>
+  <button type="button" class="um-btn" onmousedown="event.preventDefault()" onclick="insertUmlaut('Ü')">Ü</button>
+</div>
+
+<div class="wrap">
+  <div class="sheet">
+    <header class="hero">
+      <p class="hero-kicker">telc Deutsch B1 · Sitzung 5 · Vertiefung in 3 Blöcken (120 Min.)</p>
+      <h1>Frei sprechen ohne Schablonen · Fallen-Transfer · B1-Vielfalt</h1>
+      <p class="hero-sub">Natürlich reagieren im Alltag und Betrieb, B1-Strukturen abwechslungsreich einsetzen</p>
+    </header>
+
+    <!-- BLOCK 1: NATÜRLICHES SPRECHEN -->
+    <section class="block" id="b1" style="--blk-color:var(--p1)">
+      <div class="block-head">
+        <div class="block-title-row">
+          <span class="block-num">01</span>
+          <h2 class="block-title">Natürliches Sprechen · Weg von starren Schablonen</h2>
+        </div>
+        <span class="block-time">00–45 Min.</span>
+      </div>
+      <div class="split">
+        <div class="col-stu">
+          <div class="tint-warn">
+            <strong>Heute in Runde 1 VERBOTEN (keine Schablonen!):</strong><br>
+            ✗ „Ich finde, dass …“ &nbsp;·&nbsp; ✗ „Deine Idee ist interessant.“ &nbsp;·&nbsp; ✗ „Ich bin der Meinung, dass …“
+          </div>
+
+          <div class="sub-label">Natürliche Alternativen (so spricht man im Alltag in Deutschland)</div>
+          <table class="clean">
+            <thead><tr><th>Statt Schablone</th><th>Natürlich &amp; direkt sagen</th></tr></thead>
+            <tbody>
+              <tr><td>Ich finde, dass …</td><td><span class="ok">Ehrlich gesagt, …</span> · <span class="ok">Für mich ist … wichtig.</span> · <span class="ok">Ich glaube, …</span></td></tr>
+              <tr><td>Deine Idee ist interessant.</td><td><span class="ok">Gute Idee!</span> · <span class="ok">Klingt super, aber …</span> · <span class="ok">Stimmt, da hast du recht.</span></td></tr>
+              <tr><td>Ich bin der Meinung, dass …</td><td><span class="ok">Bei mir ist das so: …</span> · <span class="ok">Kommt drauf an, …</span> · <span class="ok">Aus meiner Erfahrung …</span></td></tr>
+            </tbody>
+          </table>
+
+          <div class="sub-label">5-Ideen-Sprint (2 Minuten · erst Stichwörter, dann frei sprechen)</div>
+          <div class="idea-tabs">
+            <button class="idea-tab active" id="tabT1" onclick="switchSpTopic('A')">Thema A · Berufsschule vs. Betrieb</button>
+            <button class="idea-tab" id="tabT2" onclick="switchSpTopic('B')">Thema B · Handy am Arbeitsplatz</button>
+          </div>
+          <p id="spPrompt" style="font-size:14.5px;color:var(--muted);"><strong>Thema A:</strong> Wo lernt man in der Ausbildung mehr – im Betrieb oder in der Berufsschule? Sammeln Sie 5 konkrete Stichwörter:</p>
+          <div class="idea-grid">
+            <input class="idea-inp live-sync" data-sync="sp1" id="sp1" placeholder="Idee 1">
+            <input class="idea-inp live-sync" data-sync="sp2" id="sp2" placeholder="Idee 2">
+            <input class="idea-inp live-sync" data-sync="sp3" id="sp3" placeholder="Idee 3">
+            <input class="idea-inp live-sync" data-sync="sp4" id="sp4" placeholder="Idee 4">
+            <input class="idea-inp live-sync" data-sync="sp5" id="sp5" placeholder="Idee 5">
+          </div>
+          <p style="font-size:14.5px;"><strong>Ziel:</strong> Pro Stichwort sofort <span class="key">1 konkreten Satz ohne Schablone</span> sprechen (z. B. <em>„Im Betrieb arbeitet man direkt mit echten Kunden – da lernt man viel schneller.“</em>).</p>
+        </div>
+
+        <div class="col-tea tea-only">
+          <p class="col-head">Lehrkraft · Kịch bản phá văn mẫu + Live-Monitor</p>
+          <div class="live-box">
+            <p class="live-box-head">● LIVE · 5 Ideen Định đang gõ</p>
+            <p class="live-text" id="liveSpIdeas"><span class="live-empty">Chờ Định gõ vào 5 ô Ideen bên trái …</span></p>
+          </div>
+          <ol>
+            <li><strong>Khởi động 6 câu đời thường (10' · Cấm 3 câu văn mẫu!):</strong> Anh hỏi nhanh, hễ Định buột miệng <em>„Ich finde, dass…“</em> anh hô ngay <em>„Stopp! Ohne Schablone!“</em> để em nói lại tự nhiên hơn:
+              <ul>
+                <li><em>Was nervt dich im Alltag am meisten?</em></li>
+                <li><em>Arbeitest du lieber im Team oder allein?</em></li>
+                <li><em>Kochst du nach der Arbeit lieber selbst oder bestellst du Essen?</em></li>
+                <li><em>Was machst du, wenn ein Kollege unfreundlich ist?</em></li>
+                <li><em>Ist Geld oder ein gutes Team wichtiger?</em></li>
+                <li><em>Wie entspannst du dich nach einem stressigen Tag?</em></li>
+              </ul>
+            </li>
+            <li><strong>5-Ideen-Sprint Chủ đề A &amp; B (15'):</strong> Bấm đồng hồ <code>2'</code> → Định gõ 5 từ khóa (hiện ngay trên hộp LIVE ở trên) → anh chỉ bất kỳ từ nào, Định bật ngay 1–2 câu nói tự nhiên, KHÔNG dùng 3 câu cấm.</li>
+            <li><strong>Đối thoại tự nhiên Teil 2 (20'):</strong> Anh phản biện trực tiếp (<em>„Also ich glaube, ohne Theorie aus der Berufsschule macht man im Betrieb viele Fehler.“</em>) để Định phản ứng bằng <em>„Stimmt, aber… / Kommt drauf an…“</em> thay vì <em>„Deine Idee ist interessant.“</em></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 2: FALLEN-TRANSFER (HÖREN & LESEN) -->
+    <section class="block" id="b2" style="--blk-color:var(--p2)">
+      <div class="block-head">
+        <div class="block-title-row">
+          <span class="block-num">02</span>
+          <h2 class="block-title">Fallen-Transfer · Signalwörter für Hören &amp; Lesen</h2>
+        </div>
+        <span class="block-time">50–85 Min.</span>
+      </div>
+      <div class="split">
+        <div class="col-stu">
+          <p>Dieselben Signalwörter entscheiden im <strong>Hörverstehen</strong> und im <strong>Leseverstehen</strong> über Richtig (+) oder Falsch (–). Prüfen Sie die 4 Kurztexte genau, bevor Sie die Lösung öffnen:</p>
+          <div id="falleList"></div>
+        </div>
+
+        <div class="col-tea tea-only">
+          <p class="col-head">Lehrkraft · Live lựa chọn + 6 câu Dịch Việt–Đức (Đa dạng B1)</p>
+          <div class="live-box">
+            <p class="live-box-head">● LIVE · Đáp án Fallen Định vừa chọn</p>
+            <p class="live-text" id="liveFallen"><span class="live-empty">Chưa có lựa chọn nào …</span></p>
+          </div>
+          <div class="sub-label">Dịch Việt – Đức 3 vòng (20' · Đa dạng hóa cấu trúc B1!)</div>
+          <p style="font-size:14px;">Vòng 1: Dịch 6 câu · Vòng 2: Đổi chủ ngữ/tình huống · Vòng 3: Đổi cấu trúc (<em>obwohl ↔ trotzdem, damit ↔ um…zu</em>):</p>
+          <table class="clean">
+            <thead><tr><th>GV đọc (Tiếng Việt)</th><th>Cấu trúc B1 mục tiêu (KHÔNG dùng indirekte Frage)</th></tr></thead>
+            <tbody>
+              <tr><td>1. Mặc dù ca sáng bắt đầu rất sớm, tôi vẫn thích công việc này.</td><td><span class="key">Obwohl</span> die Frühschicht sehr früh <span class="key">beginnt</span>, mag ich diese Arbeit.</td></tr>
+              <tr><td>2. Tôi học từ vựng mỗi tối để hiểu đồng nghiệp nhanh hơn.</td><td>Ich lerne jeden Abend Vokabeln, <span class="key">um</span> die Kollegen schneller <span class="key">zu verstehen</span>.</td></tr>
+              <tr><td>3. Tôi sẽ gửi chìa khóa cho hàng xóm để thợ có thể vào nhà.</td><td>Ich gebe den Schlüssel dem Nachbarn, <span class="key">damit</span> der Handwerker in die Wohnung <span class="key">kann</span>.</td></tr>
+              <tr><td>4. Nếu thứ Năm tôi phải đi làm, chúng ta có thể hẹn cuối tuần không?</td><td><span class="key">Wenn</span> ich am Donnerstag arbeiten <span class="key">muss</span>, könnten wir uns am Wochenende treffen?</td></tr>
+              <tr><td>5. Đây là cuốn sách mà đồng nghiệp đã giới thiệu cho tôi.</td><td>Das ist das Buch, <span class="key">das</span> mir mein Kollege empfohlen <span class="key">hat</span>.</td></tr>
+              <tr><td>6. Tôi phải đi sớm, nếu không tôi sẽ trễ tàu.</td><td>Ich muss früh losfahren, <span class="warn">sonst verpasse ich</span> den Zug.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: B1-VIELFALT IM SCHREIBEN (LIVE + ABGEBEN) -->
+    <section class="block" id="b3" style="--blk-color:var(--p3)">
+      <div class="block-head">
+        <div class="block-title-row">
+          <span class="block-num">03</span>
+          <h2 class="block-title">Schreiben · Mehr B1-Vielfalt statt nur indirekter Fragen</h2>
+        </div>
+        <span class="block-time">85–120 Min.</span>
+      </div>
+      <div class="split">
+        <div class="col-stu">
+          <div class="tint">
+            <strong>Ihr Ziel heute beim Schreiben:</strong><br>
+            Höchstens <span class="warn">eine indirekte Frage</span> im ganzen Brief! Zeigen Sie stattdessen echte B1-Vielfalt:
+            <ul style="margin:6px 0 0">
+              <li>1× <span class="key">obwohl</span> oder <span class="key">trotzdem</span> (Gegensatz)</li>
+              <li>1× <span class="key">damit</span> oder <span class="key">um … zu</span> (Ziel)</li>
+              <li>1× <span class="key">wenn</span> am Satzanfang (Bedingung)</li>
+              <li>1× <span class="key">Relativsatz</span> (<em>der / die / das</em>) oder <span class="key">Konjunktiv II</span> (<em>könnten / wäre / würde</em>)</li>
+            </ul>
+          </div>
+
+          <div class="sub-label">Schreibaufgabe (18 Min. · 120–140 Wörter)</div>
+          <p><strong>Situation:</strong> Ihr deutscher Freund <strong>Tim</strong> schreibt Ihnen, dass er gehört hat, Sie machen bald eine Ausbildung in Deutschland. Schreiben Sie Tim eine E-Mail:</p>
+          <ul>
+            <li>Erzählen Sie kurz, <strong>welchen Beruf</strong> Sie lernen möchten und <strong>warum</strong> (Ziel: <em>um … zu / damit</em>).</li>
+            <li>Beschreiben Sie <strong>eine Schwierigkeit</strong> beim Deutschlernen, die Sie trotzdem meistern (<em>obwohl / trotzdem</em>).</li>
+            <li>Schlagen Sie ein <strong>Treffen</strong> vor, sobald Sie in Deutschland sind (<em>wenn / sobald</em>).</li>
+            <li>Stellen Sie Tim <strong>eine konkrete Frage</strong> zu seinem Alltag in Deutschland.</li>
+          </ul>
+
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:6px;"><strong>Kurz-Plan (5 Stichwörter · 2 Min.):</strong></p>
+          <div class="idea-grid">
+            <input class="idea-inp live-sync" data-sync="bp1" id="bp1" placeholder="1. Beruf/Ziel">
+            <input class="idea-inp live-sync" data-sync="bp2" id="bp2" placeholder="2. obwohl...">
+            <input class="idea-inp live-sync" data-sync="bp3" id="bp3" placeholder="3. wenn...">
+            <input class="idea-inp live-sync" data-sync="bp4" id="bp4" placeholder="4. 1 Frage">
+            <input class="idea-inp live-sync" data-sync="bp5" id="bp5" placeholder="5. Schluss">
+          </div>
+
+          <textarea class="mail-area live-sync" data-sync="brief" id="briefInput" placeholder="Hanoi, den 28. Dezember 2026&#10;&#10;Hallo Tim,&#10;&#10;..."></textarea>
+          <div class="action-bar">
+            <span style="font-size:14px;color:var(--muted);">Wortzahl: <strong id="briefWc" style="color:var(--brand-deep)">0</strong> Wörter (Ziel: 120–140 · automatisch gespeichert)</span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="t-btn" onclick="copyBrief()">Text kopieren</button>
+              <button class="btn-pri" id="btnSubmitBrief" onclick="submitBrief()">Brief abgeben (speichern)</button>
+            </div>
+          </div>
+          <p class="submit-msg" id="submitMsg"></p>
+        </div>
+
+        <div class="col-tea tea-only">
+          <p class="col-head">Lehrkraft · LIVE Brief của Định (Cập nhật từng chữ!)</p>
+          <div class="live-box">
+            <p class="live-box-head">● LIVE · Kurz-Plan &amp; Bài viết của Định (<span id="liveBriefWc">0</span> từ)</p>
+            <p style="font-size:13px;color:var(--muted);margin:0 0 8px;" id="livePlanLine">Kurz-Plan: —</p>
+            <p class="live-text" id="liveBriefText"><span class="live-empty">Mọi chữ Định gõ bên ô Brief sẽ hiện trực tiếp tại đây …</span></p>
+          </div>
+
+          <div class="sub-label">Tiêu chí chấm nhanh tại chỗ (kiểm tra đa dạng B1)</div>
+          <ul>
+            <li><strong>Không lậm `indirekte Frage`:</strong> Tối đa 1 câu hỏi gián tiếp trong toàn thư.</li>
+            <li><strong>Đủ 3 cấu trúc B1 khác nhau:</strong> có ít nhất 1× <code>obwohl/trotzdem</code>, 1× <code>damit/um…zu</code>, 1× <code>wenn/sobald</code> (hoặc <code>Relativsatz</code>).</li>
+            <li><strong>Dấu câu &amp; chính tả:</strong> không còn dấu <code>?</code> sau câu trần thuật, có dùng Umlaut <code>ä/ö/ü/ß</code> chuẩn.</li>
+            <li><strong>Độ dài:</strong> 120–140 từ, kết bài tự nhiên không lặp lại văn mẫu cũ.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<script>
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbyqe0Zie9x328b-Tdm0PPPAHqdBhrA-NZJeJCmv7zBO2pO8w0etcqi6dOgcbVkcKXrQhQ/exec";
+var SB_URL = "https://vaojcbqvxubeckaedbfn.supabase.co";
+var SB_KEY = "sb_publishable_2JeMwCrxuFXoDDeVqlnGDg_6eOw2Efk";
+var TEACHER_CODE = "telc2027";
+var ROOM_CHANNEL = "dinh-sitzung-5-live";
+
+// 1. Track last focused input for universal Umlaut quick-insert bar
+var lastInput = null;
+document.addEventListener('focusin', function(e) {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+    lastInput = e.target;
+  }
+});
+function insertUmlaut(ch) {
+  var el = lastInput || document.getElementById('briefInput');
+  if (!el) return;
+  var s = el.selectionStart != null ? el.selectionStart : el.value.length;
+  var en = el.selectionEnd != null ? el.selectionEnd : el.value.length;
+  el.value = el.value.substring(0, s) + ch + el.value.substring(en);
+  el.focus();
+  try { el.setSelectionRange(s + ch.length, s + ch.length); } catch (err) {}
+  el.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
+// 2. Scroll-Spy
+(function() {
+  var links = document.querySelectorAll('#topNav a');
+  var secs = [];
+  for (var i = 0; i < links.length; i++) {
+    var el = document.querySelector(links[i].getAttribute('href'));
+    if (el) secs.push({ el: el, a: links[i] });
+  }
+  window.addEventListener('scroll', function() {
+    var y = window.pageYOffset + 110;
+    var cur = secs[0];
+    for (var j = 0; j < secs.length; j++) if (secs[j].el.offsetTop <= y) cur = secs[j];
+    for (var k = 0; k < links.length; k++) links[k].classList.remove('active');
+    if (cur) cur.a.classList.add('active');
+  }, { passive: true });
+})();
+
+// 3. Single-File Teacher Mode Toggle (Code: telc2027)
+function setTeacherMode(on) {
+  document.body.classList.toggle('teacher-mode', !!on);
+  var btn = document.getElementById('btnTeacherMode');
+  if (btn) btn.textContent = on ? 'Lehrkraft ✓' : 'Lehrkraft';
+  try { sessionStorage.setItem('s5_teacher', on ? '1' : '0'); } catch (e) {}
+  if (on && liveChan) {
+    liveChan.send({ type: 'broadcast', event: 'req_state', payload: {} });
+  }
+}
+function toggleTeacherMode() {
+  if (document.body.classList.contains('teacher-mode')) {
+    setTeacherMode(false);
+    return;
+  }
+  var c = prompt('Lehrkraft-Code:');
+  if (c && c.trim() === TEACHER_CODE) setTeacherMode(true);
+  else if (c !== null) alert('Falscher Code.');
+}
+try { if (sessionStorage.getItem('s5_teacher') === '1') setTeacherMode(true); } catch (e) {}
+
+// 4. Countdown Timer (Teacher Mode)
+var tPreset = 120, tRem = 120, tIv = null;
+function fmtT(s) { var m = Math.floor(s / 60), sec = s % 60; return (m < 10 ? '0' : '') + m + ':' + (sec < 10 ? '0' : '') + sec; }
+function renderT() { var el = document.getElementById('timerDisp'); if (el) el.textContent = fmtT(tRem); }
+function setTimer(sec) { if (tIv) { clearInterval(tIv); tIv = null; document.getElementById('btnToggle').textContent = 'Start'; } tPreset = sec; tRem = sec; renderT(); }
+function toggleTimer() {
+  var btn = document.getElementById('btnToggle');
+  if (tIv) { clearInterval(tIv); tIv = null; btn.textContent = 'Start'; }
+  else {
+    btn.textContent = 'Pause';
+    tIv = setInterval(function() {
+      if (tRem > 0) { tRem--; renderT(); }
+      else { clearInterval(tIv); tIv = null; btn.textContent = 'Start'; alert('Zeit abgelaufen!'); }
+    }, 1000);
+  }
+}
+
+// 5. Block 1 Topic Switcher
+var curTopic = 'A';
+var SP_PROMPTS = {
+  A: '<strong>Thema A:</strong> Wo lernt man in der Ausbildung mehr – im Betrieb oder in der Berufsschule? Sammeln Sie 5 konkrete Stichwörter:',
+  B: '<strong>Thema B:</strong> Sollte das Smartphone am Arbeitsplatz komplett verboten sein? Sammeln Sie 5 konkrete Stichwörter:'
+};
+function switchSpTopic(t) {
+  curTopic = t;
+  document.getElementById('tabT1').classList.toggle('active', t === 'A');
+  document.getElementById('tabT2').classList.toggle('active', t === 'B');
+  document.getElementById('spPrompt').innerHTML = SP_PROMPTS[t];
+  for (var i = 1; i <= 5; i++) {
+    var el = document.getElementById('sp' + i);
+    try { el.value = localStorage.getItem('s5_' + t + '_sp' + i) || ''; } catch (e) { el.value = ''; }
+  }
+  broadcastState();
+}
+
+// 6. Block 2 Fallen-Transfer (4 hidden-solution items)
+var FALLEN = [
+  { id: 1, tag: 'ausschließlich / nicht nur', text: '„In unserem Sprachcafé treffen sich Auszubildende aus dem Handwerk, aber auch Studierende und ältere Nachbarn.“', stmt: 'Das Sprachcafé ist ausschließlich für Auszubildende gedacht.', ans: '-', exp: 'Falsch: „aber auch Studierende und ältere Nachbarn“ → nicht ausschließlich (= nicht nur) für Azubis.' },
+  { id: 2, tag: 'ohne Aufpreis', text: '„Die Monatskarte für den Bus kostet 49 Euro. Am Wochenende dürfen Sie damit eine weitere Person ohne Aufpreis mitnehmen.“', stmt: 'Am Wochenende muss die Begleitperson kein zusätzliches Ticket kaufen.', ans: '+', exp: 'Richtig: „ohne Aufpreis“ = ohne zusätzliche Kosten (die Monatskarte wurde schon bezahlt).' },
+  { id: 3, tag: 'mindestens vs. höchstens', text: '„Für das Praktikum brauchen Sie mindestens gute B1-Kenntnisse. Die Bewerbung muss spätestens am Freitag eingehen.“', stmt: 'Bewerber dürfen höchstens das Niveau B1 haben.', ans: '-', exp: 'Falsch: „mindestens B1“ (tối thiểu B1, B2 càng tốt) ≠ „höchstens B1“ (tối đa B1).' },
+  { id: 4, tag: 'ursprünglich / stattdessen', text: '„Ursprünglich sollte die Sicherheitsunterweisung am Montag stattfinden. Wegen eines Termins des Ausbilders treffen wir uns stattdessen am Mittwoch um 9 Uhr.“', stmt: 'Die Sicherheitsunterweisung findet am Mittwoch statt.', ans: '+', exp: 'Richtig: „ursprünglich Montag“ wurde geändert → „stattdessen Mittwoch“.' }
+];
+var fAns = {}, fRev = {};
+function pickF(id, v) { fAns[id] = v; renderFallen(); broadcastState(); }
+function revF(id) { fRev[id] = !fRev[id]; renderFallen(); }
+function renderFallen() {
+  var html = '';
+  for (var i = 0; i < FALLEN.length; i++) {
+    var f = FALLEN[i], g = fAns[f.id], r = !!fRev[f.id];
+    var cP = 'tf-btn' + (g === '+' ? (r ? (f.ans === '+' ? ' right' : ' wrong') : ' sel') : '');
+    var cM = 'tf-btn' + (g === '-' ? (r ? (f.ans === '-' ? ' right' : ' wrong') : ' sel') : '');
+    html += '<div class="falle-item"><p style="margin:0 0 6px;font-size:14.5px;color:var(--muted);"><strong>' + f.id + '. Text:</strong> ' + f.text + '</p>';
+    html += '<p style="margin:0;font-weight:700;">Aussage: ' + f.stmt + '</p>';
+    html += '<div class="tf-row"><button class="' + cP + '" onclick="pickF(' + f.id + ',\'+\')">+ Richtig</button><button class="' + cM + '" onclick="pickF(' + f.id + ',\'-\')">– Falsch</button>';
+    html += '<button class="t-btn" onclick="revF(' + f.id + ')">' + (r ? 'Lösung ausblenden' : 'Lösung anzeigen') + '</button></div>';
+    if (r) html += '<div class="sol-box">' + f.exp + '</div>';
+    html += '</div>';
+  }
+  document.getElementById('falleList').innerHTML = html;
+}
+renderFallen();
+
+// 7. Auto-save + Supabase Realtime Live Broadcast (Student -> Teacher)
+var liveChan = null;
+var syncTimer = null;
+function collectState() {
+  var sp = [], bp = [];
+  for (var i = 1; i <= 5; i++) {
+    sp.push((document.getElementById('sp' + i) && document.getElementById('sp' + i).value || '').trim());
+    bp.push((document.getElementById('bp' + i) && document.getElementById('bp' + i).value || '').trim());
+  }
+  return {
+    topic: curTopic,
+    sp: sp,
+    bp: bp,
+    fallen: fAns,
+    brief: (document.getElementById('briefInput') && document.getElementById('briefInput').value) || ''
+  };
+}
+function renderLiveMirror(st) {
+  if (!st) return;
+  var spBox = document.getElementById('liveSpIdeas');
+  var spFilled = (st.sp || []).filter(Boolean);
+  if (spBox) {
+    spBox.innerHTML = spFilled.length
+      ? '<strong>Thema ' + (st.topic || 'A') + ':</strong> ' + spFilled.map(function(x, idx){ return (idx+1) + '. ' + x; }).join('  ·  ')
+      : '<span class="live-empty">Chờ Định gõ vào 5 ô Ideen bên trái …</span>';
+  }
+  var fBox = document.getElementById('liveFallen');
+  if (fBox) {
+    var keys = Object.keys(st.fallen || {});
+    fBox.innerHTML = keys.length
+      ? keys.map(function(k){ return 'Câu ' + k + ': <strong>' + st.fallen[k] + '</strong>'; }).join('  |  ')
+      : '<span class="live-empty">Chưa có lựa chọn nào …</span>';
+  }
+  var pl = document.getElementById('livePlanLine');
+  var bpFilled = (st.bp || []).filter(Boolean);
+  if (pl) pl.textContent = 'Kurz-Plan: ' + (bpFilled.length ? bpFilled.join(' · ') : '—');
+  var br = document.getElementById('liveBriefText');
+  var bwc = document.getElementById('liveBriefWc');
+  var txt = (st.brief || '').trim();
+  if (bwc) bwc.textContent = txt ? txt.split(/\s+/).length : 0;
+  if (br) {
+    if (txt) br.textContent = st.brief;
+    else br.innerHTML = '<span class="live-empty">Mọi chữ Định gõ bên ô Brief sẽ hiện trực tiếp tại đây …</span>';
+  }
+}
+function broadcastState() {
+  var st = collectState();
+  renderLiveMirror(st);
+  if (!liveChan) return;
+  if (syncTimer) clearTimeout(syncTimer);
+  syncTimer = setTimeout(function() {
+    liveChan.send({ type: 'broadcast', event: 'stu_update', payload: st });
+  }, 220);
+}
+
+// Init Supabase Realtime Broadcast
+(function initLive() {
+  var pill = document.getElementById('livePill');
+  var lbl = document.getElementById('liveLabel');
+  if (typeof window.supabase === 'undefined') {
+    if (lbl) lbl.textContent = 'Offline-Modus';
+    return;
+  }
+  try {
+    var sb = window.supabase.createClient(SB_URL, SB_KEY);
+    liveChan = sb.channel(ROOM_CHANNEL, { config: { broadcast: { self: false } } });
+    liveChan.on('broadcast', { event: 'stu_update' }, function(msg) {
+      if (msg && msg.payload) renderLiveMirror(msg.payload);
+    });
+    liveChan.on('broadcast', { event: 'req_state' }, function() {
+      if (!document.body.classList.contains('teacher-mode')) broadcastState();
+    });
+    liveChan.subscribe(function(status) {
+      if (status === 'SUBSCRIBED') {
+        if (pill) pill.classList.add('on');
+        if (lbl) lbl.textContent = 'Live verbunden';
+        if (document.body.classList.contains('teacher-mode')) {
+          liveChan.send({ type: 'broadcast', event: 'req_state', payload: {} });
+        }
+      }
+    });
+  } catch (e) {
+    if (lbl) lbl.textContent = 'Offline-Modus';
+  }
+})();
+
+// Restore localStorage & bind inputs
+(function bindInputs() {
+  switchSpTopic('A');
+  for (var i = 1; i <= 5; i++) {
+    (function(idx) {
+      var spEl = document.getElementById('sp' + idx);
+      if (spEl) spEl.addEventListener('input', function() {
+        try { localStorage.setItem('s5_' + curTopic + '_sp' + idx, spEl.value); } catch (e) {}
+        broadcastState();
+      });
+      var bpEl = document.getElementById('bp' + idx);
+      if (bpEl) {
+        try { bpEl.value = localStorage.getItem('s5_bp' + idx) || ''; } catch (e) {}
+        bpEl.addEventListener('input', function() {
+          try { localStorage.setItem('s5_bp' + idx, bpEl.value); } catch (e) {}
+          broadcastState();
+        });
+      }
+    })(i);
+  }
+  var ta = document.getElementById('briefInput');
+  var wc = document.getElementById('briefWc');
+  if (ta && wc) {
+    try { var saved = localStorage.getItem('s5_brief'); if (saved) ta.value = saved; } catch (e) {}
+    function onBr() {
+      var t = ta.value.trim();
+      wc.textContent = t ? t.split(/\s+/).length : 0;
+      try { localStorage.setItem('s5_brief', ta.value); } catch (e) {}
+      broadcastState();
+    }
+    onBr();
+    ta.addEventListener('input', onBr);
+  }
+})();
+
+function copyBrief() {
+  var ta = document.getElementById('briefInput');
+  if (!ta) return;
+  ta.select();
+  try { document.execCommand('copy'); alert('Brief kopiert!'); } catch (e) {}
+}
+
+function submitBrief() {
+  var ta = document.getElementById('briefInput');
+  var msg = document.getElementById('submitMsg');
+  var btn = document.getElementById('btnSubmitBrief');
+  var txt = (ta && ta.value || '').trim();
+  if (txt.length < 30) {
+    msg.style.color = '#b91c34';
+    msg.textContent = 'Bitte schreiben Sie zuerst Ihren Brief.';
+    return;
+  }
+  var words = txt.split(/\s+/).length;
+  var payload = {
+    studentName: 'Nguyen Ngoc Dinh',
+    testName: 'Sitzung 5 · Brief an Tim (B1-Vielfalt)',
+    autoTotal: 'Brief-Abgabe',
+    lesen: '—', sb: '—', hoeren: '—',
+    timeText: 'Sitzung 5 Live',
+    audioLog: '—', answersText: '—',
+    briefWords: words, briefText: txt
+  };
+  btn.disabled = true;
+  msg.style.color = '#294e91';
+  msg.textContent = 'Wird gespeichert …';
+  fetch(SHEET_URL, {
+    method: 'POST', redirect: 'follow',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  }).then(function(res) {
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return res.json();
+  }).then(function(data) {
+    if (data && data.ok) {
+      msg.style.color = '#175e42';
+      msg.textContent = '✓ Ihr Brief (' + words + ' Wörter) wurde erfolgreich gespeichert!';
+    } else throw new Error('Fehler');
+  }).catch(function() {
+    msg.style.color = '#b91c34';
+    msg.textContent = '⚠ Speichern fehlgeschlagen – bitte „Text kopieren“ nutzen.';
+  }).finally(function() { btn.disabled = false; });
+}
+</script>
+</body>
+</html>
