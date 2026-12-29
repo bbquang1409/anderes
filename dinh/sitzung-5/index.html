@@ -175,10 +175,23 @@ li { margin-bottom: 6px; }
 .live-text { white-space: pre-wrap; color: var(--ink); font-size: 14.5px; margin: 0; }
 .live-empty { color: var(--muted); font-style: italic; margin: 0; }
 
-table.clean { width: 100%; border-collapse: collapse; margin: 8px 0 15px; font-size: 14.5px; }
-table.clean th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--az-1); padding: 8px 11px; border-bottom: 1px solid var(--az-6); }
-table.clean td { padding: 8px 11px; border-bottom: 1px solid var(--az-6); vertical-align: top; }
+table.clean { width: 100%; border-collapse: collapse; margin: 10px 0 18px; font-size: 15.5px; line-height: 1.7; }
+table.clean th { text-align: left; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--az-1); padding: 10px 13px; border-bottom: 1px solid var(--az-6); }
+table.clean td { padding: 11px 13px; border-bottom: 1px solid var(--az-6); vertical-align: top; }
 table.clean tr:last-child td { border-bottom: 0; }
+
+/* Generous, Easy-to-Read Error Correction List */
+.fix-list { margin: 12px 0 20px; }
+.fix-row {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--az-6);
+  font-size: 16px;
+  line-height: 1.72;
+}
+.fix-row:last-child { border-bottom: 0; }
+.fix-bad { color: var(--red); font-weight: 600; margin: 0 0 4px; }
+.fix-good { color: var(--green); font-weight: 700; margin: 0; }
+.fix-note { font-size: 14px; color: var(--muted); margin: 4px 0 0; }
 
 /* Inputs & Umlaut Bar */
 .umlaut-dock {
@@ -377,8 +390,62 @@ table.clean tr:last-child td { border-bottom: 0; }
       </div>
       <div class="split">
         <div class="col-stu">
-          <p>Dieselben Signalwörter entscheiden im <strong>Hörverstehen</strong> und im <strong>Leseverstehen</strong> über Richtig (+) oder Falsch (–). Prüfen Sie die 4 Kurztexte genau, bevor Sie die Lösung öffnen:</p>
+          <div class="sub-label">1. Fallen-Transfer: 4 Kurztexte (erst prüfen, dann Lösung öffnen)</div>
+          <p>Dieselben Signalwörter entscheiden im <strong>Hörverstehen</strong> und im <strong>Leseverstehen</strong> über Richtig (+) oder Falsch (–):</p>
           <div id="falleList"></div>
+
+          <div class="sub-label">2. Wichtige Korrekturen (Brief Frau Weber + Test 4)</div>
+          <div class="fix-list">
+            <div class="fix-row">
+              <p class="fix-bad">✗ mich für den ersten Schultag vorzubereiten</p>
+              <p class="fix-good">✓ mich auf den ersten Schultag vorzubereiten</p>
+              <p class="fix-note">Merke: sich vorbereiten <strong>auf + Akkusativ</strong></p>
+            </div>
+            <div class="fix-row">
+              <p class="fix-bad">✗ Über eine baldige Antwort wäre ich sehr dankbar.</p>
+              <p class="fix-good">✓ Für eine baldige Antwort wäre ich Ihnen sehr dankbar.</p>
+              <p class="fix-note">Merke: <strong>dankbar für</strong> vs. <strong>sich freuen über</strong></p>
+            </div>
+            <div class="fix-row">
+              <p class="fix-bad">✗ um meinen Nachbarn bitten, den Schlüssel zu halten</p>
+              <p class="fix-good">✓ meinen Nachbarn bitten, den Schlüssel aufzubewahren</p>
+              <p class="fix-note">Merke: <strong>jemanden</strong> bitten (ohne „um“ vor der Person!)</p>
+            </div>
+            <div class="fix-row">
+              <p class="fix-bad">✗ wie ich krankmelden kann, ob ich einmal nicht kommen kann</p>
+              <p class="fix-good">✓ wie ich mich krankmelden muss, falls ich einmal nicht kommen kann</p>
+              <p class="fix-note">Merke: <strong>sich</strong> krankmelden · Bedingung = <strong>falls / wenn</strong> (nicht „ob“)</p>
+            </div>
+            <div class="fix-row">
+              <p class="fix-bad">✗ Wenn es ja ist, meldest du mich bitte.</p>
+              <p class="fix-good">✓ Falls ja, melde dich bitte kurz bei mir. / Gib mir bitte Bescheid.</p>
+              <p class="fix-note">Merke: <strong>sich bei jemandem melden</strong></p>
+            </div>
+            <div class="fix-row">
+              <p class="fix-bad">✗ Niemand möchte krank sein und ich auch. / Trotzdem brauche ich wissen…</p>
+              <p class="fix-good">✓ Niemand möchte krank sein – und ich auch nicht. / Trotzdem muss ich es wissen…</p>
+              <p class="fix-note">Merke: Verneinung = <strong>auch nicht</strong> · positiv immer <strong>müssen</strong></p>
+            </div>
+          </div>
+
+          <div class="sub-label">3. Die 12 wichtigsten B1-Verben &amp; Ausdrücke für Briefe</div>
+          <table class="clean">
+            <thead><tr><th>Struktur / Ausdruck</th><th>Kurzes Beispiel</th></tr></thead>
+            <tbody>
+              <tr><td><strong>sich vorbereiten auf</strong> (+ Akk.)</td><td>Ich bereite mich auf die Prüfung vor.</td></tr>
+              <tr><td><strong>dankbar sein für</strong> (+ Akk.)</td><td>Für Ihre schnelle Antwort bin ich sehr dankbar.</td></tr>
+              <tr><td><strong>sich freuen über</strong> (+ Akk.)</td><td>Ich freue mich über deine Einladung.</td></tr>
+              <tr><td><strong>sich bedanken bei … für …</strong></td><td>Ich bedanke mich bei Ihnen für die Hilfe.</td></tr>
+              <tr><td><strong>jemanden bitten, … zu …</strong></td><td>Ich bitte meinen Nachbarn, die Tür zu öffnen.</td></tr>
+              <tr><td><strong>sich krankmelden</strong></td><td>Wie muss ich mich im Betrieb krankmelden?</td></tr>
+              <tr><td><strong>sich bei jemandem melden</strong></td><td>Bitte melden Sie sich kurz bei mir.</td></tr>
+              <tr><td><strong>jemandem Bescheid geben</strong></td><td>Gib mir bitte bis Dienstag Bescheid.</td></tr>
+              <tr><td><strong>Zeit für … haben</strong></td><td>Ich habe leider keine Zeit für den Haushalt.</td></tr>
+              <tr><td><strong>deshalb</strong> (Verb Pos. 2)</td><td>Tagsüber arbeite ich, <strong>deshalb passt</strong> der Abendkurs gut.</td></tr>
+              <tr><td><strong>falls / wenn</strong> (Bedingung)</td><td><strong>Falls</strong> ich krank bin, rufe ich sofort an.</td></tr>
+              <tr><td><strong>auch nicht</strong> (Verneinung)</td><td>Er hat keine Zeit – und ich <strong>auch nicht</strong>.</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="col-tea tea-only">
@@ -398,6 +465,8 @@ table.clean tr:last-child td { border-bottom: 0; }
               <tr><td>4. Nếu thứ Năm tôi phải đi làm, chúng ta có thể hẹn cuối tuần không?</td><td><span class="key">Wenn</span> ich am Donnerstag arbeiten <span class="key">muss</span>, könnten wir uns am Wochenende treffen?</td></tr>
               <tr><td>5. Đây là cuốn sách mà đồng nghiệp đã giới thiệu cho tôi.</td><td>Das ist das Buch, <span class="key">das</span> mir mein Kollege empfohlen <span class="key">hat</span>.</td></tr>
               <tr><td>6. Tôi phải đi sớm, nếu không tôi sẽ trễ tàu.</td><td>Ich muss früh losfahren, <span class="warn">sonst verpasse ich</span> den Zug.</td></tr>
+              <tr><td>7. Ban ngày tôi làm việc, vì vậy khóa học buổi tối rất hợp với tôi.</td><td>Tagsüber arbeite ich, <span class="key">deshalb passt</span> mir der Abendkurs sehr gut.</td></tr>
+              <tr><td>8. Nếu đúng vậy, bạn hãy liên hệ sớm với tôi nhé.</td><td><span class="key">Falls ja</span>, <span class="key">melde dich</span> bitte kurz <span class="key">bei mir</span>.</td></tr>
             </tbody>
           </table>
         </div>
