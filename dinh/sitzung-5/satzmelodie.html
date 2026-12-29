@@ -625,6 +625,9 @@
           <button type="button" id="reset-learner-btn" class="btn btn-sm" disabled>
             Neu versuchen
           </button>
+          <a id="dl-learner-btn" class="btn btn-sm" style="display:none;text-decoration:none;" download="satzmelodie-aufnahme.webm">
+            ↓ Speichern
+          </a>
         </div>
 
         <!-- Teacher Model Capture (Hidden in Tafel-Modus) -->
@@ -846,6 +849,7 @@
       const recLearnerBtn = document.getElementById('rec-learner-btn');
       const playLearnerBtn = document.getElementById('play-learner-btn');
       const resetLearnerBtn = document.getElementById('reset-learner-btn');
+      const dlLearnerBtn = document.getElementById('dl-learner-btn');
       const mPlayBtn = document.getElementById('m-play-btn');
       const mRecBtn = document.getElementById('m-rec-btn');
 
@@ -1191,7 +1195,8 @@
         recordedChunks = [];
 
         try {
-          mediaRecorder = new MediaRecorder(micStream);
+          try { mediaRecorder = new MediaRecorder(micStream, { audioBitsPerSecond: 32000 }); }
+          catch (_) { mediaRecorder = new MediaRecorder(micStream); }
           mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
           mediaRecorder.onstop = () => finalizeRecording(mode);
           mediaRecorder.start();
@@ -1278,8 +1283,30 @@
           learnerRecording = { ...res, url: blobUrl };
           playLearnerBtn.disabled = !blobUrl;
           resetLearnerBtn.disabled = false;
-          liveReadout.textContent = 'Analyse fertig · Vergleichen Sie Kurve und Hörprobe';
+          if (dlLearnerBtn && blobUrl) {
+            dlLearnerBtn.href = blobUrl;
+            dlLearnerBtn.style.display = 'inline-flex';
+          }
+          liveReadout.textContent = 'Analyse fertig · Automatisch an Lehrkraft gesendet';
           renderFeedback(res);
+          // Share compact audio + metrics live to parent Sitzung 5 -> Teacher screen
+          if (recordedChunks.length > 0 && window.parent && window.parent !== window) {
+            const shareBlob = new Blob(recordedChunks, { type: recordedChunks[0].type || 'audio/webm' });
+            if (shareBlob.size <= 450000) {
+              const reader = new FileReader();
+              reader.onloadend = () => {
+                window.parent.postMessage({
+                  type: 'sm_audio_share',
+                  sentence: plainText(currentItem().raw),
+                  endVal: mEndVal ? mEndVal.textContent : '',
+                  rangeVal: mRangeVal ? mRangeVal.textContent : '',
+                  rhythmVal: mRhythmVal ? mRhythmVal.textContent : '',
+                  dataUrl: reader.result
+                }, '*');
+              };
+              reader.readAsDataURL(shareBlob);
+            }
+          }
         } else if (mode === 'model') {
           const prev = teacherModels.get(currentKey());
           if (prev && prev.url) URL.revokeObjectURL(prev.url);
