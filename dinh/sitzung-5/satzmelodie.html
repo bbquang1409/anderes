@@ -1327,12 +1327,20 @@
         loadAudioInput.value = '';
       });
 
+      let activeModelAudio = null;
       function playModelAudio() {
+        if (activeModelAudio) { activeModelAudio.pause(); activeModelAudio = null; }
         const custom = teacherModels.get(currentKey());
         if (custom && custom.url) {
-          const audio = new Audio(custom.url);
-          audio.playbackRate = parseFloat(speedSelect.value);
-          audio.play();
+          activeModelAudio = new Audio(custom.url);
+          activeModelAudio.playbackRate = parseFloat(speedSelect.value);
+          activeModelAudio.play();
+          return;
+        }
+        if (currentIdx < 4 && (currentCat === 'melodie' || currentCat === 'rhythmus' || currentCat === 'reduktion')) {
+          activeModelAudio = new Audio('audio/sm/' + currentCat + '_' + currentIdx + '.mp3');
+          activeModelAudio.playbackRate = parseFloat(speedSelect.value);
+          activeModelAudio.play().catch(() => {});
           return;
         }
         if ('speechSynthesis' in window) {
