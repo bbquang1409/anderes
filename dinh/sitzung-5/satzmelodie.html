@@ -1338,20 +1338,12 @@
           return;
         }
         if (currentIdx < 4 && (currentCat === 'melodie' || currentCat === 'rhythmus' || currentCat === 'reduktion')) {
-          activeModelAudio = new Audio('audio/sm/' + currentCat + '_' + currentIdx + '.mp3');
+          activeModelAudio = new Audio('audio/sm/' + currentCat + '_' + currentIdx + '.mp3?v=dg2');
           activeModelAudio.playbackRate = parseFloat(speedSelect.value);
           activeModelAudio.play().catch(() => {});
           return;
         }
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(plainText(currentItem().raw));
-          u.lang = 'de-DE';
-          u.rate = parseFloat(speedSelect.value);
-          window.speechSynthesis.speak(u);
-        } else {
-          showNotice('Browser-Sprachausgabe nicht verfügbar. Nutzen Sie „Eigenes Vorbild aufnehmen“.', false);
-        }
+        showNotice('Für eigene Sätze bitte „Eigenes Vorbild aufnehmen“ nutzen oder eine MP3-Datei laden.', false);
       }
 
       function updateModelUI(fileName) {
