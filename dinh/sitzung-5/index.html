@@ -158,6 +158,17 @@ li { margin-bottom: 6px; }
 .warn { color: var(--red); font-weight: 700; }
 .ok { color: var(--green); font-weight: 700; }
 
+/* Embedded Satzmelodie Studio Frame */
+.studio-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 12px 15px; background: var(--az-1);
+  border-left: 3px solid var(--brand-deep); border-radius: 0 10px 10px 0; margin: 0 0 16px;
+}
+.studio-frame {
+  width: 100%; height: 720px; border: 1px solid var(--az-6);
+  border-radius: 12px; background: var(--az-2); margin: 0 0 18px; display: block;
+}
+
 .tint { background: var(--az-1); border-left: 3px solid var(--blk-color, var(--brand-deep)); padding: 12px 15px; border-radius: 0 9px 9px 0; margin: 10px 0 15px; }
 .tint-warn { background: var(--red-bg); border-left: 3px solid var(--red); padding: 12px 15px; border-radius: 0 9px 9px 0; margin: 10px 0 15px; }
 .tint-ok { background: var(--green-bg); border-left: 3px solid var(--green); padding: 12px 15px; border-radius: 0 9px 9px 0; margin: 10px 0 15px; }
@@ -324,6 +335,18 @@ table.clean tr:last-child td { border-bottom: 0; }
       </div>
       <div class="split">
         <div class="col-stu">
+          <div class="studio-bar">
+            <div>
+              <strong style="color:var(--brand-deep);">Satzmelodie &amp; Sprechrhythmus-Studio (Mikrofon-Training)</strong><br>
+              <span style="font-size:13.5px;color:var(--muted);">Üben Sie Satzakzent, Pausen und Melodie direkt mit Live-Kurve (↗ / → / ↘).</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button class="t-btn pri" id="btnToggleStudio" onclick="toggleStudio()">▶ Studio hier öffnen</button>
+              <a class="t-btn" href="satzmelodie.html" target="_blank" rel="noopener">Vollbild ↗</a>
+            </div>
+          </div>
+          <iframe id="studioFrame" class="studio-frame hidden" allow="microphone" title="Satzmelodie Studio"></iframe>
+
           <div class="tint-warn">
             <strong>Heute in Runde 1 VERBOTEN (keine Schablonen!):</strong><br>
             ✗ „Ich finde, dass …“ &nbsp;·&nbsp; ✗ „Deine Idee ist interessant.“ &nbsp;·&nbsp; ✗ „Ich bin der Meinung, dass …“
@@ -362,6 +385,7 @@ table.clean tr:last-child td { border-bottom: 0; }
             <p class="live-text" id="liveSpIdeas"><span class="live-empty">Chờ Định gõ vào 5 ô Ideen bên trái …</span></p>
           </div>
           <ol>
+            <li><strong>Satzmelodie-Studio (10' đầu giờ · ép bỏ giọng phẳng):</strong> Bấm <em>„▶ Studio hier öffnen“</em> (hoặc mở <em>Vollbild ↗</em>). Anh bấm <em>Eigenes Vorbild aufnehmen</em> đọc mẫu 1 câu (đã nạp sẵn câu Ausbildung &amp; câu không văn mẫu!) → Định bấm <em>Nachsprechen</em> đọc đè lên đường F0 của anh → kiểm tra 3 chỉ số (<strong>Endmelodie, Melodie-Dynamik &ge; 3 nửa cung, Rhythmus-Kontrast</strong>).</li>
             <li><strong>Khởi động 6 câu đời thường (10' · Cấm 3 câu văn mẫu!):</strong> Anh hỏi nhanh, hễ Định buột miệng <em>„Ich finde, dass…“</em> anh hô ngay <em>„Stopp! Ohne Schablone!“</em> để em nói lại tự nhiên hơn:
               <ul>
                 <li><em>Was nervt dich im Alltag am meisten?</em></li>
@@ -552,6 +576,21 @@ var SB_URL = "https://vaojcbqvxubeckaedbfn.supabase.co";
 var SB_KEY = "sb_publishable_2JeMwCrxuFXoDDeVqlnGDg_6eOw2Efk";
 var TEACHER_CODE = "telc2027";
 var ROOM_CHANNEL = "dinh-sitzung-5-live";
+
+// Toggle embedded Satzmelodie Studio (lazy-load so mic & canvas init cleanly)
+function toggleStudio() {
+  var fr = document.getElementById('studioFrame');
+  var btn = document.getElementById('btnToggleStudio');
+  if (!fr || !btn) return;
+  if (fr.classList.contains('hidden')) {
+    if (!fr.getAttribute('src')) fr.setAttribute('src', 'satzmelodie.html');
+    fr.classList.remove('hidden');
+    btn.textContent = '× Studio schließen';
+  } else {
+    fr.classList.add('hidden');
+    btn.textContent = '▶ Studio hier öffnen';
+  }
+}
 
 // 1. Track last focused input for universal Umlaut quick-insert bar
 var lastInput = null;

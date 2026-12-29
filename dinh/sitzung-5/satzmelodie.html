@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satzmelodie &amp; Sprechrhythmus — B1 Studio</title>
+  <style>
+    :root {
+      --az-1: #f9fbff;
+      --az-2: #edf3fc;
+      --az-3: #e5effb;
+      --az-4: #dce8f8;
+      --az-5: #cfe0f5;
+      --az-6: #dce6f4;
+      --az-7: #c5d7ee;
+      --az-8: #9ebce2;
+      --az-9: #3b6dbb;
+      --az-10: #294e91;
+      --az-11: #4a638a;
+      --az-12: #142b50;
+
+      --bg-canvas: var(--az-2);
+      --bg-topbar: var(--az-1);
+      --bg-surface: #ffffff;
+      --bg-surface-subtle: var(--az-3);
+      --bg-surface-hover: #f3f7fe;
+
+      --ink-primary: var(--az-12);
+      --ink-secondary: var(--az-11);
+      --ink-on-brand: #ffffff;
+      --ink-on-brand-muted: #dbeaff;
+
+      --border-subtle: var(--az-6);
+      --border-control: var(--az-7);
+      --border-strong: var(--az-8);
+
+      --brand-deep: #294e91;
+      --brand-mid: #3b6dbb;
+      --brand-soft: #5484c5;
+
+      --grad-hero: linear-gradient(120deg, #294e91 0%, #3b6dbb 64%, #5484c5 100%);
+      --grad-cta: linear-gradient(110deg, #2f5a9e 0%, #4b7cc0 100%);
+      --grad-cta-hover: linear-gradient(110deg, #264c89 0%, #3d6eb3 100%);
+
+      --status-good-bg: #e3f4ec;
+      --status-good-border: #b7e2ce;
+      --status-good-ink: #175e42;
+
+      --status-warn-bg: #fff2db;
+      --status-warn-border: #f0d096;
+      --status-warn-ink: #7d4d0b;
+
+      --status-bad-bg: #fce8ea;
+      --status-bad-border: #f2bfc5;
+      --status-bad-ink: #9e2b39;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      --radius-xs: 6px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      --shadow-sm: 0 1px 2px rgba(20, 43, 80, 0.04), 0 6px 18px -4px rgba(29, 76, 147, 0.08);
+      --focus-ring: 0 0 0 3px rgba(59, 109, 187, 0.38);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      background: var(--bg-canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    [data-mode="beamer"] {
+      font-size: 18px;
+    }
+    [data-mode="beamer"] .sentence-display {
+      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      line-height: 1.65;
+    }
+    [data-mode="beamer"] [data-teacher-only] {
+      display: none !important;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    :where(button, input, select):focus-visible {
+      outline: 2px solid var(--brand-mid);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-topbar);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--grad-hero);
+      color: var(--ink-on-brand);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 0;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 12px 96px;
+    }
+    @media (min-width: 640px) {
+      .container { padding: 20px 16px 48px; }
+    }
+
+    /* Category Tabs (Strict Azure) */
+    .tab-bar {
+      display: flex;
+      gap: 6px;
+      padding: 5px;
+      background: var(--az-3);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 14px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 150ms var(--ease-out), color 150ms var(--ease-out);
+    }
+    .tab-btn:hover { background: var(--az-4); color: var(--brand-deep); }
+    .tab-btn[aria-selected="true"] {
+      background: var(--brand-deep);
+      color: var(--ink-on-brand);
+    }
+
+    /* Single Outer Editorial Sheet (No frame-in-frame) */
+    .sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .sheet-band {
+      background: var(--grad-hero);
+      color: var(--ink-on-brand);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sheet-band-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill-on-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-on-brand {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-on-brand:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Sections inside sheet separated by hairline dividers */
+    .section {
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .section:last-child { border-bottom: none; }
+
+    /* Sentence Display (Natural Typographic Baseline) */
+    .sentence-display {
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      line-height: 1.7;
+      color: var(--ink-primary);
+      max-width: 64ch;
+      margin: 0;
+      font-weight: 500;
+    }
+    .stress-word {
+      font-weight: 800;
+      color: var(--brand-deep);
+      border-bottom: 3px solid var(--brand-mid);
+      padding-bottom: 1px;
+    }
+    .pause-mark {
+      display: inline-block;
+      color: var(--brand-soft);
+      font-weight: 700;
+      margin: 0 6px;
+    }
+    .melody-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78em;
+      font-weight: 800;
+      color: var(--brand-deep);
+      background: var(--az-3);
+      border-radius: var(--radius-xs);
+      padding: 0 6px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .hint-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .hint-row strong { color: var(--ink-primary); }
+
+    /* Pitch & Rhythm Canvas Zone */
+    .viz-zone {
+      background: var(--az-1);
+    }
+    .viz-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-line {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .canvas-wrap {
+      width: 100%;
+      position: relative;
+    }
+    canvas#prosody-canvas {
+      width: 100%;
+      height: 190px;
+      display: block;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+    }
+    .meter-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+    .meter-track {
+      flex: 1;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--az-3);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand-mid);
+      transition: width 60ms linear;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-control);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      transition: background 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-surface-hover); border-color: var(--border-strong); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--grad-cta);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--grad-cta-hover); }
+    .btn-recording {
+      background: var(--status-bad-ink);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Feedback Metrics (Hairline 3-col strip, no nested boxes) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 700px) {
+      .metrics-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    }
+    .metric-col {
+      padding-top: 2px;
+    }
+    .metric-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+    .metric-note {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin: 0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge-good { background: var(--status-good-bg); color: var(--status-good-ink); }
+    .badge-warn { background: var(--status-warn-bg); color: var(--status-warn-ink); }
+    .badge-info { background: var(--az-3); color: var(--brand-deep); }
+
+    /* Error / Notice Banner */
+    .notice {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .notice.show { display: block; }
+    .notice-warn { background: var(--status-warn-bg); color: var(--status-warn-ink); border: 1px solid var(--status-warn-border); }
+    .notice-err { background: var(--status-bad-bg); color: var(--status-bad-ink); border: 1px solid var(--status-bad-border); }
+
+    /* Custom Sentence Drawer (Progressive Disclosure) */
+    details.custom-panel summary {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brand-deep);
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    details.custom-panel summary::-webkit-details-marker { display: none; }
+    .custom-form {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .custom-form-row { display: flex; gap: 10px; align-items: center; }
+    }
+    .text-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-control);
+      font-size: 16px;
+      color: var(--ink-primary);
+      background: #ffffff;
+    }
+
+    /* Mobile Sticky Thumb-Zone Bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-topbar);
+      border-top: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 30;
+    }
+    .mobile-bar .btn { flex: 1; }
+    @media (min-width: 640px) {
+      .mobile-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">B1</div>
+        <div>
+          <h1 class="brand-title">Satzmelodie &amp; Sprechrhythmus</h1>
+          <p class="brand-sub">Live-Prosodie-Training · Natürlich sprechen statt Wort für Wort</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="speed-select" class="btn btn-sm" aria-label="Sprechgeschwindigkeit">
+          <option value="0.85">Tempo 0,85×</option>
+          <option value="1.0" selected>Tempo 1,0×</option>
+        </select>
+        <button type="button" id="beamer-btn" class="btn btn-sm" aria-pressed="false">
+          Tafel-Modus
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 3 PROSODY FOCUS TABS -->
+    <nav class="tab-bar" role="tablist" aria-label="Übungsbereiche">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" data-cat="melodie">
+        1. Satzmelodie (↗ / → / ↘)
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="rhythmus">
+        2. Satzakzent &amp; Rhythmus
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-cat="reduktion">
+        3. Alltag &amp; Bindung (B1)
+      </button>
+    </nav>
+
+    <!-- SINGLE OUTER SHEET -->
+    <section class="sheet" aria-live="polite">
+      <!-- Signature Azure Header Band -->
+      <div class="sheet-band">
+        <div class="sheet-band-meta">
+          <span id="cat-pill" class="pill-on-brand">Satzmelodie</span>
+          <span id="counter-pill" class="pill-on-brand tabular-nums">Satz 1 / 3</span>
+          <span id="target-pill" class="pill-on-brand">Ziel: Steigend (↗)</span>
+        </div>
+        <div class="nav-group">
+          <button type="button" id="prev-btn" class="btn-on-brand">← Zurück</button>
+          <button type="button" id="next-btn" class="btn-on-brand">Weiter →</button>
+        </div>
+      </div>
+
+      <!-- 1. SENTENCE PROMPT SECTION -->
+      <div class="section">
+        <p id="sentence-display" class="sentence-display"></p>
+        <div class="hint-row">
+          <div><strong>Fokus:</strong> <span id="focus-hint"></span></div>
+          <div><strong>Alltagstipp:</strong> <span id="alltag-hint"></span></div>
+        </div>
+      </div>
+
+      <!-- 2. LIVE PITCH & RHYTHM CANVAS -->
+      <div class="section viz-zone">
+        <div id="mic-notice" class="notice notice-warn"></div>
+
+        <div class="viz-header">
+          <div class="legend">
+            <span class="legend-item">
+              <span class="legend-line" style="background:#294e91;"></span>
+              <span id="model-legend">Vorbild-Melodie</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-line" style="background:#c84b31;"></span>
+              <span>Eigene Stimme (Live F0)</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-line" style="background:#9ebce2; height:8px;"></span>
+              <span>Betonungs-Energie</span>
+            </span>
+          </div>
+          <span id="live-readout" class="tabular-nums" style="font-size:12px; color:var(--ink-secondary); font-family:var(--font-mono);">
+            Bereit · Mikrofon inaktiv
+          </span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="prosody-canvas" width="900" height="190" aria-label="Darstellung von Satzmelodie und Lautstärke"></canvas>
+        </div>
+
+        <div class="meter-row">
+          <span>Stimm-Pegel</span>
+          <div class="meter-track"><div id="level-fill" class="meter-fill"></div></div>
+          <span id="pitch-hz" class="tabular-nums" style="min-width:68px; text-align:right; font-family:var(--font-mono);">-- Hz</span>
+        </div>
+
+        <!-- Primary Controls (Desktop + Tablet) -->
+        <div class="controls-row" style="margin-top:16px;">
+          <button type="button" id="play-model-btn" class="btn">
+            ▶ Vorbild anhören
+          </button>
+          <button type="button" id="rec-learner-btn" class="btn btn-primary">
+            ● Nachsprechen (Aufnehmen)
+          </button>
+          <button type="button" id="play-learner-btn" class="btn" disabled>
+            ▶ Eigene Aufnahme
+          </button>
+          <button type="button" id="reset-learner-btn" class="btn btn-sm" disabled>
+            Neu versuchen
+          </button>
+        </div>
+
+        <!-- Teacher Model Capture (Hidden in Tafel-Modus) -->
+        <div data-teacher-only style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border-subtle); display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <span style="font-size:12px; font-weight:700; color:var(--ink-secondary);">Lehrkraft-Werkzeug:</span>
+          <button type="button" id="rec-model-btn" class="btn btn-sm">
+            ● Eigenes Vorbild aufnehmen
+          </button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Audio-Datei laden (.mp3/.wav)
+            <input id="load-audio-input" type="file" accept="audio/*" style="display:none;" />
+          </label>
+          <button type="button" id="clear-model-btn" class="btn btn-sm" style="display:none;">
+            Standard-Kurve nutzen
+          </button>
+          <span id="model-status" style="font-size:12px; color:var(--ink-secondary);"></span>
+        </div>
+      </div>
+
+      <!-- 3. REAL-TIME PROSODY FEEDBACK -->
+      <div class="section">
+        <div class="metrics-grid">
+          <div class="metric-col">
+            <div class="metric-label">1. Endmelodie</div>
+            <div id="m-end-val" class="metric-value"><span class="badge badge-info">Noch nicht geprüft</span></div>
+            <p id="m-end-note" class="metric-note">Sprechen Sie den ganzen Satz flüssig ein, um die Endmelodie (↗ / ↘) zu prüfen.</p>
+          </div>
+          <div class="metric-col">
+            <div class="metric-label">2. Melodie-Dynamik</div>
+            <div id="m-range-val" class="metric-value tabular-nums"><span class="badge badge-info">-- Halbtöne</span></div>
+            <p id="m-range-note" class="metric-note">Natürliches Deutsch nutzt deutliche Höhen und Tiefen statt einer flachen Linie.</p>
+          </div>
+          <div class="metric-col">
+            <div class="metric-label">3. Rhythmus-Kontrast</div>
+            <div id="m-rhythm-val" class="metric-value tabular-nums"><span class="badge badge-info">--</span></div>
+            <p id="m-rhythm-note" class="metric-note">Betonte Schlüsselwörter kräftiger, kleine Funktionswörter leichter und schneller.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. CUSTOM SENTENCE INPUT FOR LIVE CLASSROOM -->
+      <div class="section" data-teacher-only>
+        <details class="custom-panel">
+          <summary>+ Eigenen Satz für den Unterricht hinzufügen</summary>
+          <div class="custom-form">
+            <div class="custom-form-row">
+              <input id="custom-text" class="text-input" type="text" placeholder="Beispiel: Ich *glaube*, | dass wir *morgen* Zeit *haben*." />
+              <select id="custom-ending" class="btn btn-sm" aria-label="Endmelodie wählen">
+                <option value="fall">Fallend (↘)</option>
+                <option value="rise">Steigend (↗)</option>
+              </select>
+              <button type="button" id="add-custom-btn" class="btn btn-primary btn-sm">Übernehmen</button>
+            </div>
+            <span style="font-size:12px; color:var(--ink-secondary);">
+              Tipp: Setzen Sie <code>*Wort*</code> für betonte Wörter und <code>|</code> für natürliche Sprechpausen.
+            </span>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- MOBILE STICKY THUMB-ZONE BAR -->
+  <div class="mobile-bar">
+    <button type="button" id="m-play-btn" class="btn">▶ Vorbild</button>
+    <button type="button" id="m-rec-btn" class="btn btn-primary">● Aufnehmen</button>
+  </div>
+
+  <script>
+    (function () {
+      // ==================== CURRICULUM DATA (B1 PROSODIE) ====================
+      const DATA = {
+        melodie: [
+          {
+            raw: 'Obwohl die *Frühschicht* sehr *früh* beginnt, | mag ich diese *Arbeit* wirklich *gern*.',
+            ending: 'fall',
+            endingLabel: 'Weiter (→) · Fallend (↘)',
+            focus: 'Am Komma nach „beginnt“ die Stimme oben halten (→), erst bei „gern“ ruhig absenken (↘).',
+            alltag: 'Nebensatz als einen Bogen sprechen – nicht nach jedem Wort absetzen.',
+            curve: [-0.15, 0.0, 0.15, 0.4, 0.25, 0.15, 0.45, 0.3, 0.2, 0.25, 0.2, 0.1, 0.05, 0.15, 0.25, 0.15, 0.45, 0.25, 0.1, -0.1, -0.35, -0.6, -0.78, -0.88]
+          },
+          {
+            raw: 'Hast du schon *gehört*, | dass der Kurs am *Montag* ausfällt?',
+            ending: 'rise',
+            endingLabel: 'Steigend (↗)',
+            focus: 'Kurze Pause nach dem Komma (→), am Ende klar nach oben (↗).',
+            alltag: '„Hast du“ weich verbinden → „Has-tu schon gehört…?“',
+            // Normalized target pitch contour (-1 to +1, 24 sample points)
+            curve: [-0.2, -0.1, 0.0, 0.15, 0.45, 0.25, 0.15, 0.2, 0.22, 0.1, 0.0, -0.05, 0.0, 0.1, 0.35, 0.2, 0.05, -0.05, 0.05, 0.2, 0.4, 0.65, 0.85, 0.95]
+          },
+          {
+            raw: 'Obwohl es gestern stark ge*regnet* hat, | sind wir trotzdem spa*zieren* gegangen.',
+            ending: 'fall',
+            endingLabel: 'Weiter (→) · Fallend (↘)',
+            focus: 'Am Komma NICHT abfallen (→ zeigt: Der Satz geht weiter), am Ende ruhig sinken (↘).',
+            alltag: 'Nebensatz als eine fließende Gruppe sprechen, ohne nach jedem Wort zu stoppen.',
+            curve: [-0.15, 0.0, 0.1, 0.2, 0.15, 0.45, 0.3, 0.15, 0.2, 0.25, 0.2, 0.1, 0.05, 0.15, 0.25, 0.15, 0.45, 0.3, 0.1, -0.1, -0.35, -0.6, -0.78, -0.88]
+          },
+          {
+            raw: 'Könnten Sie mir vielleicht kurz *sagen*, | wo hier der nächste *Ausgang* ist?',
+            ending: 'rise',
+            endingLabel: 'Höflich steigend (↗)',
+            focus: 'Höfliche Fragen klingen freundlicher, wenn die Stimme auf „Ausgang ist?“ weich steigt.',
+            alltag: '„vielleicht kurz“ leicht und schnell, Hauptakzent auf „sagen“ und „Ausgang“.',
+            curve: [0.0, 0.2, 0.1, 0.0, -0.05, -0.05, 0.05, 0.35, 0.25, 0.2, 0.15, 0.05, 0.0, 0.05, 0.15, 0.3, 0.5, 0.35, 0.2, 0.25, 0.45, 0.65, 0.8, 0.9]
+          }
+        ],
+        rhythmus: [
+          {
+            raw: 'Ehrlich ge*sagt*, | lernt man im Be*trieb* mit echten *Kunden* viel *schneller*.',
+            ending: 'fall',
+            endingLabel: 'Natürlich · Fallend (↘)',
+            focus: 'Klare Gipfel auf „gesagt – Betrieb – Kunden – schneller“. „lernt man im“ locker und leiser.',
+            alltag: 'Statt der Schablone „Ich finde, dass…“ direkt und lebendig mit „Ehrlich gesagt“ starten.',
+            curve: [-0.2, 0.1, 0.45, 0.25, 0.15, 0.15, -0.15, -0.2, -0.1, 0.45, 0.25, 0.05, -0.1, 0.1, 0.5, 0.3, 0.05, -0.05, 0.45, 0.2, -0.2, -0.55, -0.75, -0.88]
+          },
+          {
+            raw: 'Ich wollte eigentlich *morgen* fahren, | aber *heute* passt es mir doch viel *besser*.',
+            ending: 'fall',
+            endingLabel: 'Kontrast · Fallend (↘)',
+            focus: 'Nur 3 starke Gipfel: „morgen“ – „heute“ – „besser“. Alles dazwischen locker und leiser.',
+            alltag: '„Ich wollte eigentlich“ in einem Atemzug wie ein einziges Wort sprechen.',
+            curve: [-0.3, -0.25, -0.2, -0.15, -0.1, 0.55, 0.3, 0.1, 0.15, 0.2, -0.1, -0.15, 0.6, 0.35, 0.0, -0.1, -0.15, -0.1, 0.05, 0.55, 0.2, -0.25, -0.65, -0.85]
+          },
+          {
+            raw: 'Meiner *Meinung* nach | sollte man im *Alltag* viel mehr *Fahrrad* fahren.',
+            ending: 'fall',
+            endingLabel: 'Aussage · Fallend (↘)',
+            focus: 'Deutliche Stufen zwischen betonten Nomen und unbetonten Füllwörtern („sollte man im“).',
+            alltag: 'B1-Redemittel „Meiner Meinung nach“ flüssig als Einheit ohne Roboter-Takt.',
+            curve: [-0.2, 0.1, 0.5, 0.3, 0.15, 0.15, -0.15, -0.2, -0.15, -0.1, 0.45, 0.25, 0.05, 0.0, 0.15, 0.2, 0.55, 0.35, 0.1, -0.15, -0.4, -0.6, -0.75, -0.85]
+          },
+          {
+            raw: 'Wenn ich *ehrlich* bin, | habe ich das am *Anfang* überhaupt nicht ver*standen*.',
+            ending: 'fall',
+            endingLabel: 'Weiter (→) · Fallend (↘)',
+            focus: '„habe ich das am“ stark reduzieren, damit „Anfang“ und „verstanden“ strahlen.',
+            alltag: '„habe ich“ im gesprochenen Deutsch oft wie „hab ich“.',
+            curve: [-0.15, 0.0, 0.45, 0.3, 0.15, 0.2, 0.22, -0.15, -0.2, -0.2, -0.15, 0.45, 0.25, 0.05, 0.15, 0.2, 0.05, -0.05, 0.4, 0.25, -0.1, -0.4, -0.7, -0.85]
+          }
+        ],
+        reduktion: [
+          {
+            raw: '*Klingt* *super*, | aber am *Samstag* habe ich leider keine *Zeit*.',
+            ending: 'fall',
+            endingLabel: 'Reaktion · Fallend (↘)',
+            focus: '„Klingt super“ freundlich betonen, „habe ich leider keine“ weich zusammenbinden.',
+            alltag: 'Gesprochen: „Klingt super, aber am Samstag hab ich leider keine Zeit.“',
+            curve: [0.1, 0.45, 0.55, 0.3, 0.15, 0.18, -0.1, -0.05, 0.45, 0.3, 0.1, -0.05, -0.1, -0.1, 0.0, 0.1, 0.05, 0.0, 0.35, 0.15, -0.25, -0.55, -0.75, -0.88]
+          },
+          {
+            raw: 'Was *haben wir* denn *eigentlich* | für das Wochenende ge*plant*?',
+            ending: 'fall',
+            endingLabel: 'W-Frage · Fallend (↘)',
+            focus: 'W-Frage fällt am Ende ab (↘). Funktionswörter weich zusammenziehen.',
+            alltag: 'Gesprochen oft: „Was ham wa denn eig’ntlich fürs Wochenende geplant?“',
+            curve: [0.25, 0.45, 0.35, 0.2, 0.1, 0.05, 0.4, 0.25, 0.1, 0.05, 0.0, -0.05, 0.05, 0.2, 0.3, 0.15, 0.05, -0.05, 0.1, 0.35, 0.05, -0.35, -0.65, -0.85]
+          },
+          {
+            raw: 'Ich bin heute *ein bisschen* *müde*, | deshalb bleibe ich lieber zu *Hause*.',
+            ending: 'fall',
+            endingLabel: 'Weiter (→) · Fallend (↘)',
+            focus: '„ein bisschen“ und „bleibe ich“ nicht hart abtrennen, sondern weich binden.',
+            alltag: 'Gesprochen: „…n bisschen müde, deshalb bleib ich lieber zu Hause.“',
+            curve: [-0.2, -0.15, -0.05, 0.0, 0.1, 0.05, 0.45, 0.3, 0.18, 0.2, 0.1, 0.0, -0.1, -0.1, 0.0, 0.15, 0.05, -0.05, 0.4, 0.2, -0.1, -0.4, -0.7, -0.85]
+          },
+          {
+            raw: '*Kannst du* mir *mal* kurz *helfen*, | das Fenster aufzu*machen*?',
+            ending: 'rise',
+            endingLabel: 'Bitte · Steigend (↗)',
+            focus: 'Freundlicher Rhythmus statt harter Einzelwörter; am Ende einladend nach oben (↗).',
+            alltag: 'Gesprochen: „Kannste mir ma kurz helfen, das Fenster aufzumachen?“',
+            curve: [0.15, 0.35, 0.15, 0.05, 0.2, 0.1, 0.05, 0.45, 0.3, 0.2, 0.15, 0.0, 0.05, 0.2, 0.15, 0.05, 0.0, 0.1, 0.25, 0.4, 0.55, 0.72, 0.85, 0.92]
+          }
+        ]
+      };
+
+      let currentCat = 'melodie';
+      let currentIdx = 0;
+
+      // Audio & Recording State
+      let audioCtx = null;
+      let micStream = null;
+      let analyser = null;
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let rafId = null;
+      let activeMode = null; // 'learner' | 'model' | null
+
+      // Per-sentence custom teacher model (key = cat-idx)
+      const teacherModels = new Map(); // { url, curve, energy }
+      let learnerRecording = null;     // { url, curve, energy, semitonesRange, rmsContrast, endSlope }
+
+      // Capture buffers during live recording
+      let livePitches = []; // Hz or null
+      let liveRms = [];     // 0..1
+
+      // DOM Elements
+      const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+      const catPill = document.getElementById('cat-pill');
+      const counterPill = document.getElementById('counter-pill');
+      const targetPill = document.getElementById('target-pill');
+      const sentenceDisplay = document.getElementById('sentence-display');
+      const focusHint = document.getElementById('focus-hint');
+      const alltagHint = document.getElementById('alltag-hint');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const beamerBtn = document.getElementById('beamer-btn');
+      const speedSelect = document.getElementById('speed-select');
+
+      const canvas = document.getElementById('prosody-canvas');
+      const ctx = canvas.getContext('2d');
+      const levelFill = document.getElementById('level-fill');
+      const pitchHzEl = document.getElementById('pitch-hz');
+      const liveReadout = document.getElementById('live-readout');
+      const micNotice = document.getElementById('mic-notice');
+
+      const playModelBtn = document.getElementById('play-model-btn');
+      const recLearnerBtn = document.getElementById('rec-learner-btn');
+      const playLearnerBtn = document.getElementById('play-learner-btn');
+      const resetLearnerBtn = document.getElementById('reset-learner-btn');
+      const mPlayBtn = document.getElementById('m-play-btn');
+      const mRecBtn = document.getElementById('m-rec-btn');
+
+      const recModelBtn = document.getElementById('rec-model-btn');
+      const loadAudioInput = document.getElementById('load-audio-input');
+      const clearModelBtn = document.getElementById('clear-model-btn');
+      const modelStatus = document.getElementById('model-status');
+      const modelLegend = document.getElementById('model-legend');
+
+      const mEndVal = document.getElementById('m-end-val');
+      const mEndNote = document.getElementById('m-end-note');
+      const mRangeVal = document.getElementById('m-range-val');
+      const mRangeNote = document.getElementById('m-range-note');
+      const mRhythmVal = document.getElementById('m-rhythm-val');
+      const mRhythmNote = document.getElementById('m-rhythm-note');
+
+      const customText = document.getElementById('custom-text');
+      const customEnding = document.getElementById('custom-ending');
+      const addCustomBtn = document.getElementById('add-custom-btn');
+
+      // ==================== HELPERS ====================
+      function currentItem() { return DATA[currentCat][currentIdx]; }
+      function currentKey() { return currentCat + '-' + currentIdx; }
+
+      function plainText(raw) {
+        return raw.replace(/\*/g, '').replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function renderSentenceHTML(raw, ending) {
+        const escaped = raw
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/\*([^*]+)\*/g, '<span class="stress-word">$1</span>')
+          .replace(/\|/g, '<span class="pause-mark" title="Kurze Pause">|</span>');
+        const arrow = ending === 'rise' ? '↗' : '↘';
+        return escaped + ' <span class="melody-tag">' + arrow + '</span>';
+      }
+
+      function showNotice(msg, isError) {
+        micNotice.textContent = msg;
+        micNotice.className = 'notice show ' + (isError ? 'notice-err' : 'notice-warn');
+      }
+      function clearNotice() {
+        micNotice.className = 'notice';
+      }
+
+      // ==================== MCLEOD PITCH METHOD (MPM, pitchy-equivalent) ====================
+      function detectPitchMPM(buf, sampleRate) {
+        const size = buf.length;
+        // 1. Compute RMS energy
+        let sumSq = 0;
+        for (let i = 0; i < size; i++) sumSq += buf[i] * buf[i];
+        const rms = Math.sqrt(sumSq / size);
+        if (rms < 0.012) return { pitch: null, clarity: 0, rms };
+
+        // 2. Normalized Square Difference Function (NSDF) for human voice (75Hz - 420Hz)
+        const minLag = Math.floor(sampleRate / 420);
+        const maxLag = Math.min(Math.floor(sampleRate / 75), Math.floor(size / 2));
+        const nsdf = new Float32Array(maxLag + 1);
+
+        for (let tau = minLag; tau <= maxLag; tau++) {
+          let acf = 0;
+          let m = 0;
+          const limit = size - tau;
+          for (let i = 0; i < limit; i++) {
+            const x = buf[i];
+            const y = buf[i + tau];
+            acf += x * y;
+            m += x * x + y * y;
+          }
+          nsdf[tau] = m > 0 ? (2 * acf) / m : 0;
+        }
+
+        // 3. Peak picking (first key maximum above 0.85 * globalMax)
+        let globalMax = 0;
+        for (let tau = minLag; tau <= maxLag; tau++) {
+          if (nsdf[tau] > globalMax) globalMax = nsdf[tau];
+        }
+        if (globalMax < 0.55) return { pitch: null, clarity: globalMax, rms };
+
+        const threshold = globalMax * 0.86;
+        let bestLag = -1;
+        let bestVal = -1;
+        for (let tau = minLag + 1; tau < maxLag; tau++) {
+          if (nsdf[tau] > threshold && nsdf[tau] >= nsdf[tau - 1] && nsdf[tau] >= nsdf[tau + 1]) {
+            bestLag = tau;
+            bestVal = nsdf[tau];
+            break;
+          }
+        }
+        if (bestLag === -1) return { pitch: null, clarity: globalMax, rms };
+
+        // Parabolic interpolation for sub-sample accuracy
+        const y0 = nsdf[bestLag - 1];
+        const y1 = nsdf[bestLag];
+        const y2 = nsdf[bestLag + 1];
+        const denom = 2 * (y0 - 2 * y1 + y2);
+        const shift = denom !== 0 ? (y0 - y2) / denom : 0;
+        const refinedLag = bestLag + Math.max(-0.5, Math.min(0.5, shift));
+        return { pitch: sampleRate / refinedLag, clarity: bestVal, rms };
+      }
+
+      // Convert raw Hz array + RMS array into normalized speaker-independent contour
+      function analyzeContour(rawPitches, rawRms) {
+        // Trim leading and trailing silence using RMS
+        let start = 0;
+        while (start < rawRms.length && rawRms[start] < 0.015) start++;
+        let end = rawRms.length - 1;
+        while (end > start && rawRms[end] < 0.015) end--;
+
+        const pSlice = rawPitches.slice(start, end + 1);
+        const rSlice = rawRms.slice(start, end + 1);
+        const validHz = pSlice.filter((v) => v !== null && v >= 75 && v <= 420);
+
+        if (validHz.length < 6) {
+          return { ok: false };
+        }
+
+        // Convert valid Hz to semitones relative to median Hz (speaker-independent!)
+        const sorted = [...validHz].sort((a, b) => a - b);
+        const medianHz = sorted[Math.floor(sorted.length / 2)];
+        const stValues = pSlice.map((hz) => (hz ? 12 * Math.log2(hz / medianHz) : null));
+
+        // 10th to 90th percentile semitone range (robust against outliers)
+        const validSt = stValues.filter((v) => v !== null).sort((a, b) => a - b);
+        const p10 = validSt[Math.floor(validSt.length * 0.1)];
+        const p90 = validSt[Math.floor(validSt.length * 0.9)];
+        const semitonesRange = Math.max(0, p90 - p10);
+
+        // Downsample to 32 points for smooth plotting (-1..+1 mapped from -6..+6 semitones)
+        const N = 32;
+        const curve = [];
+        const energy = [];
+        const maxRms = Math.max(...rSlice, 0.05);
+        for (let i = 0; i < N; i++) {
+          const a = Math.floor((i * stValues.length) / N);
+          const b = Math.max(a + 1, Math.floor(((i + 1) * stValues.length) / N));
+          const segSt = stValues.slice(a, b).filter((v) => v !== null);
+          const segRms = rSlice.slice(a, b);
+          if (segSt.length > 0) {
+            const avg = segSt.reduce((s, x) => s + x, 0) / segSt.length;
+            curve.push(Math.max(-1, Math.min(1, avg / 5.5)));
+          } else {
+            curve.push(null);
+          }
+          const avgR = segRms.reduce((s, x) => s + x, 0) / Math.max(1, segRms.length);
+          energy.push(Math.min(1, avgR / maxRms));
+        }
+
+        // End slope: compare last 25% voiced frames vs middle 40%-75% voiced frames
+        const midEnd = Math.floor(validSt.length * 0.72);
+        const midStart = Math.floor(validSt.length * 0.35);
+        const midSeg = validSt.slice(midStart, Math.max(midStart + 1, midEnd));
+        const tailSeg = validSt.slice(midEnd);
+        const midAvg = midSeg.reduce((s, x) => s + x, 0) / midSeg.length;
+        const tailAvg = tailSeg.reduce((s, x) => s + x, 0) / tailSeg.length;
+        const endDeltaSt = tailAvg - midAvg;
+
+        // Rhythm contrast: coefficient of variation of voiced RMS
+        const activeRms = rSlice.filter((r) => r >= 0.018);
+        const meanR = activeRms.reduce((s, x) => s + x, 0) / Math.max(1, activeRms.length);
+        const variance = activeRms.reduce((s, x) => s + (x - meanR) * (x - meanR), 0) / Math.max(1, activeRms.length);
+        const rmsContrast = meanR > 0 ? Math.sqrt(variance) / meanR : 0;
+
+        return { ok: true, curve, energy, semitonesRange, endDeltaSt, rmsContrast };
+      }
+
+      // ==================== CANVAS RENDERING ====================
+      function drawCanvas() {
+        const w = canvas.width;
+        const h = canvas.height;
+        const padX = 28;
+        const padY = 22;
+        const plotW = w - padX * 2;
+        const plotH = h - padY * 2;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Horizontal guide lines (Hoch / Mitte / Tief)
+        ctx.strokeStyle = '#dce6f4';
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 4]);
+        [0.15, 0.5, 0.85].forEach((ratio) => {
+          const y = padY + plotH * ratio;
+          ctx.beginPath();
+          ctx.moveTo(padX, y);
+          ctx.lineTo(w - padX, y);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#5c7499';
+        ctx.font = '600 12px system-ui, sans-serif';
+        ctx.fillText('Hoch', 4, padY + plotH * 0.15 + 4);
+        ctx.fillText('Tief', 6, padY + plotH * 0.85 + 4);
+
+        // 1. Learner energy bars (if available)
+        if (learnerRecording && learnerRecording.energy) {
+          const bars = learnerRecording.energy;
+          const bw = plotW / bars.length;
+          ctx.fillStyle = 'rgba(158, 188, 226, 0.38)';
+          bars.forEach((val, idx) => {
+            const bh = val * (plotH * 0.42);
+            ctx.fillRect(padX + idx * bw + 2, h - padY - bh, Math.max(4, bw - 4), bh);
+          });
+        }
+
+        // 2. Reference curve (Teacher recording OR built-in model)
+        const customModel = teacherModels.get(currentKey());
+        const refCurve = customModel ? customModel.curve : currentItem().curve;
+        plotSmoothCurve(refCurve, '#294e91', 3.5, false);
+
+        // 3. Learner curve (either live while recording or finished)
+        if (activeMode === 'learner' && livePitches.length > 2) {
+          const preview = analyzeContour(livePitches, liveRms);
+          if (preview.ok) plotSmoothCurve(preview.curve, '#c84b31', 3, true);
+        } else if (activeMode === 'model' && livePitches.length > 2) {
+          const preview = analyzeContour(livePitches, liveRms);
+          if (preview.ok) plotSmoothCurve(preview.curve, '#3b6dbb', 3, true);
+        } else if (learnerRecording && learnerRecording.curve) {
+          plotSmoothCurve(learnerRecording.curve, '#c84b31', 3, false);
+        }
+
+        function plotSmoothCurve(arr, color, width, dashed) {
+          ctx.save();
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (dashed) ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          let started = false;
+          arr.forEach((val, i) => {
+            if (val === null || Number.isNaN(val)) {
+              started = false;
+              return;
+            }
+            const x = padX + (i / Math.max(1, arr.length - 1)) * plotW;
+            const y = padY + (0.5 - val * 0.42) * plotH;
+            if (!started) {
+              ctx.moveTo(x, y);
+              started = true;
+            } else {
+              ctx.lineTo(x, y);
+            }
+          });
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      // ==================== FEEDBACK EVALUATION ====================
+      function resetFeedbackUI() {
+        mEndVal.innerHTML = '<span class="badge badge-info">Noch nicht geprüft</span>';
+        mEndNote.textContent = 'Sprechen Sie den ganzen Satz flüssig ein, um die Endmelodie (↗ / ↘) zu prüfen.';
+        mRangeVal.innerHTML = '<span class="badge badge-info">-- Halbtöne</span>';
+        mRangeNote.textContent = 'Natürliches Deutsch nutzt deutliche Höhen und Tiefen statt einer flachen Linie.';
+        mRhythmVal.innerHTML = '<span class="badge badge-info">--</span>';
+        mRhythmNote.textContent = 'Betonte Schlüsselwörter kräftiger, kleine Funktionswörter leichter und schneller.';
+      }
+
+      function renderFeedback(res) {
+        const target = currentItem().ending; // 'rise' | 'fall'
+        // 1. Endmelodie
+        if (target === 'rise') {
+          if (res.endDeltaSt >= 1.2) {
+            mEndVal.innerHTML = '<span class="badge badge-good">Gut · Steigend (↗)</span>';
+            mEndNote.textContent = 'Die Stimme steigt am Satzende klar an (+' + res.endDeltaSt.toFixed(1) + ' Halbtöne).';
+          } else {
+            mEndVal.innerHTML = '<span class="badge badge-warn">Zu flach am Ende</span>';
+            mEndNote.textContent = 'Für diese Frage bitte die letzte Silbe noch deutlicher nach oben ziehen (↗).';
+          }
+        } else {
+          if (res.endDeltaSt <= -1.0) {
+            mEndVal.innerHTML = '<span class="badge badge-good">Gut · Fallend (↘)</span>';
+            mEndNote.textContent = 'Die Stimme fällt am Ende ruhig und bestimmt ab (' + res.endDeltaSt.toFixed(1) + ' Halbtöne).';
+          } else {
+            mEndVal.innerHTML = '<span class="badge badge-warn">Am Ende noch zu hoch</span>';
+            mEndNote.textContent = 'Lassen Sie die Stimme auf der letzten Silbe entspannt nach unten fallen (↘).';
+          }
+        }
+
+        // 2. Melodie-Dynamik (Semitones)
+        const st = res.semitonesRange;
+        if (st >= 4.2) {
+          mRangeVal.innerHTML = '<span class="badge badge-good">' + st.toFixed(1) + ' Halbtöne · Lebendig</span>';
+          mRangeNote.textContent = 'Schöne Stimmbewegung! Der Satz klingt deutlich natürlicher und flüssiger.';
+        } else if (st >= 2.8) {
+          mRangeVal.innerHTML = '<span class="badge badge-warn">' + st.toFixed(1) + ' Halbtöne · Mittel</span>';
+          mRangeNote.textContent = 'Schon erkennbar – betonen Sie die unterstrichenen Wörter noch etwas mutiger.';
+        } else {
+          mRangeVal.innerHTML = '<span class="badge badge-warn">' + st.toFixed(1) + ' Halbtöne · Sehr flach</span>';
+          mRangeNote.textContent = 'Die Melodie ist noch sehr gerade. Übertrieben betonen hilft beim Lockerwerden!';
+        }
+
+        // 3. Rhythmus-Kontrast
+        const rc = res.rmsContrast;
+        if (rc >= 0.45) {
+          mRhythmVal.innerHTML = '<span class="badge badge-good">Klarer Kontrast</span>';
+          mRhythmNote.textContent = 'Guter Wechsel zwischen starken Schlüsselwörtern und leichten Verbindungswörtern.';
+        } else {
+          mRhythmVal.innerHTML = '<span class="badge badge-warn">Sehr gleichmäßig</span>';
+          mRhythmNote.textContent = 'Die Wörter sind fast gleich laut. Machen Sie kleine Wörter leiser und schneller.';
+        }
+      }
+
+      // ==================== MICROPHONE & AUDIO ENGINE ====================
+      async function ensureMic() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showNotice('Mikrofon-Zugriff wird in dieser Ansicht blockiert. Bitte die Datei in Chrome/Edge (am besten über http://localhost) öffnen.', true);
+          return false;
+        }
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
+          if (!micStream) {
+            micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+            const src = audioCtx.createMediaStreamSource(micStream);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 2048;
+            src.connect(analyser);
+          }
+          clearNotice();
+          return true;
+        } catch (err) {
+          showNotice('Mikrofon konnte nicht gestartet werden (' + err.name + '). Bitte Mikrofon-Berechtigung im Browser erlauben.', true);
+          return false;
+        }
+      }
+
+      async function toggleRecording(mode) {
+        if (activeMode === mode) {
+          stopRecording();
+          return;
+        }
+        if (activeMode) stopRecording();
+
+        const ok = await ensureMic();
+        if (!ok) return;
+
+        activeMode = mode;
+        livePitches = [];
+        liveRms = [];
+        recordedChunks = [];
+
+        try {
+          mediaRecorder = new MediaRecorder(micStream);
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+          mediaRecorder.onstop = () => finalizeRecording(mode);
+          mediaRecorder.start();
+        } catch (e) {
+          mediaRecorder = null;
+        }
+
+        if (mode === 'learner') {
+          recLearnerBtn.classList.remove('btn-primary');
+          recLearnerBtn.classList.add('btn-recording');
+          recLearnerBtn.textContent = '■ Aufnahme stoppen';
+          mRecBtn.classList.remove('btn-primary');
+          mRecBtn.classList.add('btn-recording');
+          mRecBtn.textContent = '■ Stoppen';
+          liveReadout.textContent = 'Aufnahme läuft… Satz flüssig sprechen';
+        } else {
+          recModelBtn.classList.add('btn-recording');
+          recModelBtn.textContent = '■ Vorbild stoppen';
+          liveReadout.textContent = 'Lehrkraft-Vorbild wird aufgenommen…';
+        }
+
+        const timeBuf = new Float32Array(analyser.fftSize);
+        let frameCount = 0;
+
+        function tick() {
+          if (!activeMode) return;
+          analyser.getFloatTimeDomainData(timeBuf);
+          const { pitch, clarity, rms } = detectPitchMPM(timeBuf, audioCtx.sampleRate);
+          const pct = Math.min(100, Math.round(rms * 420));
+          levelFill.style.width = pct + '%';
+
+          if (pitch && clarity > 0.72) {
+            livePitches.push(pitch);
+            pitchHzEl.textContent = Math.round(pitch) + ' Hz';
+          } else {
+            livePitches.push(null);
+            pitchHzEl.textContent = '-- Hz';
+          }
+          liveRms.push(rms);
+
+          frameCount++;
+          if (frameCount % 4 === 0) drawCanvas();
+          rafId = requestAnimationFrame(tick);
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function stopRecording() {
+        const mode = activeMode;
+        activeMode = null;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        levelFill.style.width = '0%';
+        pitchHzEl.textContent = '-- Hz';
+
+        recLearnerBtn.classList.remove('btn-recording');
+        recLearnerBtn.classList.add('btn-primary');
+        recLearnerBtn.textContent = '● Nachsprechen (Aufnehmen)';
+        mRecBtn.classList.remove('btn-recording');
+        mRecBtn.classList.add('btn-primary');
+        mRecBtn.textContent = '● Aufnehmen';
+
+        recModelBtn.classList.remove('btn-recording');
+        recModelBtn.textContent = '● Eigenes Vorbild aufnehmen';
+
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        } else {
+          finalizeRecording(mode);
+        }
+      }
+
+      function finalizeRecording(mode) {
+        const res = analyzeContour(livePitches, liveRms);
+        const blobUrl = recordedChunks.length > 0 ? URL.createObjectURL(new Blob(recordedChunks, { type: 'audio/webm' })) : null;
+
+        if (!res.ok) {
+          liveReadout.textContent = 'Zu leise oder zu kurz – bitte noch einmal deutlich sprechen.';
+          drawCanvas();
+          return;
+        }
+
+        if (mode === 'learner') {
+          if (learnerRecording && learnerRecording.url) URL.revokeObjectURL(learnerRecording.url);
+          learnerRecording = { ...res, url: blobUrl };
+          playLearnerBtn.disabled = !blobUrl;
+          resetLearnerBtn.disabled = false;
+          liveReadout.textContent = 'Analyse fertig · Vergleichen Sie Kurve und Hörprobe';
+          renderFeedback(res);
+        } else if (mode === 'model') {
+          const prev = teacherModels.get(currentKey());
+          if (prev && prev.url) URL.revokeObjectURL(prev.url);
+          teacherModels.set(currentKey(), { url: blobUrl, curve: res.curve, energy: res.energy });
+          updateModelUI();
+          liveReadout.textContent = 'Eigenes Lehrkraft-Vorbild gespeichert';
+        }
+        drawCanvas();
+      }
+
+      // Decode uploaded MP3/WAV file to extract real F0 curve for reference!
+      loadAudioInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const arrBuf = await file.arrayBuffer();
+          const decoded = await audioCtx.decodeAudioData(arrBuf);
+          const ch = decoded.getChannelData(0);
+          const sr = decoded.sampleRate;
+          const win = 2048;
+          const hop = Math.floor(sr * 0.025); // 25ms steps
+          const pitches = [];
+          const rmsArr = [];
+          for (let off = 0; off + win < ch.length; off += hop) {
+            const slice = ch.subarray(off, off + win);
+            const { pitch, clarity, rms } = detectPitchMPM(slice, sr);
+            pitches.push(pitch && clarity > 0.7 ? pitch : null);
+            rmsArr.push(rms);
+          }
+          const res = analyzeContour(pitches, rmsArr);
+          const url = URL.createObjectURL(file);
+          const prev = teacherModels.get(currentKey());
+          if (prev && prev.url) URL.revokeObjectURL(prev.url);
+          teacherModels.set(currentKey(), {
+            url,
+            curve: res.ok ? res.curve : currentItem().curve,
+            energy: res.ok ? res.energy : null
+          });
+          updateModelUI(file.name);
+          drawCanvas();
+        } catch (err) {
+          showNotice('Audio-Datei konnte nicht dekodiert werden.', true);
+        }
+        loadAudioInput.value = '';
+      });
+
+      function playModelAudio() {
+        const custom = teacherModels.get(currentKey());
+        if (custom && custom.url) {
+          const audio = new Audio(custom.url);
+          audio.playbackRate = parseFloat(speedSelect.value);
+          audio.play();
+          return;
+        }
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(plainText(currentItem().raw));
+          u.lang = 'de-DE';
+          u.rate = parseFloat(speedSelect.value);
+          window.speechSynthesis.speak(u);
+        } else {
+          showNotice('Browser-Sprachausgabe nicht verfügbar. Nutzen Sie „Eigenes Vorbild aufnehmen“.', false);
+        }
+      }
+
+      function updateModelUI(fileName) {
+        const custom = teacherModels.get(currentKey());
+        if (custom) {
+          clearModelBtn.style.display = 'inline-flex';
+          modelLegend.textContent = 'Vorbild (Echte Aufnahme)';
+          modelStatus.textContent = fileName ? 'Geladen: ' + fileName : 'Lehrkraft-Aufnahme aktiv';
+        } else {
+          clearModelBtn.style.display = 'none';
+          modelLegend.textContent = 'Vorbild-Melodie';
+          modelStatus.textContent = '';
+        }
+      }
+
+      // ==================== SCREEN STATE & NAVIGATION ====================
+      function renderSentence() {
+        if (activeMode) stopRecording();
+        const list = DATA[currentCat];
+        const item = list[currentIdx];
+        const catNames = { melodie: 'Satzmelodie', rhythmus: 'Satzakzent & Rhythmus', reduktion: 'Alltag & Bindung' };
+
+        catPill.textContent = catNames[currentCat];
+        counterPill.textContent = 'Satz ' + (currentIdx + 1) + ' / ' + list.length;
+        targetPill.textContent = 'Ziel: ' + item.endingLabel;
+        sentenceDisplay.innerHTML = renderSentenceHTML(item.raw, item.ending);
+        focusHint.textContent = item.focus;
+        alltagHint.textContent = item.alltag;
+
+        learnerRecording = null;
+        playLearnerBtn.disabled = true;
+        resetLearnerBtn.disabled = true;
+        liveReadout.textContent = 'Bereit · Mikrofon inaktiv';
+        resetFeedbackUI();
+        updateModelUI();
+        drawCanvas();
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentCat = btn.dataset.cat;
+          currentIdx = 0;
+          tabBtns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          renderSentence();
+        });
+      });
+
+      prevBtn.addEventListener('click', () => {
+        const len = DATA[currentCat].length;
+        currentIdx = (currentIdx - 1 + len) % len;
+        renderSentence();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        const len = DATA[currentCat].length;
+        currentIdx = (currentIdx + 1) % len;
+        renderSentence();
+      });
+
+      beamerBtn.addEventListener('click', () => {
+        const on = document.documentElement.getAttribute('data-mode') === 'beamer';
+        if (on) {
+          document.documentElement.removeAttribute('data-mode');
+          beamerBtn.setAttribute('aria-pressed', 'false');
+          beamerBtn.textContent = 'Tafel-Modus';
+        } else {
+          document.documentElement.setAttribute('data-mode', 'beamer');
+          beamerBtn.setAttribute('aria-pressed', 'true');
+          beamerBtn.textContent = 'Tafel-Modus aktiv';
+        }
+      });
+
+      playModelBtn.addEventListener('click', playModelAudio);
+      mPlayBtn.addEventListener('click', playModelAudio);
+      recLearnerBtn.addEventListener('click', () => toggleRecording('learner'));
+      mRecBtn.addEventListener('click', () => toggleRecording('learner'));
+      recModelBtn.addEventListener('click', () => toggleRecording('model'));
+
+      playLearnerBtn.addEventListener('click', () => {
+        if (learnerRecording && learnerRecording.url) {
+          new Audio(learnerRecording.url).play();
+        }
+      });
+
+      resetLearnerBtn.addEventListener('click', () => {
+        learnerRecording = null;
+        playLearnerBtn.disabled = true;
+        resetLearnerBtn.disabled = true;
+        liveReadout.textContent = 'Bereit für den nächsten Versuch';
+        resetFeedbackUI();
+        drawCanvas();
+      });
+
+      clearModelBtn.addEventListener('click', () => {
+        const prev = teacherModels.get(currentKey());
+        if (prev && prev.url) URL.revokeObjectURL(prev.url);
+        teacherModels.delete(currentKey());
+        updateModelUI();
+        drawCanvas();
+      });
+
+      addCustomBtn.addEventListener('click', () => {
+        const val = customText.value.trim();
+        if (!val) return;
+        const end = customEnding.value;
+        const defaultCurve = end === 'rise'
+          ? [-0.15, 0.0, 0.25, 0.1, 0.0, 0.15, 0.35, 0.2, 0.05, 0.0, 0.1, 0.25, 0.15, 0.05, 0.1, 0.3, 0.5, 0.7, 0.85, 0.92]
+          : [-0.1, 0.1, 0.35, 0.2, 0.05, 0.15, 0.4, 0.25, 0.1, 0.0, 0.15, 0.3, 0.15, 0.0, -0.1, -0.25, -0.45, -0.65, -0.78, -0.88];
+        DATA[currentCat].push({
+          raw: val,
+          ending: end,
+          endingLabel: end === 'rise' ? 'Steigend (↗)' : 'Fallend (↘)',
+          focus: 'Eigener Übungssatz: Betonte Wörter hervorheben und als flüssige Gruppe sprechen.',
+          alltag: 'Am besten zuerst mit „Eigenes Vorbild aufnehmen“ die natürliche Kurve erfassen.',
+          curve: defaultCurve
+        });
+        currentIdx = DATA[currentCat].length - 1;
+        customText.value = '';
+        renderSentence();
+      });
+
+      renderSentence();
+    })();
+  </script>
+</body>
+</html>
