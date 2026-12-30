@@ -399,7 +399,8 @@ table.clean tr:last-child td { border-bottom: 0; }
           </div>
           <div class="live-box">
             <p class="live-box-head">● LIVE · Bản thu âm Định vừa đọc (Satzmelodie Studio)</p>
-            <p style="font-size:13.5px;margin:0 0 6px;" id="liveAudioMeta"><span class="live-empty">Khi Định bấm „Nachsprechen“ trong Studio, bản ghi âm sẽ tự bay về đây để anh bấm nghe ngay …</span></p>
+            <p style="font-size:13.5px;margin:0 0 6px;" id="liveAudioMeta"><span class="live-empty">Khi Định bấm „Nachsprechen“ trong Studio, bản ghi âm &amp; đường cong đỏ sẽ tự bay về đây …</span></p>
+            <canvas id="livePitchCanvas" width="460" height="115" style="display:none;width:100%;height:115px;background:#ffffff;border:1px solid var(--az-6);border-radius:8px;margin:0 0 8px;"></canvas>
             <audio id="liveAudioPlayer" controls style="width:100%;height:34px;display:none;"></audio>
             <a id="liveAudioDl" style="display:none;font-size:12.5px;font-weight:700;color:var(--brand-deep);margin-top:5px;" download="dinh-satzmelodie.webm">↓ Tải bản thu về máy</a>
           </div>
@@ -871,6 +872,37 @@ function broadcastState() {
   }, 220);
 }
 
+function drawLiveCurve(modelCurve, learnerCurve) {
+  var cv = document.getElementById('livePitchCanvas');
+  if (!cv || !cv.getContext) return;
+  cv.style.display = 'block';
+  var ctx = cv.getContext('2d');
+  var W = cv.width, H = cv.height, padX = 16, padY = 14;
+  ctx.clearRect(0, 0, W, H);
+  // Subtle midline
+  ctx.strokeStyle = '#e5effb'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(padX, H/2); ctx.lineTo(W - padX, H/2); ctx.stroke();
+  function plot(arr, color, width) {
+    if (!arr || !arr.length) return;
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    var started = false;
+    for (var i = 0; i < arr.length; i++) {
+      var v = arr[i];
+      if (v == null || isNaN(v)) { started = false; continue; }
+      var x = padX + (arr.length > 1 ? (i / (arr.length - 1)) * (W - 2 * padX) : 0);
+      var y = H - padY - ((Math.max(-1, Math.min(1, v)) + 1) / 2) * (H - 2 * padY);
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  plot(modelCurve, '#294e91', 2.5);
+  plot(learnerCurve, '#d6334a', 3);
+  if (!learnerCurve || !learnerCurve.length) {
+    ctx.fillStyle = '#4a638a'; ctx.font = '12px sans-serif';
+    ctx.fillText('Đường đỏ chưa đủ tín hiệu F0 (micro hơi nhỏ)', padX, H - 6);
+  }
+}
 function renderLiveAudio(p) {
   if (!p || !p.dataUrl) return;
   var meta = document.getElementById('liveAudioMeta');
@@ -879,6 +911,7 @@ function renderLiveAudio(p) {
   if (meta) {
     meta.innerHTML = '<strong>Câu vừa đọc:</strong> „' + (p.sentence || '') + '“<br><span style="color:var(--brand-deep);font-weight:700;">Endmelodie: ' + (p.endVal || '—') + ' · Dynamik: ' + (p.rangeVal || '—') + ' · Rhythmus: ' + (p.rhythmVal || '—') + '</span>';
   }
+  drawLiveCurve(p.modelCurve || [], p.learnerCurve || []);
   if (player) { player.src = p.dataUrl; player.style.display = 'block'; }
   if (dl) { dl.href = p.dataUrl; dl.style.display = 'inline-block'; }
 }

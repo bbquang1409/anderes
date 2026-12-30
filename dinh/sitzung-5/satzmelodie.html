@@ -1302,6 +1302,8 @@
                   endVal: res.ok && mEndVal ? mEndVal.textContent : 'Leise',
                   rangeVal: res.ok && mRangeVal ? mRangeVal.textContent : '—',
                   rhythmVal: res.ok && mRhythmVal ? mRhythmVal.textContent : '—',
+                  modelCurve: (teacherModels.get(currentKey()) && teacherModels.get(currentKey()).curve) || currentItem().curve || [],
+                  learnerCurve: res.ok ? res.curve : [],
                   dataUrl: reader.result
                 }, '*');
               };
