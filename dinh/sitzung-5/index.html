@@ -167,8 +167,9 @@ li { margin-bottom: 6px; }
   border-left: 3px solid var(--brand-deep); border-radius: 0 10px 10px 0; margin: 0 0 16px;
 }
 .studio-frame {
-  width: 100%; height: 720px; border: 1px solid var(--az-6);
+  width: 100%; height: 1020px; border: 1px solid var(--az-6);
   border-radius: 12px; background: var(--az-2); margin: 0 0 18px; display: block;
+  overflow: hidden;
 }
 
 .tint { background: var(--az-1); border-left: 3px solid var(--blk-color, var(--brand-deep)); padding: 12px 15px; border-radius: 0 9px 9px 0; margin: 10px 0 15px; }
@@ -357,7 +358,7 @@ table.clean tr:last-child td { border-bottom: 0; }
               <button class="t-btn pri" id="btnToggleStudio" onclick="toggleStudio()">▶ Studio hier öffnen</button>
             </div>
           </div>
-          <iframe id="studioFrame" class="studio-frame hidden" allow="microphone" title="Satzmelodie Studio"></iframe>
+          <iframe id="studioFrame" class="studio-frame hidden" scrolling="no" allow="microphone" title="Satzmelodie Studio"></iframe>
 
           <div class="tint-warn">
             <strong>Heute in Runde 1 VERBOTEN (keine Schablonen!):</strong><br>
@@ -870,7 +871,13 @@ function renderLiveAudio(p) {
   if (dl) { dl.href = p.dataUrl; dl.style.display = 'inline-block'; }
 }
 window.addEventListener('message', function(e) {
-  if (!e || !e.data || e.data.type !== 'sm_audio_share') return;
+  if (!e || !e.data) return;
+  if (e.data.type === 'sm_height' && e.data.height) {
+    var fr = document.getElementById('studioFrame');
+    if (fr) fr.style.height = Math.max(600, Number(e.data.height)) + 'px';
+    return;
+  }
+  if (e.data.type !== 'sm_audio_share') return;
   renderLiveAudio(e.data);
   if (liveChan) {
     liveChan.send({ type: 'broadcast', event: 'stu_audio', payload: e.data });

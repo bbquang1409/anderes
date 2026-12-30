@@ -1493,6 +1493,21 @@
       });
 
       renderSentence();
+
+      // Auto-report full content height to parent iframe (eliminates inner scrollbar)
+      function reportHeight() {
+        if (window.parent && window.parent !== window) {
+          const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+          window.parent.postMessage({ type: 'sm_height', height: h + 16 }, '*');
+        }
+      }
+      window.addEventListener('load', reportHeight);
+      window.addEventListener('resize', reportHeight);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(reportHeight).observe(document.body);
+      }
+      setTimeout(reportHeight, 120);
+      setTimeout(reportHeight, 500);
     })();
   </script>
 </body>
