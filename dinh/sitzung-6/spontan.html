@@ -113,7 +113,12 @@ function broadcastState(){
 
 window.addEventListener('message', (ev) => {
   const d = ev.data;
-  if (!d || d.type !== 'spontan_sync_apply') return;
+  if (!d) return;
+  if (d.type === 'spontan_sync_request') {
+    broadcastState();
+    return;
+  }
+  if (d.type !== 'spontan_sync_apply') return;
   _suppressSync = true;
   try {
     if (d.category && d.category !== category) {
@@ -154,7 +159,7 @@ window.addEventListener('message', (ev) => {
 let category='all',deck=[],index=0,tick=null,deadline=0,finished=false,lastId=-1;
 const ROUND=10,THINK=10;
 function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function renderFilters(){ $('filters').replaceChildren(...CATEGORIES.map(cat=>{const b=document.createElement('button');b.className='filter';b.textContent=cat.label;b.setAttribute('aria-pressed',String(cat.id===category));b.onclick=()=>{if(cat.id!==category){category=cat.id;renderFilters();startRound(); window.addEventListener('load', () => setTimeout(notifyHeight, 60)); window.addEventListener('resize', () => setTimeout(notifyHeight, 60));}};return b;})); }
+function renderFilters(){ $('filters').replaceChildren(...CATEGORIES.map(cat=>{const b=document.createElement('button');b.className='filter';b.textContent=cat.label;b.setAttribute('aria-pressed',String(cat.id===category));b.onclick=()=>{if(cat.id!==category){category=cat.id;renderFilters();startRound(); if(IS_EMBED){ window.parent.postMessage({ type: 'spontan_ready' }, '*'); } window.addEventListener('load', () => setTimeout(notifyHeight, 60)); window.addEventListener('resize', () => setTimeout(notifyHeight, 60));}};return b;})); }
 function startRound(){
   clearInterval(tick);let pool=TASKS.filter(t=>category==='all'||t.c===category);deck=shuffled(pool);
   // Avoid repeating the previous image if another one is available.

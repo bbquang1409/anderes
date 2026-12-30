@@ -289,22 +289,54 @@ function getDoneMap(){
 function markDone(id){
   const m = getDoneMap(); m[id] = new Date().toISOString();
   localStorage.setItem('st_done_v1', JSON.stringify(m));
+  const tm = getTimerState(id);
+  if (tm) {
+    tm.finished = true;
+    localStorage.setItem('st_timer_' + id, JSON.stringify(tm));
+  }
+}
+function getTimerState(id){
+  try {
+    const raw = localStorage.getItem('st_timer_' + id);
+    return raw ? JSON.parse(raw) : null;
+  } catch { return null; }
+}
+function ensureTimerState(id){
+  let tm = getTimerState(id);
+  if (!tm || !tm.endAt) {
+    const now = Date.now();
+    tm = { startedAt: now, endAt: now + EXAM_SECONDS * 1000, finished: false };
+    localStorage.setItem('st_timer_' + id, JSON.stringify(tm));
+  }
+  return tm;
 }
 
 function renderTopics(){
   const done = getDoneMap();
-  $('topicGrid').innerHTML = TOPICS.map(t => `
+  $('topicGrid').innerHTML = TOPICS.map(t => {
+    const tm = getTimerState(t.id);
+    let badge = '';
+    if (!done[t.id] && tm && !tm.finished) {
+      const rem = Math.max(0, Math.ceil((tm.endAt - Date.now()) / 1000));
+      badge = `<span style="margin-top:4px;font-size:12px;font-weight:800;color:var(--warn)">⏱ Entwurf aktiv · Restzeit ${fmtTime(rem)}</span>`;
+    }
+    return `
     <button type="button" class="t-card ${selectedId===t.id?'active':''} ${done[t.id]?'done':''}" data-id="${t.id}">
       <span class="t-tag">${t.tag}</span>
       <span class="t-name">${t.title}</span>
       <span class="t-sub">${t.sub}</span>
+      ${badge}
     </button>
-  `).join('');
+  `;
+  }).join('');
   document.querySelectorAll('.t-card').forEach(btn => {
     btn.addEventListener('click', () => {
       selectedId = btn.dataset.id;
       const t = TOPICS.find(x => x.id === selectedId);
+      const tm = getTimerState(selectedId);
+      const isResume = tm && !tm.finished;
       $('selectedLabel').textContent = t.title + ' — ' + t.sub;
+      $('startBtn').textContent = isResume ? 'Entwurf weiterbearbeiten (Restzeit läuft) →' : 'Aufgabe öffnen & Timer starten (30:00) →';
       $('startBtn').disabled = false;
       renderTopics();
     });
@@ -330,9 +362,10 @@ function updateTimerUI(){
 
 function openTopic(topic){
   activeTopic = topic;
-  submitted = false;
-  remaining = EXAM_SECONDS;
-  startedAt = Date.now();
+  const tm = ensureTimerState(topic.id);
+  submitted = !!tm.finished;
+  startedAt = tm.startedAt;
+  remaining = Math.max(0, Math.ceil((tm.endAt - Date.now()) / 1000));
   $('lobbyView').classList.add('hidden');
   $('examView').classList.remove('hidden');
   $('resultBox').classList.add('hidden');
@@ -347,13 +380,21 @@ function openTopic(topic){
   `).join('');
   const saved = localStorage.getItem('st_draft_' + topic.id) || '';
   $('editor').value = saved;
-  $('editor').disabled = false;
-  $('submitBtn').disabled = false;
+  $('editor').disabled = submitted;
+  $('submitBtn').disabled = submitted;
   $('wordCount').textContent = countWords(saved);
   updateTimerUI();
   clearInterval(timerHandle);
+  if (submitted) {
+    $('saveHint').textContent = 'Diese Aufgabe wurde bereits abgegeben.';
+    return;
+  }
+  if (remaining <= 0) {
+    finishExam(true);
+    return;
+  }
   timerHandle = setInterval(() => {
-    remaining--;
+    remaining = Math.max(0, Math.ceil((tm.endAt - Date.now()) / 1000));
     updateTimerUI();
     if (remaining <= 0) {
       clearInterval(timerHandle);
@@ -499,7 +540,7 @@ $('startBtn').addEventListener('click', () => {
 $('submitBtn').addEventListener('click', () => finishExam(false));
 $('backBtn').addEventListener('click', () => {
   if (!submitted && countWords($('editor').value) > 0) {
-    if (!confirm('Zurück zur Themenübersicht? Der Timer wird angehalten, dein Entwurf bleibt gespeichert.')) return;
+    if (!confirm('Zurück zur Themenübersicht? Hinweis: Die 30-Minuten-Uhr läuft im Hintergrund weiter und wird nicht zurückgesetzt.')) return;
   }
   clearInterval(timerHandle);
   $('examView').classList.add('hidden');
