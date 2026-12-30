@@ -77,7 +77,7 @@ const TASKS=[
 {c:"how",p:0,q:"Wie servierst du einem Gast einen Kaffee?",f:"Was machst du, bevor der Kaffee am Tisch steht?",h:"Zuerst nehme ich …\nDanach …\nZum Schluss …"},
 {c:"how",p:13,q:"Wie bereitest du dein Café auf einen neuen Tag vor?",f:"Was machst du vor der Öffnung?",h:"Bevor ich das Café öffne, …\nDanach …\nAußerdem …"},
 {c:"situations",p:13,q:"Ein Gast wartet schon seit 20 Minuten auf seinen Kaffee.",f:"Was machst du? Was sagst du zu ihm?",h:"Ich würde zuerst …\nEntschuldigung, …"},
-{c:"situations",p:3,q:"Dein Handy hat keinen Akku mehr.",f:"Was machst du jetzt?",h:"Ich würde …\nWenn ich kein … habe, …"},
+{c:"situations",p:15,q:"Der Akku von deinem Handy ist leer.",f:"Was machst du jetzt?",h:"Ich würde …\nWenn mein Handy leer ist, …"},
 {c:"situations",p:14,q:"Du hast deinen Hausschlüssel vergessen.",f:"Wie löst du das Problem?",h:"Zuerst versuche ich, …\nFalls das nicht klappt, …"},
 {c:"situations",p:2,q:"Du möchtest zur Arbeit fahren, aber es regnet stark.",f:"Was machst du und warum?",h:"Wenn es stark regnet, …\nIch würde …, weil …"},
 {c:"situations",p:9,q:"Ein Gast bekommt das falsche Getränk.",f:"Wie reagierst du?",h:"Es tut mir leid, dass …\nIch kann Ihnen … anbieten."},
@@ -86,7 +86,7 @@ const TASKS=[
 {c:"situations",p:10,q:"Ein Kunde kann nicht mit seinem Handy bezahlen.",f:"Welche andere Lösung kannst du ihm anbieten?",h:"Sie können stattdessen …\nWenn …, dann …"},
 {c:"links",p:0,q:"Ich bin heute Morgen sehr müde. Deshalb …",f:"Vervollständige den Satz und erkläre den Zusammenhang.",h:"Deshalb + Verb + Subjekt …\nWas folgt aus der Situation?"},
 {c:"links",p:13,q:"Mein Café ist gemütlich. Außerdem …",f:"Ergänze einen weiteren Vorteil.",h:"Außerdem + Verb + Subjekt …\nWelcher zusätzliche Vorteil fällt dir ein?"},
-{c:"links",p:3,q:"Mein Handy hat keinen Akku. Deshalb …",f:"Was ist die Folge?",h:"Deshalb + Verb + Subjekt …"},
+{c:"links",p:15,q:"Mein Handy-Akku ist leer. Deshalb …",f:"Was ist die Folge?",h:"Deshalb + Verb + Subjekt …"},
 {c:"links",p:7,q:"Ich fahre gern mit dem Motorrad. Außerdem …",f:"Ergänze einen weiteren passenden Gedanken.",h:"Außerdem + Verb + Subjekt …\nErgänze eine Information."},
 {c:"links",p:13,q:"Heute kommen sehr viele Kunden. Deshalb …",f:"Erkläre, was du nun tun musst.",h:"Deshalb + Verb + Subjekt …\nWas ändert sich wegen der vielen Kunden?"},
 {c:"links",p:6,q:"Morgen muss ich früh aufstehen. Deshalb …",f:"Was machst du heute Abend?",h:"Deshalb + Verb + Subjekt …"},
@@ -182,7 +182,7 @@ function startRound(){
 function timerUpdate(){const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));$('timerText').textContent=remaining?`Denkzeit · ${remaining} s`:'Jetzt sprechen';$('timer').classList.toggle('ready',remaining===0);if(!remaining){clearInterval(tick);tick=null;}}
 function renderCard(){
   const t=deck[index];lastId=t.id;const col=t.p%4,row=Math.floor(t.p/4);
-  $('photo').style.backgroundPosition=`${col*100/3}% ${row*100/3}%`;$('photo').setAttribute('aria-label',PHOTOS[t.p]);
+  if(t.p===15){$('photo').style.backgroundImage="url('akku.jpg?v=1')";$('photo').style.backgroundSize='cover';$('photo').style.backgroundPosition='center';}else{$('photo').style.backgroundImage='var(--photo-sheet)';$('photo').style.backgroundSize='400% 400%';$('photo').style.backgroundPosition=`${col*100/3}% ${row*100/3}%`;}$('photo').setAttribute('aria-label',PHOTOS[t.p]);
   $('type').textContent=CATEGORIES.find(c=>c.id===t.c).title;$('question').textContent=t.q;$('follow').textContent=t.f;$('hint').textContent=t.h;$('hint').hidden=true;$('hintButton').setAttribute('aria-expanded','false');$('hintButton').firstElementChild.textContent='＋';
   $('progressText').textContent=`${index+1} von ${deck.length}`;$('fill').style.width=`${(index+1)/deck.length*100}%`;document.querySelector('.progress-track').setAttribute('aria-valuemax',deck.length);document.querySelector('.progress-track').setAttribute('aria-valuenow',index+1);
   $('nextLabel').textContent=index===deck.length-1?'Runde abschließen':'Nächste Frage';
