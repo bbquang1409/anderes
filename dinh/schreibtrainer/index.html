@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>telc Deutsch B1 · Schreibtrainer (30 Min.)</title>
+<style>
+  :root{
+    --blue-deep:#294e91; --blue:#3b6dbb; --blue-soft:#5484c5;
+    --bg:#edf3fc; --sheet:#ffffff; --ink:#172b4d; --muted:#5a6c85;
+    --line:#d8e3f2; --soft:#f4f8ff; --ok:#18794e; --ok-bg:#eaf7f0;
+    --warn:#b45309; --warn-bg:#fef3c7; --err:#b42318; --err-bg:#fef2f2;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.55;font-size:16px}
+  .wrap{max-width:960px;margin:24px auto 56px;padding:0 16px}
+  .sheet{background:var(--sheet);border-radius:20px;box-shadow:0 14px 40px -22px rgba(25,55,109,.28);overflow:hidden;border:1px solid var(--line)}
+  .hero{background:linear-gradient(125deg,var(--blue-deep),var(--blue) 60%,var(--blue-soft));color:#fff;padding:26px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .hero h1{margin:0 0 4px;font-size:24px;font-weight:800;letter-spacing:-.01em}
+  .hero p{margin:0;font-size:14px;opacity:.92}
+  .hero-badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+  .body{padding:28px 32px}
+  @media(max-width:680px){.hero,.body{padding:20px 18px}}
+
+  /* Name + Topic selector */
+  .top-row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .field{flex:1;min-width:220px}
+  .field label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--blue-deep);margin-bottom:6px}
+  .field input{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;font-size:15px;color:var(--ink);font-family:inherit}
+  .field input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,109,187,.14)}
+
+  .sec-title{margin:0 0 12px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--blue-deep)}
+  .topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:12px;margin-bottom:22px}
+  .t-card{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;gap:6px;position:relative}
+  .t-card:hover{border-color:var(--blue);background:var(--soft)}
+  .t-card.active{border-color:var(--blue-deep);background:#eef4ff;box-shadow:0 0 0 2px rgba(41,78,145,.15)}
+  .t-card.done::after{content:"✓ Abgegeben";position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;color:var(--ok);background:var(--ok-bg);padding:2px 8px;border-radius:999px}
+  .t-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+  .t-name{font-size:16px;font-weight:800;color:var(--ink)}
+  .t-sub{font-size:13px;color:var(--muted)}
+
+  .start-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+  .btn{border:none;border-radius:11px;padding:11px 20px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s;display:inline-flex;align-items:center;gap:8px}
+  .btn-primary{background:var(--blue-deep);color:#fff}
+  .btn-primary:hover{background:#1f3f7a}
+  .btn-ok{background:var(--ok);color:#fff}
+  .btn-ok:hover{background:#13603d}
+  .btn-ghost{background:#fff;color:var(--blue-deep);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--blue);background:var(--soft)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+
+  /* Active Exam Workspace */
+  .hidden{display:none!important}
+  .exam-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:#f7faff;border:1.5px solid var(--line);border-radius:14px;padding:12px 18px;margin-bottom:20px;position:sticky;top:10px;z-index:20}
+  .timer-pill{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;font-size:20px;font-weight:800;color:var(--blue-deep);background:#e8f0fe;padding:6px 14px;border-radius:10px}
+  .timer-pill.warn{background:var(--warn-bg);color:var(--warn)}
+  .timer-pill.over{background:var(--err-bg);color:var(--err)}
+  .wc-pill{font-size:14px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:10px}
+  .wc-pill strong{color:var(--blue-deep)}
+
+  .prompt-box{background:#f9fbff;border-left:4px solid var(--blue-deep);border-radius:0 12px 12px 0;padding:18px 22px;margin-bottom:18px}
+  .prompt-ctx{font-size:14px;font-weight:700;color:var(--blue-deep);margin:0 0 10px}
+  .prompt-letter{white-space:pre-line;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;margin-bottom:14px;color:var(--ink)}
+  .lp-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .lp-item{display:flex;align-items:flex-start;gap:10px;font-size:15px}
+  .lp-item input{margin-top:4px;width:18px;height:18px;accent-color:var(--blue-deep);cursor:pointer}
+  .lp-item label{cursor:pointer}
+  .lp-item input:checked + label{color:var(--ok);text-decoration:line-through}
+
+  .umlaut-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;padding:8px 12px;background:var(--soft);border:1px solid var(--line);border-radius:10px}
+  .umlaut-bar span{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
+  .um-btn{min-width:34px;height:34px;border:1px solid #c5d6ee;background:#fff;color:var(--blue-deep);font-weight:800;font-size:15px;border-radius:8px;cursor:pointer;font-family:inherit}
+  .um-btn:hover{background:var(--blue-deep);color:#fff;border-color:var(--blue-deep)}
+
+  textarea#editor{width:100%;min-height:310px;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;font-size:16px;line-height:1.65;color:var(--ink);font-family:inherit;resize:vertical}
+  textarea#editor:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,109,187,.14)}
+  textarea#editor:disabled{background:#f5f7fb;color:#334155}
+
+  .submit-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:16px}
+  .hint-small{font-size:13px;color:var(--muted)}
+
+  /* Result & Sofort-Check */
+  .result-box{margin-top:24px;border-top:2px solid var(--line);padding-top:22px}
+  .status-banner{padding:14px 18px;border-radius:12px;font-weight:700;font-size:15px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .status-ok{background:var(--ok-bg);color:var(--ok);border:1px solid #b7e4cc}
+  .status-warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f5d08a}
+  .check-list{margin:12px 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+  .check-item{padding:10px 14px;border-radius:10px;font-size:14.5px;border-left:4px solid var(--warn);background:#fffbeb;color:#78350f}
+  .check-item.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#14532d}
+  .copy-area{width:100%;min-height:120px;font-family:Consolas,monospace;font-size:13px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#f8fafc;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sheet">
+    <header class="hero">
+      <div>
+        <h1>telc Deutsch B1 · Schreibtrainer</h1>
+        <p>Tägliches Schreibtraining unter Prüfungsbedingungen · 30 Minuten pro Aufgabe</p>
+      </div>
+      <div class="hero-badge">Ziel: 120–150 Wörter · 4 Leitpunkte</div>
+    </header>
+
+    <div class="body">
+      <!-- Lobby / Topic Picker -->
+      <section id="lobbyView">
+        <div class="top-row">
+          <div class="field">
+            <label for="studentName">Name</label>
+            <input id="studentName" type="text" value="Nguyen Ngoc Dinh" placeholder="Vor- und Nachname">
+          </div>
+          <div style="font-size:13.5px;color:var(--muted);max-width:420px">
+            <strong>Ablauf:</strong> Thema wählen → <em>Aufgabe öffnen &amp; starten</em> → 30:00 Min. schreiben → <em>Abgeben</em>. Nach der Abgabe wird der Text gesperrt und automatisch zur Korrektur übermittelt.
+          </div>
+        </div>
+
+        <h2 class="sec-title">Aufgabe auswählen (6 Prüfungsthemen · B1)</h2>
+        <div class="topic-grid" id="topicGrid"></div>
+
+        <div class="start-bar">
+          <div>
+            <div style="font-size:13px;color:var(--muted)">Ausgewähltes Thema:</div>
+            <div id="selectedLabel" style="font-size:16px;font-weight:800;color:var(--blue-deep)">Bitte ein Thema wählen</div>
+          </div>
+          <button class="btn btn-primary" id="startBtn" disabled>Aufgabe öffnen &amp; Timer starten (30:00) →</button>
+        </div>
+      </section>
+
+      <!-- Active Writing View -->
+      <section id="examView" class="hidden">
+        <div class="exam-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span class="timer-pill" id="timerPill">⏱ 30:00</span>
+            <span class="wc-pill">Wörter: <strong id="wordCount">0</strong> / 120–150</span>
+            <span class="wc-pill" id="topicPill"></span>
+          </div>
+          <button class="btn btn-ghost" id="backBtn" style="padding:7px 13px;font-size:13.5px">← Themenübersicht</button>
+        </div>
+
+        <div class="prompt-box">
+          <p class="prompt-ctx" id="promptCtx"></p>
+          <div class="prompt-letter" id="promptLetter"></div>
+          <div style="font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--blue-deep);margin-bottom:8px">
+            Schreiben Sie zu allen vier Punkten (abhaken beim Schreiben):
+          </div>
+          <ul class="lp-list" id="lpList"></ul>
+        </div>
+
+        <div class="umlaut-bar" id="umlautBar">
+          <span>Umlaute einfügen:</span>
+          <button type="button" class="um-btn" data-ch="ä">ä</button>
+          <button type="button" class="um-btn" data-ch="ö">ö</button>
+          <button type="button" class="um-btn" data-ch="ü">ü</button>
+          <button type="button" class="um-btn" data-ch="ß">ß</button>
+          <button type="button" class="um-btn" data-ch="Ä">Ä</button>
+          <button type="button" class="um-btn" data-ch="Ö">Ö</button>
+          <button type="button" class="um-btn" data-ch="Ü">Ü</button>
+        </div>
+
+        <textarea id="editor" spellcheck="false" placeholder="Ort, Datum&#10;&#10;Anrede,&#10;&#10;schreiben Sie hier Ihre E-Mail …"></textarea>
+
+        <div class="submit-row">
+          <span class="hint-small" id="saveHint">Entwurf wird automatisch lokal gespeichert.</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-ok" id="submitBtn">✓ Fertig &amp; Abgeben</button>
+          </div>
+        </div>
+
+        <div id="resultBox" class="result-box hidden">
+          <div id="submitBanner" class="status-banner status-ok"></div>
+          <h3 class="sec-title">Sofort-Check vor der ausführlichen Korrektur</h3>
+          <ul class="check-list" id="checkList"></ul>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px">
+            <button class="btn btn-primary" id="copyBtn">📋 Bericht für Zalo kopieren</button>
+            <button class="btn btn-ghost" id="anotherBtn">Nächstes Thema wählen</button>
+            <span id="copyMsg" style="font-size:13.5px;font-weight:700;color:var(--ok)"></span>
+          </div>
+          <textarea id="reportOut" class="copy-area" readonly></textarea>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyqe0Zie9x328b-Tdm0PPPAHqdBhrA-NZJeJCmv7zBO2pO8w0etcqi6dOgcbVkcKXrQhQ/exec";
+const EXAM_SECONDS = 30 * 60;
+
+const TOPICS = [
+  {
+    id: "st-1",
+    tag: "Halbformell · Berufsschule",
+    title: "1. Krankmeldung & verpasster Unterricht",
+    sub: "E-Mail an Ihre Klassenlehrerin Frau König",
+    context: "Sie sind seit heute Morgen krank und können zwei Tage nicht in die Berufsschule kommen. Schreiben Sie eine E-Mail an Ihre Klassenlehrerin Frau König.",
+    letter: "Hinweis aus dem Sekretariat:\nBei Krankheit müssen sich Auszubildende möglichst früh per E-Mail bei der Klassenleitung melden und die ärztliche Bescheinigung nachreichen.",
+    leitpunkte: [
+      "erklären, warum Sie heute und morgen nicht zum Unterricht kommen können",
+      "mitteilen, wann Sie das ärztliche Attest abgeben",
+      "fragen, welche Themen und Arbeitsblätter Sie verpassen",
+      "vorschlagen, wie Sie den verpassten Stoff bis nächste Woche nachholen"
+    ]
+  },
+  {
+    id: "st-2",
+    tag: "Halbformell · Dienstleistung",
+    title: "2. Reklamation einer Online-Bestellung",
+    sub: "Beschwerde an den Kundenservice (defektes Gerät)",
+    context: "Sie haben vor einer Woche im Online-Shop „TechnikMarkt“ eine neue Kaffeemaschine bestellt. Das Gerät ist heute angekommen, aber der Wassertank hat einen Riss und die Maschine funktioniert nicht. Schreiben Sie an den Kundenservice.",
+    letter: "Kundenservice TechnikMarkt\nservice@technikmarkt-direkt.de\nBestellnummer: TM-48291",
+    leitpunkte: [
+      "erklären, was Sie bestellt haben und welches Problem es gibt",
+      "schreiben, was Sie bisher schon überprüft oder ausprobiert haben",
+      "deutlich sagen, welche Lösung Sie wünschen (Umtausch oder Geld zurück)",
+      "fragen, wie die Rücksendung abläuft und wer die Versandkosten trägt"
+    ]
+  },
+  {
+    id: "st-3",
+    tag: "Informell · Alltag / Freunde",
+    title: "3. Gemeinsamen Termin verschieben",
+    sub: "E-Mail an Ihren Freund Jonas (Umzugshilfe)",
+    context: "Ihr Freund Jonas hat Ihnen folgende E-Mail geschickt:",
+    letter: "Hallo,\n\nwie besprochen ziehen wir diesen Samstag ab 9:00 Uhr in unsere neue Wohnung um. Super, dass du beim Tragen der Möbel helfen kannst! Danach bestellen wir Pizza für alle Helfer.\n\nBis Samstag!\nJonas",
+    leitpunkte: [
+      "erklären, warum Sie am Samstagmorgen leider nicht pünktlich um 9 Uhr kommen können",
+      "vorschlagen, ab welcher Uhrzeit Sie helfen können (oder einen anderen Tag anbieten)",
+      "fragen, ob Sie noch etwas Bestimmtes mitbringen sollen (z. B. Werkzeug, Kartons)",
+      "schreiben, wie Sie zur neuen Wohnung kommen und nach der genauen Adresse fragen"
+    ]
+  },
+  {
+    id: "st-4",
+    tag: "Halbformell · Wohnen",
+    title: "4. Interesse an einem WG-Zimmer",
+    sub: "Nachricht an die WG-Bewohnerin Hannah",
+    context: "Sie ziehen für Ihre Ausbildung in eine neue Stadt und haben im Internet folgende Anzeige gefunden:",
+    letter: "WG-Zimmer ab 1. Februar frei!\nHelles 16-m²-Zimmer in 3er-WG nahe S-Bahn, Warmmiete 440 € inkl. WLAN. Wir (Hannah & Leon) suchen eine freundliche, ordentliche Person, die gern abends mal zusammen kocht.\nKontakt: hannah.wg@postbox.de",
+    leitpunkte: [
+      "sich kurz vorstellen (Alter, Ausbildung/Beruf, Alltag)",
+      "erklären, warum Sie das Zimmer interessant finden und was Ihnen beim Zusammenleben wichtig ist",
+      "fragen, ob das Zimmer möbliert ist und welche Kosten noch dazukommen",
+      "einen Termin für eine Besichtigung (vor Ort oder per Video) vorschlagen"
+    ]
+  },
+  {
+    id: "st-5",
+    tag: "Halbformell · Betrieb / Arbeit",
+    title: "5. Urlaubsantrag & Schichtplan",
+    sub: "E-Mail an Ihren Ausbilder Herrn Brandt",
+    context: "Ihre Familie aus Vietnam besucht Sie im nächsten Monat für zehn Tage in Deutschland. Sie möchten in dieser Zeit vier Tage Urlaub nehmen. Schreiben Sie an Ihren Ausbilder Herrn Brandt.",
+    letter: "Betriebsinfo:\nUrlaubswünsche sollten mindestens drei Wochen vorher per E-Mail mit einem kurzen Vorschlag zur Vertretung eingereicht werden.",
+    leitpunkte: [
+      "den Grund nennen, warum Sie im nächsten Monat vier Tage frei brauchen",
+      "den genauen Zeitraum angeben",
+      "erklären, wie Ihre Aufgaben im Team in dieser Zeit übernommen werden können",
+      "fragen, bis wann Sie eine Rückmeldung bekommen und ob Sie noch ein Formular ausfüllen müssen"
+    ]
+  },
+  {
+    id: "st-6",
+    tag: "Informell · Freizeit / Einladung",
+    title: "6. Einladung zur bestandenen Prüfung",
+    sub: "E-Mail an Ihre ehemalige Kollegin Lena",
+    context: "Sie haben Ihre Deutschprüfung B1 bestanden und möchten das am kommenden Samstag mit Freunden und Kollegen bei sich zu Hause feiern. Schreiben Sie eine Einladung an Lena.",
+    letter: "Hinweis: Lena wohnt in einem anderen Stadtteil, isst vegetarisch und kennt Ihre neue Adresse noch nicht.",
+    leitpunkte: [
+      "vom Prüfungserfolg erzählen und Lena herzlich zur Feier einladen",
+      "Wann, wo und wie die Feier abläuft (auch Wegbeschreibung kurz nennen)",
+      "schreiben, was es zu essen und zu trinken gibt (an Lenas Vorliebe denken)",
+      "fragen, ob sie Zeit hat und ob sie ihren Partner mitbringen möchte"
+    ]
+  }
+];
+
+const $ = (id) => document.getElementById(id);
+let selectedId = null;
+let activeTopic = null;
+let remaining = EXAM_SECONDS;
+let startedAt = null;
+let timerHandle = null;
+let submitted = false;
+
+function getDoneMap(){
+  try { return JSON.parse(localStorage.getItem('st_done_v1') || '{}'); } catch { return {}; }
+}
+function markDone(id){
+  const m = getDoneMap(); m[id] = new Date().toISOString();
+  localStorage.setItem('st_done_v1', JSON.stringify(m));
+}
+
+function renderTopics(){
+  const done = getDoneMap();
+  $('topicGrid').innerHTML = TOPICS.map(t => `
+    <button type="button" class="t-card ${selectedId===t.id?'active':''} ${done[t.id]?'done':''}" data-id="${t.id}">
+      <span class="t-tag">${t.tag}</span>
+      <span class="t-name">${t.title}</span>
+      <span class="t-sub">${t.sub}</span>
+    </button>
+  `).join('');
+  document.querySelectorAll('.t-card').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedId = btn.dataset.id;
+      const t = TOPICS.find(x => x.id === selectedId);
+      $('selectedLabel').textContent = t.title + ' — ' + t.sub;
+      $('startBtn').disabled = false;
+      renderTopics();
+    });
+  });
+}
+
+function countWords(txt){
+  const m = txt.trim().match(/\S+/g);
+  return m ? m.length : 0;
+}
+function fmtTime(sec){
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return String(m).padStart(2,'0') + ':' + String(r).padStart(2,'0');
+}
+function updateTimerUI(){
+  const pill = $('timerPill');
+  pill.textContent = '⏱ ' + fmtTime(remaining);
+  pill.classList.toggle('warn', remaining <= 300 && remaining > 0);
+  pill.classList.toggle('over', remaining <= 0);
+}
+
+function openTopic(topic){
+  activeTopic = topic;
+  submitted = false;
+  remaining = EXAM_SECONDS;
+  startedAt = Date.now();
+  $('lobbyView').classList.add('hidden');
+  $('examView').classList.remove('hidden');
+  $('resultBox').classList.add('hidden');
+  $('topicPill').textContent = topic.title;
+  $('promptCtx').textContent = topic.context;
+  $('promptLetter').textContent = topic.letter;
+  $('lpList').innerHTML = topic.leitpunkte.map((lp, i) => `
+    <li class="lp-item">
+      <input type="checkbox" id="lp_${i}">
+      <label for="lp_${i}">${lp}</label>
+    </li>
+  `).join('');
+  const saved = localStorage.getItem('st_draft_' + topic.id) || '';
+  $('editor').value = saved;
+  $('editor').disabled = false;
+  $('submitBtn').disabled = false;
+  $('wordCount').textContent = countWords(saved);
+  updateTimerUI();
+  clearInterval(timerHandle);
+  timerHandle = setInterval(() => {
+    remaining--;
+    updateTimerUI();
+    if (remaining <= 0) {
+      clearInterval(timerHandle);
+      if (!submitted) finishExam(true);
+    }
+  }, 1000);
+  $('editor').focus();
+}
+
+function runQuickCheck(text, words){
+  const checks = [];
+  if (words < 100) checks.push({ ok: false, msg: `Wortzahl (${words} Wörter) ist noch etwas kurz — Ziel sind 120–150 Wörter.` });
+  else if (words > 180) checks.push({ ok: false, msg: `Wortzahl (${words} Wörter) ist ziemlich lang — bei telc B1 lieber kompakt und fehlerarm bleiben (120–150 Wörter).` });
+  else checks.push({ ok: true, msg: `Wortzahl sehr gut: ${words} Wörter (Zielbereich 120–150).` });
+
+  if (/Mit\s+Freundlichen\s+Grüßen/i.test(text) && text.includes('Mit Freundlichen')) {
+    checks.push({ ok: false, msg: 'Rechtschreibung: „Mit freundlichen Grüßen“ — „freundlichen“ wird kleingeschrieben!' });
+  }
+  if (/\bWE\b/.test(text)) {
+    checks.push({ ok: false, msg: 'Keine Abkürzung „WE“ in einer E-Mail — bitte „Wochenende“ ausschreiben.' });
+  }
+  if (/um\s+(meinen|einen|den|ihren|seinen)\s+\w+\s+bitten/i.test(text)) {
+    checks.push({ ok: false, msg: 'Achtung Rektion: „jemanden um etwas bitten“ (Akkusativ direkt ohne „um“ vor der Person!).' });
+  }
+  if (/brauche\s+ich\s+\w+en\b/i.test(text) || /brauche\s+wissen/i.test(text)) {
+    checks.push({ ok: false, msg: 'Achtung: „brauchen + Infinitiv“ nur mit „nicht/nur + zu“ — sonst „müssen“ verwenden (z. B. „muss ich wissen“).' });
+  }
+  if (/wenn\s+es\s+ja\s+ist/i.test(text)) {
+    checks.push({ ok: false, msg: 'Unnatürlich: „Wenn es ja ist“ → besser: „Falls das der Fall ist“ oder „Wenn ja, …“.' });
+  }
+  if (/(möchte\s+ich\s+wissen|ich\s+weiß\s+nicht)[^.!?\n]*\?/i.test(text)) {
+    checks.push({ ok: false, msg: 'Zeichensetzung: Nach „Ich möchte wissen, …“ steht ein Punkt (.), kein Fragezeichen (?).' });
+  }
+  const indCount = (text.match(/\b(möchte ich (gern )?wissen|können Sie mir (bitte )?(sagen|mitteilen)|kannst du mir (bitte )?(sagen|mitteilen)|habe (ich )?noch eine Frage)\b/gi) || []).length;
+  if (indCount >= 3) {
+    checks.push({ ok: false, msg: `Abwechslung: Du hast ${indCount}× indirekte Frage-Einleitungen genutzt. Beim nächsten Mal gern mit direkter Frage oder Nebensatz (weil / obwohl / deshalb / damit) abwechseln.` });
+  }
+  if (checks.length === 1 && checks[0].ok) {
+    checks.push({ ok: true, msg: 'Keine der typischen Standardfallen entdeckt! Die ausführliche KI- & Lehrer-Korrektur folgt nach der Abgabe.' });
+  }
+  return checks;
+}
+
+async function finishExam(autoTimeout){
+  if (submitted) return;
+  const text = $('editor').value.trim();
+  if (!autoTimeout && countWords(text) < 15) {
+    if (!confirm('Ihr Text ist noch sehr kurz. Möchten Sie wirklich jetzt abgeben?')) return;
+  }
+  submitted = true;
+  clearInterval(timerHandle);
+  $('editor').disabled = true;
+  $('submitBtn').disabled = true;
+
+  const usedSec = Math.min(EXAM_SECONDS, Math.max(1, Math.round((Date.now() - startedAt) / 1000)));
+  const words = countWords(text);
+  const student = $('studentName').value.trim() || 'Unbekannt';
+  const lpDone = Array.from(document.querySelectorAll('#lpList input:checked')).length;
+  markDone(activeTopic.id);
+
+  const report = [
+    `=== TELC B1 SCHREIBTRAINER · ${activeTopic.title.toUpperCase()} ===`,
+    `Name: ${student}`,
+    `Datum: ${new Date().toLocaleString('de-DE')}`,
+    `Thema: ${activeTopic.title} (${activeTopic.tag})`,
+    `Bearbeitungszeit: ${fmtTime(usedSec)} / 30:00${autoTimeout ? ' (Zeit abgelaufen)' : ''}`,
+    `Wörter: ${words} | Abgehakte Leitpunkte: ${lpDone}/4`,
+    ``,
+    `--- TEXT ---`,
+    text || '(leer)'
+  ].join('\n');
+
+  $('reportOut').value = report;
+  const checks = runQuickCheck(text, words);
+  $('checkList').innerHTML = checks.map(c => `<li class="check-item ${c.ok?'ok':''}">${c.ok?'✓ ':'⚠ '}${c.msg}</li>`).join('');
+  $('resultBox').classList.remove('hidden');
+
+  const banner = $('submitBanner');
+  banner.className = 'status-banner status-warn';
+  banner.textContent = '⏳ Wird an die Lehrkraft (Google Sheet) gesendet …';
+
+  const payload = {
+    studentName: student,
+    testName: 'Schreibtrainer · ' + activeTopic.title,
+    autoTotal: `Brief (${words} W.)`,
+    lesen: '-',
+    sb: '-',
+    hoeren: '-',
+    timeText: fmtTime(usedSec) + ' / 30:00',
+    audioLog: `Leitpunkte: ${lpDone}/4`,
+    answersText: activeTopic.tag,
+    briefWords: words,
+    briefText: text
+  };
+
+  try {
+    const res = await fetch(SHEET_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    const j = await res.json();
+    if (j && j.ok) {
+      banner.className = 'status-banner status-ok';
+      banner.textContent = '✓ Erfolgreich abgegeben! Dein Brief wurde direkt an die Lehrkraft übermittelt.';
+    } else {
+      throw new Error('Antwort nicht ok');
+    }
+  } catch (e) {
+    banner.className = 'status-banner status-warn';
+    banner.textContent = '⚠ Automatische Übermittlung fehlgeschlagen — bitte unten auf „Bericht für Zalo kopieren“ klicken und senden.';
+  }
+  $('resultBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// Umlaut insertion at cursor
+document.querySelectorAll('.um-btn').forEach(btn => {
+  btn.addEventListener('mousedown', e => e.preventDefault());
+  btn.addEventListener('click', () => {
+    const ta = $('editor');
+    if (ta.disabled) return;
+    const ch = btn.dataset.ch;
+    const s = ta.selectionStart, e = ta.selectionEnd;
+    ta.value = ta.value.slice(0, s) + ch + ta.value.slice(e);
+    ta.selectionStart = ta.selectionEnd = s + ch.length;
+    ta.focus();
+    ta.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+});
+
+$('editor').addEventListener('input', () => {
+  if (!activeTopic) return;
+  const v = $('editor').value;
+  $('wordCount').textContent = countWords(v);
+  localStorage.setItem('st_draft_' + activeTopic.id, v);
+  $('saveHint').textContent = 'Entwurf lokal gespeichert (' + new Date().toLocaleTimeString('de-DE') + ').';
+});
+
+$('startBtn').addEventListener('click', () => {
+  const t = TOPICS.find(x => x.id === selectedId);
+  if (t) openTopic(t);
+});
+$('submitBtn').addEventListener('click', () => finishExam(false));
+$('backBtn').addEventListener('click', () => {
+  if (!submitted && countWords($('editor').value) > 0) {
+    if (!confirm('Zurück zur Themenübersicht? Der Timer wird angehalten, dein Entwurf bleibt gespeichert.')) return;
+  }
+  clearInterval(timerHandle);
+  $('examView').classList.add('hidden');
+  $('lobbyView').classList.remove('hidden');
+  renderTopics();
+});
+$('anotherBtn').addEventListener('click', () => {
+  $('examView').classList.add('hidden');
+  $('lobbyView').classList.remove('hidden');
+  renderTopics();
+});
+$('copyBtn').addEventListener('click', async () => {
+  const txt = $('reportOut').value;
+  try {
+    await navigator.clipboard.writeText(txt);
+  } catch {
+    $('reportOut').select();
+    document.execCommand('copy');
+  }
+  $('copyMsg').textContent = '✓ Kopiert!';
+  setTimeout(() => $('copyMsg').textContent = '', 2500);
+});
+
+renderTopics();
+</script>
+</body>
+</html>

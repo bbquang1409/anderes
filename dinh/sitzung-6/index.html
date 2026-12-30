@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sitzung 6 · Spontan sprechen &amp; Konnektoren (telc B1)</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{
+    --blue-deep:#294e91; --blue:#3b6dbb; --blue-soft:#5484c5;
+    --bg:#edf3fc; --sheet:#ffffff; --ink:#172b4d; --muted:#5a6c85;
+    --line:#d8e3f2; --soft:#f4f8ff;
+    --ok:#16794c; --ok-bg:#eaf7f0;
+    --warn:#b45309; --warn-bg:#fef3c7;
+    --err:#b42318; --err-bg:#fef2f2;
+    --teacher-bg:#f8fafd; --teacher-border:#c5d6ee;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6;font-size:16px}
+
+  /* Sticky Top Navigation */
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tab-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+  .tab-btn:hover{border-color:var(--blue);background:var(--soft)}
+  .tab-btn.active{background:var(--blue-deep);color:#fff;border-color:var(--blue-deep)}
+  .top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .live-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:#f1f5f9;color:var(--muted);border:1px solid var(--line)}
+  .live-pill.on{background:var(--ok-bg);color:var(--ok);border-color:#b7e4cc}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .btn-lk{border:1.5px solid var(--blue-deep);background:#fff;color:var(--blue-deep);padding:6px 13px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+  .btn-lk.active{background:var(--blue-deep);color:#fff}
+
+  /* Layout Container */
+  .wrap{max-width:1040px;margin:20px auto 80px;padding:0 16px;transition:max-width .2s}
+  body.teacher-mode .wrap{max-width:1440px}
+  .sheet{background:var(--sheet);border-radius:20px;box-shadow:0 14px 40px -22px rgba(25,55,109,.28);overflow:hidden;border:1px solid var(--line)}
+  .hero{background:linear-gradient(125deg,var(--blue-deep),var(--blue) 60%,var(--blue-soft));color:#fff;padding:24px 30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+  .hero h1{margin:0 0 4px;font-size:23px;font-weight:800}
+  .hero p{margin:0;font-size:14.5px;opacity:.92}
+  .hero-tag{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700}
+
+  .grid{display:grid;grid-template-columns:1fr}
+  body.teacher-mode .grid{grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr)}
+  @media(max-width:1020px){body.teacher-mode .grid{grid-template-columns:1fr}}
+
+  .student-col{padding:26px 30px}
+  @media(max-width:680px){.student-col,.hero{padding:18px 16px}}
+  .teacher-col{display:none;background:var(--teacher-bg);border-left:2px solid var(--teacher-border);padding:24px 24px}
+  body.teacher-mode .teacher-col{display:block}
+  @media(max-width:1020px){.teacher-col{border-left:none;border-top:2px solid var(--teacher-border)}}
+
+  .pane{display:none}
+  .pane.active{display:block}
+  .t-pane{display:none}
+  .t-pane.active{display:block}
+
+  /* Typography & Clean Editorial Blocks */
+  .sec-h{margin:0 0 6px;font-size:21px;font-weight:800;color:var(--blue-deep)}
+  .sec-sub{margin:0 0 18px;font-size:15px;color:var(--muted)}
+  .eyebrow{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);margin:22px 0 10px}
+  .callout{border-left:4px solid var(--blue-deep);background:var(--soft);padding:14px 18px;border-radius:0 12px 12px 0;margin:14px 0;font-size:15.5px}
+  .callout.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+  .callout.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+
+  /* Embedded Spontan iframe */
+  .spontan-frame{width:100%;border:0;display:block;min-height:640px;overflow:hidden;background:transparent}
+
+  /* Konnektoren Comparison Table */
+  .kon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 22px}
+  @media(max-width:740px){.kon-grid{grid-template-columns:1fr}}
+  .kon-card{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+  .kon-card.c1{border-top:4px solid var(--blue-deep)}
+  .kon-card.c2{border-top:4px solid var(--ok)}
+  .kon-card.c3{border-top:4px solid var(--warn)}
+  .kon-word{font-size:20px;font-weight:900;color:var(--ink);margin-bottom:4px}
+  .kon-arrow{font-size:13px;font-weight:800;color:var(--blue);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .kon-ex{font-size:15px;color:var(--ink);margin:0}
+
+  /* Interactive Drills */
+  .drill-item{padding:15px 0;border-bottom:1px solid var(--line)}
+  .drill-item:last-child{border-bottom:none}
+  .drill-q{font-size:16.5px;margin:0 0 10px;color:var(--ink)}
+  .choice-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .ch-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 16px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;transition:.14s}
+  .ch-btn:hover{border-color:var(--blue);background:var(--soft)}
+  .ch-btn.picked{background:var(--blue-deep);color:#fff;border-color:var(--blue-deep)}
+  .ch-btn.correct{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .ch-btn.wrong{background:var(--err);color:#fff;border-color:var(--err)}
+  .fb-inline{font-size:14px;font-weight:700;margin-left:6px}
+  .fb-inline.ok{color:var(--ok)}
+  .fb-inline.err{color:var(--err)}
+
+  .sent-row{margin:14px 0}
+  .sent-prompt{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .sent-input{width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;font-size:16px;color:var(--ink);font-family:inherit}
+  .sent-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,109,187,.14)}
+
+  /* Large Readable Error Review (Test 4 & 5) */
+  .err-list{display:grid;gap:14px;margin:14px 0 24px}
+  .err-row{border:1px solid var(--line);border-left:4px solid var(--blue-deep);border-radius:0 12px 12px 0;padding:15px 18px;background:#fff;font-size:16px}
+  .err-head{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);margin-bottom:6px}
+  .bad{color:var(--err);text-decoration:line-through;font-weight:700}
+  .good{color:var(--ok);font-weight:800}
+  .why{margin:6px 0 0;font-size:15px;color:var(--muted)}
+
+  /* Teacher Column Styles */
+  .t-badge{display:inline-block;background:var(--blue-deep);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .t-h{margin:0 0 10px;font-size:18px;font-weight:800;color:var(--blue-deep)}
+  .t-block{background:#fff;border:1px solid var(--teacher-border);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:14.5px}
+  .t-block h4{margin:0 0 8px;font-size:14px;font-weight:800;color:var(--blue-deep);text-transform:uppercase;letter-spacing:.04em}
+  .t-block ul,.t-block ol{margin:0;padding-left:18px}
+  .t-block li{margin-bottom:6px}
+  .t-key{font-family:Consolas,monospace;font-size:13.5px;background:var(--soft);padding:8px 10px;border-radius:8px;color:var(--ink)}
+
+  /* CTA Button */
+  .cta-btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue-deep);color:#fff;text-decoration:none;padding:13px 22px;border-radius:12px;font-size:16px;font-weight:800;transition:.15s}
+  .cta-btn:hover{background:#1f3f7a}
+
+  /* Universal Floating Umlaut Dock */
+  .um-dock{position:fixed;right:18px;bottom:16px;z-index:50;background:#fff;border:1.5px solid var(--blue);box-shadow:0 10px 28px -10px rgba(25,55,109,.35);border-radius:999px;padding:6px 10px;display:flex;align-items:center;gap:5px}
+  .um-dock span{font-size:12px;font-weight:800;color:var(--muted);padding:0 4px}
+  .um-k{min-width:32px;height:32px;border:1px solid #c5d6ee;background:var(--soft);color:var(--blue-deep);font-weight:800;font-size:15px;border-radius:8px;cursor:pointer;font-family:inherit}
+  .um-k:hover{background:var(--blue-deep);color:#fff;border-color:var(--blue-deep)}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="tabs" id="tabBar">
+    <button class="tab-btn active" data-tab="t1">1. Spontan sprechen (45')</button>
+    <button class="tab-btn" data-tab="t2">2. deshalb ↔ außerdem (25')</button>
+    <button class="tab-btn" data-tab="t3">3. Rückblick Test 4 &amp; 5 (20')</button>
+    <button class="tab-btn" data-tab="t4">4. Hausaufgaben</button>
+  </div>
+  <div class="top-right">
+    <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveText">Live verbindet …</span></span>
+    <button class="btn-lk" id="lkBtn">Lehrkraft</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="sheet">
+    <header class="hero">
+      <div>
+        <h1>Sitzung 6 · Ideen schnell finden &amp; sauber verbinden</h1>
+        <p>telc Deutsch B1 · Fokus: Spontan sprechen ohne Schablone · Konnektoren-Reflex · Fehler-Check</p>
+      </div>
+      <div class="hero-tag">90 Min. · Tief statt schnell</div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT COLUMN: 100% GERMAN LEARNER VIEW (LIVE IN-PLACE MIRRORED ON TEACHER SCREEN) -->
+      <main class="student-col">
+
+        <!-- TAB 1: SPONTAN SPRECHEN -->
+        <section class="pane active" id="pane-t1">
+          <h2 class="sec-h">1. Spontan sprechen · Bild → Idee → Satz</h2>
+          <p class="sec-sub">Schau dir das Bild an, nimm dir 10 Sekunden Denkzeit und antworte laut auf Deutsch – frei und ohne gelernte Schablonen.</p>
+          <iframe id="spontanFrame" class="spontan-frame" src="spontan.html?v=s6" title="Spontan sprechen"></iframe>
+        </section>
+
+        <!-- TAB 2: DESHALB vs AUSSERDEM vs TROTZDEM -->
+        <section class="pane" id="pane-t2">
+          <h2 class="sec-h">2. Konnektoren sicher unterscheiden</h2>
+          <p class="sec-sub">Achte auf die Logik zwischen Satz 1 und Satz 2 – und auf die Verbposition direkt nach dem Konnektor (Position 2)!</p>
+
+          <div class="kon-grid">
+            <div class="kon-card c1">
+              <div class="kon-word">deshalb</div>
+              <div class="kon-arrow">A → B (Folge / Grund)</div>
+              <p class="kon-ex">Es regnet stark. <strong>Deshalb nehme</strong> ich einen Regenschirm mit.</p>
+            </div>
+            <div class="kon-card c2">
+              <div class="kon-word">außerdem</div>
+              <div class="kon-arrow">A + B (Zusatz / noch etwas)</div>
+              <p class="kon-ex">Das Café ist gemütlich. <strong>Außerdem gibt</strong> es sehr guten Kaffee.</p>
+            </div>
+            <div class="kon-card c3">
+              <div class="kon-word">trotzdem</div>
+              <div class="kon-arrow">A ↯ B (Gegensatz)</div>
+              <p class="kon-ex">Ich bin sehr müde. <strong>Trotzdem lerne</strong> ich heute noch 20 Minuten.</p>
+            </div>
+          </div>
+
+          <div class="eyebrow">Übung A · Welcher Konnektor passt logisch?</div>
+          <div id="konDrills"></div>
+
+          <div class="eyebrow" style="margin-top:26px">Übung B · Vollende den Satz (achte auf Verb auf Position 2!)</div>
+          <div class="sent-row">
+            <div class="sent-prompt">1. Ich arbeite tagsüber bis 17 Uhr. Deshalb …</div>
+            <input class="sent-input live-field" data-fid="k_s1" type="text" placeholder="Deshalb + Verb + Subjekt …">
+          </div>
+          <div class="sent-row">
+            <div class="sent-prompt">2. Mein Ausbildungsbetrieb ist sehr modern. Außerdem …</div>
+            <input class="sent-input live-field" data-fid="k_s2" type="text" placeholder="Außerdem + Verb + Subjekt …">
+          </div>
+          <div class="sent-row">
+            <div class="sent-prompt">3. Die Miete in der Großstadt ist hoch. Trotzdem …</div>
+            <input class="sent-input live-field" data-fid="k_s3" type="text" placeholder="Trotzdem + Verb + Subjekt …">
+          </div>
+          <div class="sent-row">
+            <div class="sent-prompt">4. Am Donnerstag bin ich nicht zu Hause. Deshalb …</div>
+            <input class="sent-input live-field" data-fid="k_s4" type="text" placeholder="Deshalb + Verb + Subjekt …">
+          </div>
+        </section>
+
+        <!-- TAB 3: RÜCKBLICK TEST 4 & 5 -->
+        <section class="pane" id="pane-t3">
+          <h2 class="sec-h">3. Kurzer Fehler-Rückblick · Test 4 &amp; Test 5</h2>
+          <p class="sec-sub">Ergebnis Test 4: <strong>159 / 180 Punkte (88 %)</strong> · Lesen 100 % · Sprachbausteine 80 % · Hören 80 % · Brief 138 Wörter.</p>
+
+          <div class="eyebrow">A · Sprachbausteine &amp; Hören (Test 4 – die wichtigsten Punkte)</div>
+          <div class="err-list">
+            <div class="err-row">
+              <div class="err-head">Sprachbausteine · Nr. 32 (deshalb vs. außerdem)</div>
+              <div>Tagsüber arbeite ich im Betrieb, <span class="bad">außerdem</span> → <span class="good">deshalb</span> passt mir Ihr Abendkurs sehr gut.</div>
+              <p class="why">Grund → Folge: Weil ich tagsüber arbeite, passt der Abendkurs.</p>
+            </div>
+            <div class="err-row">
+              <div class="err-head">Sprachbausteine · Nr. 31 &amp; 36 (Verb &amp; Satzanfang)</div>
+              <div>Nr. 31: „… <span class="good">möchte</span> ich meine Sprachkenntnisse verbessern.“ (nicht „deshalb“ – hier fehlt das Verb!)<br>
+              Nr. 36: „<span class="good">Bevor</span> ich mich anmelde, würde ich gern eine Probestunde machen.“ (zeitlich vorher!)</div>
+            </div>
+            <div class="err-row">
+              <div class="err-head">Hören · Nr. 41, 44, 47 &amp; 50 (Versteckte Bedingungen &amp; Negation)</div>
+              <div>
+                • <strong>Nr. 41:</strong> Fotografieren ist <em>ohne Blitz erlaubt</em> ≠ komplett verboten (–).<br>
+                • <strong>Nr. 44:</strong> Testfahrt erst <em>ab 14 Jahren</em>, nicht ab 6 Jahren (–).<br>
+                • <strong>Nr. 47:</strong> Vorteil vor allem <em>auf dem Land</em>, nicht in Großstädten (–).<br>
+                • <strong>Nr. 50:</strong> „<em>fehlt</em>“ = Negation! Es gibt Gruppenräume, also fehlt es nicht (–).
+              </div>
+            </div>
+          </div>
+
+          <div class="eyebrow">B · Brief Test 4 (138 Wörter · 34:40 Min.) – 5 schnelle Korrekturen</div>
+          <div class="err-list">
+            <div class="err-row">
+              <div class="err-head">1. Anrede &amp; Pronomen (Du vs. Sie)</div>
+              <div><span class="bad">Liebe Frau Laura Becker, … deine Information … kannst du</span><br>
+              <span class="good">Liebe Laura, … deine Information … kannst du</span> <em>(oder komplett mit „Sie“!)</em></div>
+            </div>
+            <div class="err-row">
+              <div class="err-head">2. Verb-Rektion: jemanden um etwas bitten</div>
+              <div><span class="bad">Ich werde um meinen Nachbarn bitten, den Schlüssel zu halten.</span><br>
+              <span class="good">Ich werde meinen Nachbarn bitten, den Schlüssel aufzubewahren / anzunehmen.</span></div>
+            </div>
+            <div class="err-row">
+              <div class="err-head">3. Zeit verbringen / Haushalt</div>
+              <div><span class="bad">… kann mich keine Zeit für die Haushalt verbringen.</span><br>
+              <span class="good">… habe ich kaum Zeit für den Haushalt.</span></div>
+            </div>
+            <div class="err-row">
+              <div class="err-head">4. Falls ja + sich melden</div>
+              <div><span class="bad">Wenn es ja ist, meldest du mich bitte.</span><br>
+              <span class="good">Falls ja, sag mir bitte kurz Bescheid / melde dich bitte bei mir.</span></div>
+            </div>
+            <div class="err-row">
+              <div class="err-head">5. Zeitmanagement (Ziel: max. 30 Minuten)</div>
+              <div>Gute Länge (138 Wörter) und sichere Verbposition im Nebensatz! Ab morgen üben wir mit festem 30-Minuten-Timer im Schreibtrainer.</div>
+            </div>
+          </div>
+
+          <div class="eyebrow">C · Ergebnis &amp; Punkte aus Test 5</div>
+          <div class="callout warn" id="test5Slot">
+            <strong>Test 5 – Besprechung direkt im Unterricht:</strong> Sobald Test 5 ausgewertet ist, gehen wir hier gemeinsam die 3–5 wichtigsten Fehler durch.
+          </div>
+        </section>
+
+        <!-- TAB 4: HAUSAUFGABEN (SCHREIBTRAINER) -->
+        <section class="pane" id="pane-t4">
+          <h2 class="sec-h">4. Tägliche Hausaufgabe ab morgen · Schreibtrainer</h2>
+          <p class="sec-sub">Statt kompletter Probetests schreibst du ab morgen jeden Tag einen kurzen B1-Brief unter echten Prüfungsbedingungen.</p>
+
+          <div class="callout ok">
+            <strong>So funktioniert es:</strong><br>
+            1. Thema auswählen und auf <strong>„Aufgabe öffnen &amp; Timer starten“</strong> klicken.<br>
+            2. Maximal <strong>30 Minuten</strong> schreiben (Ziel: <strong>120–150 Wörter</strong>, alle 4 Leitpunkte abhaken).<br>
+            3. Auf <strong>„Fertig &amp; Abgeben“</strong> klicken – der Text wird gesperrt und automatisch zur Korrektur übermittelt.
+          </div>
+
+          <p style="margin-top:20px">
+            <a class="cta-btn" href="../schreibtrainer/" target="_blank" rel="noopener">✍ Zum telc B1 Schreibtrainer öffnen →</a>
+          </p>
+        </section>
+
+      </main>
+
+      <!-- RIGHT COLUMN: TEACHER PANEL (VIETNAMESE, HIDDEN BY DEFAULT, CODE telc2027) -->
+      <aside class="teacher-col" id="teacherCol">
+        <span class="t-badge">Giáo viên · Sitzung 6</span>
+        <div id="studentTabNote" style="font-size:13px;color:var(--ok);font-weight:700;margin-bottom:12px"></div>
+
+        <!-- TEACHER TAB 1 -->
+        <div class="t-pane active" id="tp-t1">
+          <h3 class="t-h">1. Hướng dẫn luyện phản xạ nói (45')</h3>
+          <div class="t-block">
+            <h4>Đồng bộ LIVE ngay bên trái</h4>
+            <p style="margin:0">Khi Định đổi thẻ, đổi nhóm hay mở gợi ý ở khung bên trái, <strong>khung bên trái của anh tự nhảy theo đúng tấm hình và câu hỏi đó</strong> — không cần hỏi Định đang xem hình nào.</p>
+          </div>
+          <div class="t-block">
+            <h4>Quy trình 3 bước cho mỗi thẻ (2–3 phút/thẻ)</h4>
+            <ol>
+              <li><strong>10s Denkzeit:</strong> Để Định tự nghĩ, tuyệt đối không bấm <em>Satzanfänge</em> ngay từ đầu.</li>
+              <li><strong>Nói tự do (không ngắt):</strong> Để bạn tự ráp câu. Nếu bạn lại đọc văn mẫu (<em>Ich finde, dass… / Ich bin der Meinung…</em>) → cười nhẹ, nhắc <em>„Nói thẳng vào ý chính luôn“</em>.</li>
+              <li><strong>Sửa đúng 2 thứ:</strong> (a) 1 lỗi <strong>Satzbau / động từ</strong>, (b) 1 cách nối câu tự nhiên hơn rồi cho bạn <strong>nói lại 1 lần mượt</strong> trước khi sang thẻ mới.</li>
+            </ol>
+          </div>
+          <div class="t-block">
+            <h4>Gợi ý thứ tự 4 chế độ (35 thẻ)</h4>
+            <ul>
+              <li><strong>10' đầu · Was &amp; Wozu:</strong> Nhìn đồ vật (Kaffee, Kassenzettel, Wecker…) → định nghĩa + công dụng ngay.</li>
+              <li><strong>10' tiếp · Wie?:</strong> Quy trình 3 bước (<em>Zuerst → Dann → Zum Schluss</em>): mì ăn liền, cà phê sữa đá, mở quán.</li>
+              <li><strong>15' · Situationen:</strong> Tình huống quán cà phê &amp; đời thường (khách đợi lâu, sai món, hết pin).</li>
+              <li><strong>10' cuối · Konnektoren:</strong> Nối trực tiếp bằng <em>deshalb</em> &amp; <em>außerdem</em> (cầu nối sang Tab 2).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TEACHER TAB 2 -->
+        <div class="t-pane" id="tp-t2">
+          <h3 class="t-h">2. Phá lỗi deshalb ↔ außerdem (25')</h3>
+          <div class="t-block">
+            <h4>Mẹo kiểm tra nghĩa bằng tiếng Việt</h4>
+            <ul>
+              <li><strong>deshalb (A → B):</strong> Thay bằng <em>„Vì vậy / Cho nên“</em>. Câu 2 là <strong>kết quả</strong> của câu 1.</li>
+              <li><strong>außerdem (A + B):</strong> Thay bằng <em>„Ngoài ra / Thêm vào đó“</em>. Hai ý <strong>ngang hàng</strong>, không phải nguyên nhân–kết quả.</li>
+              <li><strong>trotzdem (A ↯ B):</strong> Thay bằng <em>„Tuy nhiên / Mặc dù vậy“</em>. Kết quả <strong>ngược kỳ vọng</strong>.</li>
+            </ul>
+            <p style="margin:8px 0 0;color:var(--err);font-weight:700">Lưu ý: Cả 3 từ đều đứng Vị trí 1 → ĐỘNG TỪ đứng ngay Vị trí 2!</p>
+          </div>
+          <div class="t-block">
+            <h4>Đáp án Übung A (LIVE hiện ngay nút bên trái)</h4>
+            <div class="t-key">
+              1. deshalb (mệt → đi ngủ sớm)<br>
+              2. außerdem (tiện + thêm ưu điểm rẻ)<br>
+              3. trotzdem (mưa to ↯ vẫn đạp xe)<br>
+              4. deshalb (quán đông → làm nhanh hơn)<br>
+              5. außerdem (học trường nghề + thực hành ở xưởng)<br>
+              6. trotzdem (phòng nhỏ ↯ vẫn thấy thoải mái)
+            </div>
+          </div>
+          <div class="t-block">
+            <h4>Phản xạ Việt → Đức nhanh (5' miệng)</h4>
+            <ol>
+              <li>Hôm nay tôi mệt, <strong>vì vậy</strong> tôi không đi tập. <em>(… Deshalb gehe ich nicht zum Sport.)</em></li>
+              <li>Quán này đẹp, <strong>ngoài ra</strong> cà phê rất ngon. <em>(… Außerdem schmeckt der Kaffee sehr gut.)</em></li>
+              <li>Tôi còn ít tiền, <strong>tuy nhiên</strong> tôi vẫn mua cuốn sách này. <em>(… Trotzdem kaufe ich dieses Buch.)</em></li>
+              <li>Ngày mai tôi thi, <strong>vì vậy</strong> tối nay tôi ôn sớm. <em>(… Deshalb lerne ich heute Abend früh.)</em></li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- TEACHER TAB 3 -->
+        <div class="t-pane" id="tp-t3">
+          <h3 class="t-h">3. Đi nhanh lỗi Test 4 &amp; Test 5 (20')</h3>
+          <div class="t-block">
+            <h4>Chiến thuật chữa lỗi (không sa đà)</h4>
+            <ul>
+              <li>Định đã ổn định ở mức <strong>85–88%</strong> (đậu chắc). Không cần giảng lại lý thuyết dài.</li>
+              <li><strong>Test 4:</strong> Chỉ nhấn mạnh 3 điểm: (1) <em>deshalb ≠ außerdem</em> ở SB2 #32, (2) bẫy phủ định ẩn <em>fehlt</em> ở HV2 #50, (3) thống nhất <strong>Du / Sie</strong> và bỏ <em>um</em> trước người trong <em>jemanden bitten</em>.</li>
+              <li><strong>Test 5:</strong> Sau khi Định nộp tối nay, gửi kết quả vào chat để mình tổng hợp 3–5 điểm mấu chốt cho anh điểm nhanh trong 10 phút.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- TEACHER TAB 4 -->
+        <div class="t-pane" id="tp-t4">
+          <h3 class="t-h">4. Lộ trình viết hàng ngày từ mai</h3>
+          <div class="t-block">
+            <h4>Cách vận hành Schreibtrainer</h4>
+            <ul>
+              <li>Không cho làm full Test nữa để tránh mệt và dành thời gian cho nói + viết.</li>
+              <li>Mỗi ngày Định chọn 1 trong 6 đề trong <strong>Schreibtrainer</strong>, bấm giờ 30 phút (hết giờ tự khóa ô nhập).</li>
+              <li>Nộp xong bài tự chảy về <strong>Google Sheet KetQua_Telc_B1</strong> (kèm nút copy Zalo dự phòng) để anh ném qua AI chấm chi tiết.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- Universal Umlaut Dock -->
+<div class="um-dock" id="umDock" aria-label="Umlaute">
+  <span>Umlaute:</span>
+  <button type="button" class="um-k" data-ch="ä">ä</button>
+  <button type="button" class="um-k" data-ch="ö">ö</button>
+  <button type="button" class="um-k" data-ch="ü">ü</button>
+  <button type="button" class="um-k" data-ch="ß">ß</button>
+  <button type="button" class="um-k" data-ch="Ä">Ä</button>
+  <button type="button" class="um-k" data-ch="Ö">Ö</button>
+  <button type="button" class="um-k" data-ch="Ü">Ü</button>
+</div>
+
+<script>
+'use strict';
+const SB_URL = "https://vaojcbqvxubeckaedbfn.supabase.co";
+const SB_KEY = "sb_publishable_2JeMwCrxuFXoDDeVqlnGDg_6eOw2Efk";
+const CHANNEL_NAME = "dinh-sitzung-6-live";
+const TEACHER_CODE = "telc2027";
+const CLIENT_ID = "c_" + Math.random().toString(36).slice(2, 10);
+
+const KON_ITEMS = [
+  { id: "k1", ans: "deshalb", text: "Ich hatte heute eine lange Schicht und bin sehr müde. ___ gehe ich schon um 21 Uhr ins Bett.", why: "A → B (Folge): müde → früh schlafen." },
+  { id: "k2", ans: "außerdem", text: "Das neue Wohnheim liegt direkt neben der Berufsschule. ___ ist die Miete sehr günstig.", why: "A + B (Zusatz): zwei Vorteile nebeneinander." },
+  { id: "k3", ans: "trotzdem", text: "Heute Morgen hat es stark geregnet. ___ bin ich mit dem Fahrrad zur Arbeit gefahren.", why: "A ↯ B (Gegensatz): Regen, aber doch Fahrrad." },
+  { id: "k4", ans: "deshalb", text: "Am Samstag kommen besonders viele Gäste ins Café. ___ brauchen wir eine zweite Person an der Kasse.", why: "A → B (Folge): viele Gäste → mehr Personal." },
+  { id: "k5", ans: "außerdem", text: "In der Ausbildung lerne ich viel Theorie in der Schule. ___ sammle ich jeden Tag Erfahrung im Betrieb.", why: "A + B (Zusatz): Schule + Betrieb." },
+  { id: "k6", ans: "trotzdem", text: "Mein Zimmer ist ziemlich klein. ___ fühle ich mich dort sehr wohl.", why: "A ↯ B (Gegensatz): klein, aber wohlfühlen." }
+];
+
+const $ = (id) => document.getElementById(id);
+let isTeacher = false;
+let channel = null;
+let lastFocusedInput = null;
+const pickedKon = {};
+
+// 1. Render Konnektoren Choice Drills
+function renderKonDrills(){
+  $('konDrills').innerHTML = KON_ITEMS.map((item, idx) => `
+    <div class="drill-item" data-kid="${item.id}">
+      <p class="drill-q"><strong>${idx + 1}.</strong> ${item.text.replace('___', '<strong style="color:var(--blue-deep)">_______</strong>')}</p>
+      <div class="choice-row">
+        ${['deshalb', 'außerdem', 'trotzdem'].map(opt => `
+          <button type="button" class="ch-btn" data-kid="${item.id}" data-opt="${opt}">${opt}</button>
+        `).join('')}
+        <span class="fb-inline" id="fb_${item.id}"></span>
+      </div>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('.ch-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyKonChoice(btn.dataset.kid, btn.dataset.opt, true);
+    });
+  });
+}
+
+function applyKonChoice(kid, opt, shouldBroadcast){
+  const item = KON_ITEMS.find(x => x.id === kid);
+  if (!item) return;
+  pickedKon[kid] = opt;
+  const ok = (opt === item.ans);
+  document.querySelectorAll(`.ch-btn[data-kid="${kid}"]`).forEach(b => {
+    b.classList.remove('picked', 'correct', 'wrong');
+    if (b.dataset.opt === opt) b.classList.add(ok ? 'correct' : 'wrong');
+  });
+  const fb = $('fb_' + kid);
+  if (fb) {
+    fb.className = 'fb-inline ' + (ok ? 'ok' : 'err');
+    fb.textContent = ok ? '✓ Richtig! ' + item.why : '✗ Nicht ganz — überlege: Folge (→), Zusatz (+) oder Gegensatz (↯)?';
+  }
+  if (shouldBroadcast) sendLive({ kind: 'kon_choice', kid, opt });
+}
+
+// 2. Tabs
+function switchTab(tabId, shouldBroadcast){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tabId));
+  document.querySelectorAll('.t-pane').forEach(p => p.classList.toggle('active', p.id === 'tp-' + tabId));
+  if (shouldBroadcast && !isTeacher) sendLive({ kind: 'tab', tabId });
+}
+document.querySelectorAll('.tab-btn').forEach(b => {
+  b.addEventListener('click', () => switchTab(b.dataset.tab, true));
+});
+
+// 3. Teacher Toggle
+$('lkBtn').addEventListener('click', () => {
+  if (isTeacher) {
+    isTeacher = false;
+    document.body.classList.remove('teacher-mode');
+    $('lkBtn').classList.remove('active');
+    $('lkBtn').textContent = 'Lehrkraft';
+    return;
+  }
+  const code = prompt('Lehrkraft-Code eingeben:');
+  if (code && code.trim() === TEACHER_CODE) {
+    isTeacher = true;
+    document.body.classList.add('teacher-mode');
+    $('lkBtn').classList.add('active');
+    $('lkBtn').textContent = 'Lehrkraft · Aktiv';
+  } else if (code !== null) {
+    alert('Falscher Code.');
+  }
+});
+
+// 4. Live Fields (in-place mirror + localStorage)
+document.querySelectorAll('.live-field').forEach(inp => {
+  const fid = inp.dataset.fid;
+  const saved = localStorage.getItem('s6_field_' + fid);
+  if (saved) inp.value = saved;
+  inp.addEventListener('focus', () => { lastFocusedInput = inp; });
+  inp.addEventListener('input', () => {
+    localStorage.setItem('s6_field_' + fid, inp.value);
+    if (!isTeacher) sendLive({ kind: 'field', fid, val: inp.value });
+  });
+});
+
+// 5. Universal Umlaut Dock
+document.querySelectorAll('.um-k').forEach(btn => {
+  btn.addEventListener('mousedown', e => e.preventDefault());
+  btn.addEventListener('click', () => {
+    const el = lastFocusedInput || document.activeElement;
+    if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
+    const ch = btn.dataset.ch;
+    const s = el.selectionStart ?? el.value.length;
+    const e = el.selectionEnd ?? el.value.length;
+    el.value = el.value.slice(0, s) + ch + el.value.slice(e);
+    el.selectionStart = el.selectionEnd = s + ch.length;
+    el.focus();
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+});
+
+// 6. Spontan iframe auto-height & LIVE state relay
+window.addEventListener('message', (ev) => {
+  const d = ev.data;
+  if (!d) return;
+  if (d.type === 'spontan_height' && typeof d.height === 'number') {
+    const fr = $('spontanFrame');
+    if (fr) fr.style.height = Math.max(580, Math.min(1800, d.height)) + 'px';
+  } else if (d.type === 'spontan_state') {
+    if (!isTeacher) sendLive({ kind: 'spontan', state: d });
+  }
+});
+
+// 7. Supabase Realtime Broadcast (In-Place Mirroring!)
+function sendLive(payload){
+  if (!channel) return;
+  channel.send({ type: 'broadcast', event: 's6', payload: Object.assign({ sender: CLIENT_ID }, payload) });
+}
+
+function initRealtime(){
+  if (!window.supabase) {
+    $('liveText').textContent = 'Offline-Modus';
+    return;
+  }
+  try {
+    const sb = window.supabase.createClient(SB_URL, SB_KEY);
+    channel = sb.channel(CHANNEL_NAME, { config: { broadcast: { self: false } } });
+    channel.on('broadcast', { event: 's6' }, ({ payload }) => {
+      if (!payload || payload.sender === CLIENT_ID) return;
+      if (payload.kind === 'spontan' && payload.state) {
+        const fr = $('spontanFrame');
+        if (fr && fr.contentWindow) {
+          fr.contentWindow.postMessage(Object.assign({ type: 'spontan_sync_apply' }, payload.state), '*');
+        }
+      } else if (payload.kind === 'kon_choice') {
+        applyKonChoice(payload.kid, payload.opt, false);
+      } else if (payload.kind === 'field') {
+        const inp = document.querySelector(`.live-field[data-fid="${payload.fid}"]`);
+        if (inp && document.activeElement !== inp) inp.value = payload.val || '';
+      } else if (payload.kind === 'tab') {
+        const map = { t1: '1. Spontan sprechen', t2: '2. deshalb ↔ außerdem', t3: '3. Rückblick', t4: '4. Hausaufgaben' };
+        $('studentTabNote').textContent = '● Định đang xem: ' + (map[payload.tabId] || payload.tabId);
+      }
+    }).subscribe((status) => {
+      if (status === 'SUBSCRIBED') {
+        $('livePill').classList.add('on');
+        $('liveText').textContent = 'Live verbunden';
+      }
+    });
+  } catch (err) {
+    $('liveText').textContent = 'Offline-Modus';
+  }
+}
+
+renderKonDrills();
+initRealtime();
+</script>
+</body>
+</html>
