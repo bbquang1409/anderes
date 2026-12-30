@@ -886,7 +886,7 @@ window.addEventListener('message', function(e) {
   if (!e || !e.data) return;
   if (e.data.type === 'sm_height' && e.data.height) {
     var fr = document.getElementById('studioFrame');
-    if (fr) fr.style.height = Math.max(600, Number(e.data.height)) + 'px';
+    if (fr) fr.style.height = Math.min(1500, Math.max(680, Number(e.data.height))) + 'px';
     return;
   }
   if (e.data.type !== 'sm_audio_share') return;

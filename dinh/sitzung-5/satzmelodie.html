@@ -1500,18 +1500,20 @@
 
       renderSentence();
 
-      // Auto-report full content height to parent iframe (eliminates inner scrollbar)
+      // Report exact content bottom (never feedback-loops with iframe height)
+      let lastSentH = 0;
       function reportHeight() {
         if (window.parent && window.parent !== window) {
-          const h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
-          window.parent.postMessage({ type: 'sm_height', height: h + 16 }, '*');
+          const main = document.querySelector('main');
+          const h = main ? Math.ceil(main.getBoundingClientRect().bottom + 24) : 1080;
+          if (Math.abs(h - lastSentH) > 4) {
+            lastSentH = h;
+            window.parent.postMessage({ type: 'sm_height', height: h }, '*');
+          }
         }
       }
       window.addEventListener('load', reportHeight);
       window.addEventListener('resize', reportHeight);
-      if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(reportHeight).observe(document.body);
-      }
       setTimeout(reportHeight, 120);
       setTimeout(reportHeight, 500);
     })();
