@@ -1291,9 +1291,11 @@
               ? 'Aufnahme bereit & gesendet (Mikrofon etwas leise für Kurve – lauter sprechen).'
               : 'Kein Mikrofonsignal erkannt – bitte Mikrofon-Berechtigung prüfen.';
           }
-          // Always share audio live to parent Sitzung 5 -> Teacher screen whenever audio exists
+          drawCanvas();
+          // Always share audio + exact canvas snapshot live to parent Sitzung 5 -> Teacher screen
           if (shareBlob && window.parent && window.parent !== window) {
             if (shareBlob.size <= 700000) {
+              const snap = (typeof canvas !== 'undefined' && canvas && canvas.toDataURL) ? canvas.toDataURL('image/png') : '';
               const reader = new FileReader();
               reader.onloadend = () => {
                 window.parent.postMessage({
@@ -1304,6 +1306,7 @@
                   rhythmVal: res.ok && mRhythmVal ? mRhythmVal.textContent : '—',
                   modelCurve: (teacherModels.get(currentKey()) && teacherModels.get(currentKey()).curve) || currentItem().curve || [],
                   learnerCurve: res.ok ? res.curve : [],
+                  canvasImg: snap,
                   dataUrl: reader.result
                 }, '*');
               };
