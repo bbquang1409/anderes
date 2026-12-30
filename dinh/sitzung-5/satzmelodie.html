@@ -1270,37 +1270,38 @@
 
       function finalizeRecording(mode) {
         const res = analyzeContour(livePitches, liveRms);
-        const blobUrl = recordedChunks.length > 0 ? URL.createObjectURL(new Blob(recordedChunks, { type: 'audio/webm' })) : null;
-
-        if (!res.ok) {
-          liveReadout.textContent = 'Zu leise oder zu kurz – bitte noch einmal deutlich sprechen.';
-          drawCanvas();
-          return;
-        }
+        const mime = (recordedChunks[0] && recordedChunks[0].type) || (mediaRecorder && mediaRecorder.mimeType) || 'audio/webm';
+        const shareBlob = recordedChunks.length > 0 ? new Blob(recordedChunks, { type: mime }) : null;
+        const blobUrl = shareBlob ? URL.createObjectURL(shareBlob) : null;
 
         if (mode === 'learner') {
           if (learnerRecording && learnerRecording.url) URL.revokeObjectURL(learnerRecording.url);
-          learnerRecording = { ...res, url: blobUrl };
+          learnerRecording = res.ok ? { ...res, url: blobUrl } : { ok: false, curve: [], energy: [], url: blobUrl };
           playLearnerBtn.disabled = !blobUrl;
           resetLearnerBtn.disabled = false;
           if (dlLearnerBtn && blobUrl) {
             dlLearnerBtn.href = blobUrl;
             dlLearnerBtn.style.display = 'inline-flex';
           }
-          liveReadout.textContent = 'Analyse fertig · Automatisch an Lehrkraft gesendet';
-          renderFeedback(res);
-          // Share compact audio + metrics live to parent Sitzung 5 -> Teacher screen
-          if (recordedChunks.length > 0 && window.parent && window.parent !== window) {
-            const shareBlob = new Blob(recordedChunks, { type: recordedChunks[0].type || 'audio/webm' });
-            if (shareBlob.size <= 450000) {
+          if (res.ok) {
+            liveReadout.textContent = 'Analyse fertig · Automatisch an Lehrkraft gesendet';
+            renderFeedback(res);
+          } else {
+            liveReadout.textContent = blobUrl
+              ? 'Aufnahme bereit & gesendet (Mikrofon etwas leise für Kurve – lauter sprechen).'
+              : 'Kein Mikrofonsignal erkannt – bitte Mikrofon-Berechtigung prüfen.';
+          }
+          // Always share audio live to parent Sitzung 5 -> Teacher screen whenever audio exists
+          if (shareBlob && window.parent && window.parent !== window) {
+            if (shareBlob.size <= 700000) {
               const reader = new FileReader();
               reader.onloadend = () => {
                 window.parent.postMessage({
                   type: 'sm_audio_share',
                   sentence: plainText(currentItem().raw),
-                  endVal: mEndVal ? mEndVal.textContent : '',
-                  rangeVal: mRangeVal ? mRangeVal.textContent : '',
-                  rhythmVal: mRhythmVal ? mRhythmVal.textContent : '',
+                  endVal: res.ok && mEndVal ? mEndVal.textContent : 'Leise',
+                  rangeVal: res.ok && mRangeVal ? mRangeVal.textContent : '—',
+                  rhythmVal: res.ok && mRhythmVal ? mRhythmVal.textContent : '—',
                   dataUrl: reader.result
                 }, '*');
               };
@@ -1308,6 +1309,11 @@
             }
           }
         } else if (mode === 'model') {
+          if (!res.ok) {
+            liveReadout.textContent = 'Zu leise oder zu kurz – bitte noch einmal deutlich sprechen.';
+            drawCanvas();
+            return;
+          }
           const prev = teacherModels.get(currentKey());
           if (prev && prev.url) URL.revokeObjectURL(prev.url);
           teacherModels.set(currentKey(), { url: blobUrl, curve: res.curve, energy: res.energy });
