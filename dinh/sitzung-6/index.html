@@ -314,8 +314,9 @@ li { margin-bottom: 6px; }
         <div class="col-tea tea-only">
           <p class="col-head">Giáo viên · Điều phối &amp; Bắt lỗi trực tiếp</p>
           <div class="tint-ok">
-            <strong>Đồng bộ LIVE tại chỗ:</strong> Khi Định đổi thẻ, đổi nhóm hay mở <em>Satzanfänge</em>, khung bên trái của anh tự nhảy đúng thẻ đó.<br>
+            <strong>Đồng bộ LIVE 2 chiều:</strong> Định bấm đổi thẻ → máy anh nhảy theo; anh bấm đổi thẻ → máy Định cũng nhảy theo!<br>
             <button type="button" class="t-btn pri" id="syncPullBtn" style="margin-top:8px">↻ Đồng bộ thẻ hiện tại của Định</button>
+            <span id="syncStatus" style="margin-left:8px;font-size:12.5px;font-weight:700;color:var(--muted)"></span>
           </div>
 
           <p class="sub-label">Quy trình 3 bước cho mỗi thẻ (2–3 phút/thẻ)</p>
@@ -725,32 +726,42 @@ document.querySelectorAll('.um-btn').forEach(btn => {
   });
 });
 
-// 5. Spontan iframe Auto-Height & LIVE Sync
+// 5. Spontan iframe Auto-Height & LIVE Sync (2-way, never blocked by spontanReady!)
 function applySpontanToFrame(st){
   if (!st) return;
   lastSpontanState = st;
   const fr = $('spontanFrame');
-  if (fr && fr.contentWindow && spontanReady) {
+  if (fr && fr.contentWindow) {
     fr.contentWindow.postMessage(Object.assign({ type: 'spontan_sync_apply' }, st), '*');
   }
+  const ss = $('syncStatus');
+  if (ss && typeof st.taskId === 'number') {
+    ss.textContent = `✓ Đã khớp thẻ #${st.taskId + 1} (${(st.index || 0) + 1}/${st.total || 10})`;
+    ss.style.color = 'var(--green)';
+  }
 }
+
+$('spontanFrame').addEventListener('load', () => {
+  spontanReady = true;
+  if (lastSpontanState) applySpontanToFrame(lastSpontanState);
+});
 
 window.addEventListener('message', (ev) => {
   const d = ev.data;
   if (!d) return;
   if (d.type === 'spontan_ready') {
     spontanReady = true;
-    if (isTeacher && lastSpontanState) applySpontanToFrame(lastSpontanState);
+    if (lastSpontanState) applySpontanToFrame(lastSpontanState);
   } else if (d.type === 'spontan_height' && typeof d.height === 'number') {
     const fr = $('spontanFrame');
     if (fr) fr.style.height = Math.max(540, Math.min(1400, d.height)) + 'px';
   } else if (d.type === 'spontan_state') {
     lastSpontanState = d;
-    if (!isTeacher) sendLive({ kind: 'spontan', state: d });
+    sendLive({ kind: 'spontan', state: d });
   }
 });
 
-// 6. Supabase Realtime Broadcast (In-Place Mirroring)
+// 6. Supabase Realtime Broadcast (In-Place Mirroring — 2-way!)
 function sendLive(payload){
   if (!channel) return;
   channel.send({ type: 'broadcast', event: 's6', payload: Object.assign({ sender: CLIENT_ID }, payload) });
@@ -761,7 +772,8 @@ function pushFullStudentSnapshot(){
   const fr = $('spontanFrame');
   if (fr && fr.contentWindow) {
     fr.contentWindow.postMessage({ type: 'spontan_sync_request' }, '*');
-  } else if (lastSpontanState) {
+  }
+  if (lastSpontanState) {
     sendLive({ kind: 'spontan', state: lastSpontanState });
   }
   Object.keys(pickedKon).forEach(kid => sendLive({ kind: 'kon_choice', kid, opt: pickedKon[kid] }));
@@ -780,7 +792,7 @@ function initRealtime(){
       if (payload.kind === 'sync_req') {
         pushFullStudentSnapshot();
       } else if (payload.kind === 'spontan' && payload.state) {
-        if (isTeacher) applySpontanToFrame(payload.state);
+        applySpontanToFrame(payload.state);
       } else if (payload.kind === 'kon_choice') {
         applyKonChoice(payload.kid, payload.opt, false);
       } else if (payload.kind === 'field') {
