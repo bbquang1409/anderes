@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>telc Deutsch B1 · Schreibtrainer (30 Min.)</title>
+<title>telc Deutsch B1 · Schreibtrainer (20 Min.)</title>
 <style>
   :root{
     --blue-deep:#294e91; --blue:#3b6dbb; --blue-soft:#5484c5;
@@ -97,7 +97,7 @@
     <header class="hero">
       <div>
         <h1>telc Deutsch B1 · Schreibtrainer</h1>
-        <p>Tägliches Schreibtraining unter Prüfungsbedingungen · 30 Minuten pro Aufgabe</p>
+        <p>Tägliches Schreibtraining unter Zeitdruck · 20 Minuten pro Aufgabe</p>
       </div>
       <div class="hero-badge">Ziel: 120–150 Wörter · 4 Leitpunkte</div>
     </header>
@@ -111,7 +111,7 @@
             <input id="studentName" type="text" value="Nguyen Ngoc Dinh" placeholder="Vor- und Nachname">
           </div>
           <div style="font-size:13.5px;color:var(--muted);max-width:420px">
-            <strong>Ablauf:</strong> Thema wählen → <em>Aufgabe öffnen &amp; starten</em> → 30:00 Min. schreiben → <em>Abgeben</em>. Nach der Abgabe wird der Text gesperrt und automatisch zur Korrektur übermittelt.
+            <strong>Ablauf:</strong> Thema wählen → <em>Aufgabe öffnen &amp; starten</em> → 20:00 Min. schreiben → <em>Abgeben</em>. Nach der Abgabe wird der Text gesperrt und automatisch zur Korrektur übermittelt.
           </div>
         </div>
 
@@ -123,7 +123,7 @@
             <div style="font-size:13px;color:var(--muted)">Ausgewähltes Thema:</div>
             <div id="selectedLabel" style="font-size:16px;font-weight:800;color:var(--blue-deep)">Bitte ein Thema wählen</div>
           </div>
-          <button class="btn btn-primary" id="startBtn" disabled>Aufgabe öffnen &amp; Timer starten (30:00) →</button>
+          <button class="btn btn-primary" id="startBtn" disabled>Aufgabe öffnen &amp; Timer starten (20:00) →</button>
         </div>
       </section>
 
@@ -131,7 +131,7 @@
       <section id="examView" class="hidden">
         <div class="exam-bar">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-            <span class="timer-pill" id="timerPill">⏱ 30:00</span>
+            <span class="timer-pill" id="timerPill">⏱ 20:00</span>
             <span class="wc-pill">Wörter: <strong id="wordCount">0</strong> / 120–150</span>
             <span class="wc-pill" id="topicPill"></span>
           </div>
@@ -186,7 +186,7 @@
 <script>
 'use strict';
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbyqe0Zie9x328b-Tdm0PPPAHqdBhrA-NZJeJCmv7zBO2pO8w0etcqi6dOgcbVkcKXrQhQ/exec";
-const EXAM_SECONDS = 30 * 60;
+const EXAM_SECONDS = 20 * 60;
 
 const TOPICS = [
   {
@@ -292,12 +292,12 @@ function markDone(id){
   const tm = getTimerState(id);
   if (tm) {
     tm.finished = true;
-    localStorage.setItem('st_timer_' + id, JSON.stringify(tm));
+    localStorage.setItem('st_timer20_' + id, JSON.stringify(tm));
   }
 }
 function getTimerState(id){
   try {
-    const raw = localStorage.getItem('st_timer_' + id);
+    const raw = localStorage.getItem('st_timer20_' + id);
     return raw ? JSON.parse(raw) : null;
   } catch { return null; }
 }
@@ -306,7 +306,7 @@ function ensureTimerState(id){
   if (!tm || !tm.endAt) {
     const now = Date.now();
     tm = { startedAt: now, endAt: now + EXAM_SECONDS * 1000, finished: false };
-    localStorage.setItem('st_timer_' + id, JSON.stringify(tm));
+    localStorage.setItem('st_timer20_' + id, JSON.stringify(tm));
   }
   return tm;
 }
@@ -336,7 +336,7 @@ function renderTopics(){
       const tm = getTimerState(selectedId);
       const isResume = tm && !tm.finished;
       $('selectedLabel').textContent = t.title + ' — ' + t.sub;
-      $('startBtn').textContent = isResume ? 'Entwurf weiterbearbeiten (Restzeit läuft) →' : 'Aufgabe öffnen & Timer starten (30:00) →';
+      $('startBtn').textContent = isResume ? 'Entwurf weiterbearbeiten (Restzeit läuft) →' : 'Aufgabe öffnen & Timer starten (20:00) →';
       $('startBtn').disabled = false;
       renderTopics();
     });
@@ -460,7 +460,7 @@ async function finishExam(autoTimeout){
     `Name: ${student}`,
     `Datum: ${new Date().toLocaleString('de-DE')}`,
     `Thema: ${activeTopic.title} (${activeTopic.tag})`,
-    `Bearbeitungszeit: ${fmtTime(usedSec)} / 30:00${autoTimeout ? ' (Zeit abgelaufen)' : ''}`,
+    `Bearbeitungszeit: ${fmtTime(usedSec)} / 20:00${autoTimeout ? ' (Zeit abgelaufen)' : ''}`,
     `Wörter: ${words} | Abgehakte Leitpunkte: ${lpDone}/4`,
     ``,
     `--- TEXT ---`,
@@ -483,7 +483,7 @@ async function finishExam(autoTimeout){
     lesen: '-',
     sb: '-',
     hoeren: '-',
-    timeText: fmtTime(usedSec) + ' / 30:00',
+    timeText: fmtTime(usedSec) + ' / 20:00',
     audioLog: `Leitpunkte: ${lpDone}/4`,
     answersText: activeTopic.tag,
     briefWords: words,
@@ -540,7 +540,7 @@ $('startBtn').addEventListener('click', () => {
 $('submitBtn').addEventListener('click', () => finishExam(false));
 $('backBtn').addEventListener('click', () => {
   if (!submitted && countWords($('editor').value) > 0) {
-    if (!confirm('Zurück zur Themenübersicht? Hinweis: Die 30-Minuten-Uhr läuft im Hintergrund weiter und wird nicht zurückgesetzt.')) return;
+    if (!confirm('Zurück zur Themenübersicht? Hinweis: Die 20-Minuten-Uhr läuft im Hintergrund weiter und wird nicht zurückgesetzt.')) return;
   }
   clearInterval(timerHandle);
   $('examView').classList.add('hidden');
