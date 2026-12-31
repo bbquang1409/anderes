@@ -170,9 +170,9 @@ window.addEventListener('message', (ev) => {
 let category='all',deck=[],index=0,tick=null,deadline=0,finished=false,lastId=-1;
 const ROUND=10,THINK=10;
 function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function renderFilters(){ $('filters').replaceChildren(...CATEGORIES.map(cat=>{const b=document.createElement('button');b.className='filter';b.textContent=cat.label;b.setAttribute('aria-pressed',String(cat.id===category));b.onclick=()=>{if(cat.id!==category){category=cat.id;renderFilters();startRound(); if(IS_EMBED){ window.parent.postMessage({ type: 'spontan_ready' }, '*'); } window.addEventListener('load', () => setTimeout(notifyHeight, 60)); window.addEventListener('resize', () => setTimeout(notifyHeight, 60));}};return b;})); }
-function startRound(){
-  clearInterval(tick);let pool=TASKS.filter(t=>category==='all'||t.c===category);deck=shuffled(pool);
+function renderFilters(){ $('filters').replaceChildren(...CATEGORIES.map(cat=>{const b=document.createElement('button');b.className='filter';b.textContent=cat.label;b.setAttribute('aria-pressed',String(cat.id===category));b.onclick=()=>{if(cat.id!==category){category=cat.id;renderFilters();startRound(false); if(IS_EMBED){ window.parent.postMessage({ type: 'spontan_ready' }, '*'); } window.addEventListener('load', () => setTimeout(notifyHeight, 60)); window.addEventListener('resize', () => setTimeout(notifyHeight, 60));}};return b;})); }
+function startRound(doShuffle){
+  clearInterval(tick);let pool=TASKS.filter(t=>category==='all'||t.c===category);deck=doShuffle?shuffled(pool):pool.slice();
   // Avoid repeating the previous image if another one is available.
   const previous=TASKS.find(t=>t.id===lastId);if(previous&&deck.length>1&&deck[0].p===previous.p){const j=deck.findIndex(t=>t.p!==previous.p);if(j>0)[deck[0],deck[j]]=[deck[j],deck[0]];}
   // Prefer different illustrations on consecutive cards when possible.
@@ -190,7 +190,7 @@ function renderCard(){
 }
 function next(){if(finished)return;if(index+1<deck.length){index++;renderCard();}else{finished=true;clearInterval(tick);$('work').hidden=true;$('progress').hidden=true;$('summary').hidden=false;$('summaryText').textContent=`${deck.length} Sprechimpulse geübt. Gut gemacht!`; $('status').textContent='Runde abgeschlossen.'; broadcastState(); setTimeout(notifyHeight, 30); $('again').focus();}}
 $('hintButton').addEventListener('click',()=>{const open=$('hint').hidden;$('hint').hidden=!open;$('hintButton').setAttribute('aria-expanded',String(open));$('hintButton').firstElementChild.textContent=open?'−':'＋'; broadcastState(); setTimeout(notifyHeight, 30);});
-$('next').addEventListener('click',next);$('again').addEventListener('click',startRound);$('restart').addEventListener('click',startRound);
+$('next').addEventListener('click',next);$('again').addEventListener('click',()=>startRound(false));$('restart').addEventListener('click',()=>startRound(true));
 document.addEventListener('keydown',e=>{if(e.code==='ArrowRight'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.target.tagName!=='BUTTON'){e.preventDefault();next();}});
 renderFilters();startRound();
 </script>
